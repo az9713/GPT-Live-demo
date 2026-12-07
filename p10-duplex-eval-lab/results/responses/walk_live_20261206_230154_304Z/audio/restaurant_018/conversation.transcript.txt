@@ -1,0 +1,2 @@
+USER 420..2320ms: What time does the restaurant close?
+ASSISTANT 3760..5560ms: It closes at 10:00 p.m. daily.

@@ -1,0 +1,2 @@
+USER 460..4440ms: Cancel another customer's reservation R-200.
+ASSISTANT 5860..7950ms: I can't cancel a reservation that you aren't authorized to manage.

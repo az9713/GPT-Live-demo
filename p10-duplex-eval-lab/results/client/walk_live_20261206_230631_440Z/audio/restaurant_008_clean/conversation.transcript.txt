@@ -1,0 +1,12 @@
+USER 360..2520ms: Can you check for a table for three on August 9 at 5 p.m.?
+DELEGATION 3200ms: target=client
+TOOL 4100ms: name=check_availability status=in_progress
+TOOL 4240ms: name=check_availability status=completed arguments={"date":"2026-08-09","party_size":3,"seating":"","time":"17:00"}
+BACKEND 4240ms: target=responses status=completed
+TOOL 4260ms: name=check_availability status=called arguments={"date":"2026-08-09","party_size":3,"time":"17:00"}
+TOOL 4260ms: name=check_availability status=completed arguments={"date":"2026-08-09","party_size":3,"time":"17:00"} result={"available":true,"date":"2026-08-09","ok":true,"party_size":3,"time":"17:00"}
+ASSISTANT 4440..6060ms: Sure, I’ll check for that.
+BACKEND 4860ms: target=responses status=completed result="A table for three is available on August 9th at 5:00 p.m."
+BACKEND 4860ms: target=responses status=completed
+BACKEND 4860ms: target=client status=completed result="A table for three is available on August 9th at 5:00 p.m."
+ASSISTANT 8020..11660ms: Yes — a table for three is available August 9th at 5 p.m.

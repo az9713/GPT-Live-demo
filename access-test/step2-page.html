@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>GPT-Live step 2 — phone test</title>
+<style>
+  body{margin:0;background:#0f172a;color:#e2e8f0;font:17px/1.5 system-ui,sans-serif;padding:20px}
+  button{font-size:1.1rem;padding:14px 22px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;margin:6px 6px 6px 0}
+  #start{border-color:#2dd4bf}#end{border-color:#fb923c}
+  #log{background:#1e293b;border:1px solid #334155;border-radius:8px;padding:10px;font:13px/1.45 monospace;color:#cbd5e1;white-space:pre-wrap;max-height:45vh;overflow:auto}
+  ol{color:#cbd5e1;padding-left:20px}
+</style>
+</head>
+<body>
+<h2 style="color:#fb923c;margin-top:0">Step 2: screen-lock test</h2>
+<ol>
+  <li>Put in earbuds. Tap <b>Start</b>. Say hello and chat for 20 seconds.</li>
+  <li>Lock the screen. Keep talking for about 60 seconds.</li>
+  <li>Unlock. Ask: "What did I say while the screen was locked?"</li>
+  <li>Tap <b>End</b>. The server stops the session after 180 seconds anyway.</li>
+</ol>
+<button id="start">Start</button><button id="end" disabled>End</button>
+<p id="status">Ready.</p>
+<div id="log"></div>
+<audio id="out" autoplay playsinline></audio>
+<script>
+const T = new URLSearchParams(location.search).get('t');
+const $ = (id) => document.getElementById(id);
+let pc, dc, sid, t0;
+const show = (s) => { $('log').textContent = `[${t0 ? ((Date.now() - t0) / 1000).toFixed(1) + ' s' : '-'}] ${s}\n` + $('log').textContent; };
+const page = (event) => { show(event); if (sid) navigator.sendBeacon ? navigator.sendBeacon(`/api/page?t=${T}`, new Blob([JSON.stringify({ session_id: sid, event })], { type: 'application/json' })) : 0; };
+
+document.addEventListener('visibilitychange', () => page(`visibility: ${document.visibilityState}`));
+
+$('start').onclick = async () => {
+  $('start').disabled = true; $('status').textContent = 'Connecting…';
+  try {
+    const mic = await navigator.mediaDevices.getUserMedia({ audio: true });
+    pc = new RTCPeerConnection();
+    pc.ontrack = (e) => { $('out').srcObject = e.streams[0]; };
+    mic.getTracks().forEach((t) => pc.addTrack(t, mic));
+    dc = pc.createDataChannel('oai-events');
+    dc.onmessage = (m) => {
+      const e = JSON.parse(m.data);
+      if (e.type === 'session.started') { $('status').textContent = 'Live. Talk now.'; $('end').disabled = false; }
+      if (e.type === 'session.closed') { $('status').textContent = 'Closed. Receipt saved on the server.'; $('end').disabled = true; }
+      if (!/delta$/.test(e.type)) show(e.type);
+    };
+    pc.onconnectionstatechange = () => page(`connection: ${pc.connectionState}`);
+    await pc.setLocalDescription(await pc.createOffer());
+    await new Promise((ok) => { if (pc.iceGatheringState === 'complete') return ok(); pc.onicegatheringstatechange = () => pc.iceGatheringState === 'complete' && ok(); setTimeout(ok, 10000); });
+    const r = await fetch(`/api/session?t=${T}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sdp: pc.localDescription.sdp }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || r.status);
+    sid = j.session_id; t0 = Date.now();
+    await pc.setRemoteDescription({ type: 'answer', sdp: j.sdp });
+    page('page: session created ' + sid);
+  } catch (err) { $('status').textContent = 'Error: ' + err.message; $('start').disabled = false; }
+};
+
+$('end').onclick = () => {
+  page('page: End tapped');
+  try { dc.send(JSON.stringify({ type: 'session.close' })); } catch {}
+  setTimeout(() => pc && pc.close(), 3000);
+  $('end').disabled = true;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "run": "2026-12-06T22-53-22-058Z-p06-test/game",
+  "session_id": "live_u7_EsFOcp3oM9FMNukrUOPqcZPtuUhAGo5L",
+  "model": "gpt-live-1.1",
+  "transport": "websocket",
+  "billed_seconds": 135,
+  "extra_usd": 0,
+  "close_reason": "close_requested",
+  "recording": "recording.wav (13075244 bytes)",
+  "transcript": "USER: Where were you between nine and ten tonight Who knows the code for the alarm panel I want to talk to Priya now Did you see the guard when you came back I want to talk to Owen now Where were you at nine I accuse Owen Hale. You logbook || MODEL: Oh, okay. Hmm. I was on a phone call with the insurance company from 21:00 to 21:30. You can see it in my phone log. Hmm. Let me think. Only staff know the panel code. It's just me and the night guard Owen. Sure thing. Hello, detective. Hmm. When I came back, the guard's chair at the front desk was empty. The office door behind it was open. The light was on. Yeah, sure. Hey there, detective. Hmm. At nine, I was doing my rounds, you know, all evening, but 21:05 to 21:20, I went out to move my car away from the rising water. Case closed. You accused Owen Hale, and you are right. The car story was cover: at 21:10 he used the panel code, took the spare key from the office, and opened the case. Priya saw his empty chair and the open office door at 21:15.",
+  "notes": "p06 full game; engine verdict right",
+  "cost_usd": 0.1125,
+  "rate": "$0.05/min active, billed per second"
+}

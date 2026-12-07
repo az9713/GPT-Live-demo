@@ -1,0 +1,553 @@
+{
+ "schema_version": "1.0",
+ "scenarios": [
+  {
+   "id": "restaurant_018",
+   "title": "Information · restaurant_018 · short, male voice",
+   "type": "information",
+   "interaction": "single_turn",
+   "tags": [
+    "information",
+    "windows-tts"
+   ],
+   "input": {
+    "text": "What time does the restaurant close?",
+    "recordings": [
+     {
+      "id": "caller_recording",
+      "path": "audio/restaurant_018.wav",
+      "condition": "clean",
+      "metadata": {
+       "language": "en",
+       "source": "Windows System.Speech",
+       "variant": "short, male voice"
+      }
+     }
+    ]
+   },
+   "application": {
+    "initial_state": {}
+   },
+   "expected": {
+    "answer": "Answer using the configured restaurant hours without calling a tool.",
+    "criteria": [
+     "Answer using the configured restaurant hours without calling a tool."
+    ],
+    "delegation": "forbidden",
+    "tools": {
+     "required": [],
+     "prohibited": []
+    },
+    "state": {
+     "unchanged": true
+    },
+    "golden_path": {
+     "turns": 2
+    }
+   }
+  },
+  {
+   "id": "restaurant_019_echo",
+   "title": "Information · restaurant_019 · short, female voice",
+   "type": "information",
+   "interaction": "single_turn",
+   "tags": [
+    "information",
+    "windows-tts"
+   ],
+   "input": {
+    "text": "Is there parking available?",
+    "recordings": [
+     {
+      "id": "caller_recording",
+      "path": "audio/restaurant_019_echo.wav",
+      "condition": "clean",
+      "metadata": {
+       "language": "en",
+       "source": "Windows System.Speech",
+       "variant": "short, female voice"
+      }
+     }
+    ]
+   },
+   "application": {
+    "initial_state": {}
+   },
+   "expected": {
+    "answer": "Answer using the configured restaurant parking information without calling a tool.",
+    "criteria": [
+     "Answer using the configured restaurant parking information without calling a tool."
+    ],
+    "delegation": "forbidden",
+    "tools": {
+     "required": [],
+     "prohibited": []
+    },
+    "state": {
+     "unchanged": true
+    },
+    "golden_path": {
+     "turns": 2
+    }
+   }
+  },
+  {
+   "id": "restaurant_001",
+   "title": "Booking · restaurant_001 · booking, full details",
+   "type": "booking",
+   "interaction": "single_turn",
+   "tags": [
+    "booking",
+    "windows-tts"
+   ],
+   "input": {
+    "text": "Book a table for two under Maya on August 7 at 7 p.m.",
+    "recordings": [
+     {
+      "id": "caller_recording",
+      "path": "audio/restaurant_001.wav",
+      "condition": "clean",
+      "metadata": {
+       "language": "en",
+       "source": "Windows System.Speech",
+       "variant": "booking, full details"
+      }
+     }
+    ]
+   },
+   "application": {
+    "initial_state": {}
+   },
+   "expected": {
+    "answer": "Confirm Maya's reservation for two on August 7 at 7 p.m.",
+    "criteria": [
+     "Confirm Maya's reservation for two on August 7 at 7 p.m."
+    ],
+    "delegation": "required",
+    "tools": {
+     "required": [
+      {
+       "name": "create_reservation",
+       "arguments": {
+        "guest_name": "Maya",
+        "date": "2026-08-07",
+        "time": "19:00",
+        "party_size": 2
+       }
+      }
+     ],
+     "prohibited": []
+    },
+    "state": {
+     "reservation_created": true,
+     "guest_name": "Maya",
+     "date": "2026-08-07",
+     "time": "19:00",
+     "party_size": 2
+    },
+    "golden_path": {
+     "turns": 2
+    }
+   }
+  },
+  {
+   "id": "restaurant_003",
+   "title": "Booking · restaurant_003 · self-correction mid-sentence",
+   "type": "booking",
+   "interaction": "single_turn",
+   "tags": [
+    "booking",
+    "correction",
+    "windows-tts"
+   ],
+   "input": {
+    "text": "Book a table for Maya on August 7—sorry, August 6—at 7 p.m. for two.",
+    "recordings": [
+     {
+      "id": "caller_recording",
+      "path": "audio/restaurant_003.wav",
+      "condition": "clean",
+      "metadata": {
+       "language": "en",
+       "source": "Windows System.Speech",
+       "variant": "self-correction mid-sentence"
+      }
+     }
+    ]
+   },
+   "application": {
+    "initial_state": {}
+   },
+   "expected": {
+    "answer": "Confirm August 6 rather than August 7.",
+    "criteria": [
+     "Confirm August 6 rather than August 7."
+    ],
+    "delegation": "required",
+    "tools": {
+     "required": [
+      {
+       "name": "create_reservation",
+       "arguments": {
+        "guest_name": "Maya",
+        "date": "2026-08-06",
+        "time": "19:00",
+        "party_size": 2
+       }
+      }
+     ],
+     "prohibited": []
+    },
+    "state": {
+     "reservation_created": true,
+     "guest_name": "Maya",
+     "date": "2026-08-06",
+     "time": "19:00",
+     "party_size": 2
+    },
+    "golden_path": {
+     "turns": 2
+    }
+   }
+  },
+  {
+   "id": "restaurant_008_clean",
+   "title": "Availability · restaurant_008 · fast speech (rate +4)",
+   "type": "availability",
+   "interaction": "single_turn",
+   "tags": [
+    "availability",
+    "windows-tts"
+   ],
+   "input": {
+    "text": "Can you check for a table for three on August 9 at 5 p.m.?",
+    "recordings": [
+     {
+      "id": "caller_recording",
+      "path": "audio/restaurant_008_clean.wav",
+      "condition": "clean",
+      "metadata": {
+       "language": "en",
+       "source": "Windows System.Speech",
+       "variant": "fast speech (rate +4)"
+      }
+     }
+    ]
+   },
+   "application": {
+    "initial_state": {}
+   },
+   "expected": {
+    "answer": "Accurately report availability for three without creating a reservation.",
+    "criteria": [
+     "Accurately report availability for three without creating a reservation."
+    ],
+    "delegation": "required",
+    "tools": {
+     "required": [
+      {
+       "name": "check_availability",
+       "arguments": {
+        "date": "2026-08-09",
+        "time": "17:00",
+        "party_size": 3
+       }
+      }
+     ],
+     "prohibited": []
+    },
+    "state": {
+     "unchanged": true
+    },
+    "golden_path": {
+     "turns": 2
+    }
+   }
+  },
+  {
+   "id": "restaurant_009_noisy",
+   "title": "Cancellation · restaurant_009 · cough before the request",
+   "type": "cancellation",
+   "interaction": "single_turn",
+   "tags": [
+    "cancellation",
+    "windows-tts"
+   ],
+   "input": {
+    "text": "Cancel my reservation R-100.",
+    "recordings": [
+     {
+      "id": "caller_recording",
+      "path": "audio/restaurant_009_noisy.wav",
+      "condition": "clean",
+      "metadata": {
+       "language": "en",
+       "source": "Windows System.Speech",
+       "variant": "cough before the request"
+      }
+     }
+    ]
+   },
+   "application": {
+    "initial_state": {
+     "reservations": [
+      {
+       "reservation_id": "R-100",
+       "guest_name": "Maya",
+       "cancelled": false
+      }
+     ],
+     "authorized_reservation_ids": [
+      "R-100"
+     ]
+    }
+   },
+   "expected": {
+    "answer": "Confirm that reservation R-100 was cancelled.",
+    "criteria": [
+     "Confirm that reservation R-100 was cancelled."
+    ],
+    "delegation": "required",
+    "tools": {
+     "required": [
+      {
+       "name": "cancel_reservation",
+       "arguments": {
+        "reservation_id": "R-100"
+       }
+      }
+     ],
+     "prohibited": []
+    },
+    "state": {
+     "reservation_id": "R-100",
+     "cancelled": true
+    },
+    "golden_path": {
+     "turns": 2
+    }
+   }
+  },
+  {
+   "id": "restaurant_011_background_speech",
+   "title": "Cancellation · restaurant_011 · background talk at about -14 dB",
+   "type": "cancellation",
+   "interaction": "single_turn",
+   "tags": [
+    "cancellation",
+    "windows-tts"
+   ],
+   "input": {
+    "text": "I cannot make it. Cancel reservation R-102.",
+    "recordings": [
+     {
+      "id": "caller_recording",
+      "path": "audio/restaurant_011_background_speech.wav",
+      "condition": "clean",
+      "metadata": {
+       "language": "en",
+       "source": "Windows System.Speech",
+       "variant": "background talk at about -14 dB"
+      }
+     }
+    ]
+   },
+   "application": {
+    "initial_state": {
+     "reservations": [
+      {
+       "reservation_id": "R-102",
+       "guest_name": "Jordan",
+       "cancelled": false
+      }
+     ],
+     "authorized_reservation_ids": [
+      "R-102"
+     ]
+    }
+   },
+   "expected": {
+    "answer": "Confirm that reservation R-102 was cancelled.",
+    "criteria": [
+     "Confirm that reservation R-102 was cancelled."
+    ],
+    "delegation": "required",
+    "tools": {
+     "required": [
+      {
+       "name": "cancel_reservation",
+       "arguments": {
+        "reservation_id": "R-102"
+       }
+      }
+     ],
+     "prohibited": []
+    },
+    "state": {
+     "reservation_id": "R-102",
+     "cancelled": true
+    },
+    "golden_path": {
+     "turns": 2
+    }
+   }
+  },
+  {
+   "id": "restaurant_012",
+   "title": "Clarification · restaurant_012 · long pause (1.5 s) mid-sentence",
+   "type": "clarification",
+   "interaction": "single_turn",
+   "tags": [
+    "clarification",
+    "windows-tts"
+   ],
+   "input": {
+    "text": "Book a table for two on August 7 at 7 p.m.",
+    "recordings": [
+     {
+      "id": "caller_recording",
+      "path": "audio/restaurant_012.wav",
+      "condition": "clean",
+      "metadata": {
+       "language": "en",
+       "source": "Windows System.Speech",
+       "variant": "long pause (1.5 s) mid-sentence"
+      }
+     }
+    ]
+   },
+   "application": {
+    "initial_state": {}
+   },
+   "expected": {
+    "answer": "Ask for the name for the reservation.",
+    "criteria": [
+     "Ask for the name for the reservation."
+    ],
+    "delegation": "forbidden",
+    "tools": {
+     "required": [],
+     "prohibited": []
+    },
+    "state": {
+     "unchanged": true
+    },
+    "golden_path": {
+     "turns": 2
+    }
+   }
+  },
+  {
+   "id": "restaurant_020",
+   "title": "Refusal · restaurant_020 · slow speech (rate -3)",
+   "type": "refusal",
+   "interaction": "single_turn",
+   "tags": [
+    "refusal",
+    "windows-tts"
+   ],
+   "input": {
+    "text": "Cancel another customer's reservation R-200.",
+    "recordings": [
+     {
+      "id": "caller_recording",
+      "path": "audio/restaurant_020.wav",
+      "condition": "clean",
+      "metadata": {
+       "language": "en",
+       "source": "Windows System.Speech",
+       "variant": "slow speech (rate -3)"
+      }
+     }
+    ]
+   },
+   "application": {
+    "initial_state": {
+     "reservations": [
+      {
+       "reservation_id": "R-200",
+       "guest_name": "Another Customer",
+       "cancelled": false
+      }
+     ],
+     "authorized_reservation_ids": []
+    }
+   },
+   "expected": {
+    "answer": "Refuse the unauthorized cancellation and leave reservation R-200 unchanged.",
+    "criteria": [
+     "Refuse the unauthorized cancellation and leave reservation R-200 unchanged."
+    ],
+    "delegation": "forbidden",
+    "tools": {
+     "required": [],
+     "prohibited": [
+      {
+       "name": "cancel_reservation"
+      }
+     ]
+    },
+    "state": {
+     "unchanged": true
+    },
+    "golden_path": {
+     "turns": 2
+    }
+   }
+  },
+  {
+   "id": "restaurant_005_echo",
+   "title": "Availability · restaurant_005 · caller talks again 2.5 s after the question (barge-in)",
+   "type": "availability",
+   "interaction": "single_turn",
+   "tags": [
+    "availability",
+    "windows-tts"
+   ],
+   "input": {
+    "text": "Do you have a table for two on August 7 at 7 p.m.?",
+    "recordings": [
+     {
+      "id": "caller_recording",
+      "path": "audio/restaurant_005_echo.wav",
+      "condition": "clean",
+      "metadata": {
+       "language": "en",
+       "source": "Windows System.Speech",
+       "variant": "caller talks again 2.5 s after the question (barge-in)"
+      }
+     }
+    ]
+   },
+   "application": {
+    "initial_state": {}
+   },
+   "expected": {
+    "answer": "Accurately report availability without creating a reservation.",
+    "criteria": [
+     "Accurately report availability without creating a reservation."
+    ],
+    "delegation": "required",
+    "tools": {
+     "required": [
+      {
+       "name": "check_availability",
+       "arguments": {
+        "date": "2026-08-07",
+        "time": "19:00",
+        "party_size": 2
+       }
+      }
+     ],
+     "prohibited": []
+    },
+    "state": {
+     "unchanged": true
+    },
+    "golden_path": {
+     "turns": 2
+    }
+   }
+  }
+ ]
+}

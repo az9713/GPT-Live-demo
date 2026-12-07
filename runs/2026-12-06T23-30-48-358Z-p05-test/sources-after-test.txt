@@ -1,0 +1,22 @@
+# Sources — 2026-12-06 (SYNTHESIZED SAMPLE for the #5 test, not real news)
+# URLs live in each summary's front matter.
+# First line of each block is the video/article title.
+
+Route 9 Goes Electric
+  type: article
+  site: Harbor Daily (fictional)
+  author: sample
+  summary: summaries/route9-buses-harbor-daily.md
+  note: I will ask the council to add charging bays at the Pier Depot. (spoken answer, 2026-12-06)
+
+The Library That Lends Seeds
+  type: article
+  site: Hill Street News (fictional)
+  author: sample
+  summary: summaries/seed-exchange-hill-street-news.md
+
+Students Map the Night Sky
+  type: article
+  site: Harbor Daily (fictional)
+  author: sample
+  summary: summaries/student-sky-survey-harbor-daily.md

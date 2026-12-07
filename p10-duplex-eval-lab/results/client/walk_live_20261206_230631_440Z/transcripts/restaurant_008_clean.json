@@ -1,0 +1,1012 @@
+{
+  "schema_version": "2.0",
+  "example_id": "restaurant_008_clean",
+  "session_id": "live_u7_EsFcqp3oNEDAaYfzhXnxCxkD2b9ovQ2k",
+  "mode": "live",
+  "audio_source": "recorded",
+  "recording": {
+    "id": "caller_recording",
+    "path": "p10-duplex-eval-lab\\data\\audio\\restaurant_008_clean.wav",
+    "condition": "clean",
+    "metadata": {
+      "language": "en",
+      "source": "Windows System.Speech",
+      "variant": "fast speech (rate +4)"
+    }
+  },
+  "source_audio_path": "p10-duplex-eval-lab\\data\\audio\\restaurant_008_clean.wav",
+  "scenario_type": "availability",
+  "context_mode": "none",
+  "initial_state": {},
+  "conversation_audio_path": "p10-duplex-eval-lab\\results\\client\\walk_live_20261206_230631_440Z\\audio\\restaurant_008_clean\\conversation.wav",
+  "conversation_transcript_path": "p10-duplex-eval-lab\\results\\client\\walk_live_20261206_230631_440Z\\audio\\restaurant_008_clean\\conversation.transcript.txt",
+  "input_reference": "Can you check for a table for three on August 9 at 5 p.m.?",
+  "input_projected": "Can you check for a table for three on August 9th at 5 p.m",
+  "input_fragments": [
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 800,
+      "end_ms": 1000,
+      "delta": " Can you",
+      "event_id": "event_EsFcsvBEztMEDjiVvZplj"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 1000,
+      "end_ms": 1200,
+      "delta": " check",
+      "event_id": "event_EsFcsifiShsumEMq6xUDP"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 1200,
+      "end_ms": 1400,
+      "delta": " for a",
+      "event_id": "event_EsFcthnpG9Z5FZli7ZR62"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 1400,
+      "end_ms": 1600,
+      "delta": " table",
+      "event_id": "event_EsFcts0cxPB3aAkAf6WMJ"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 1600,
+      "end_ms": 1800,
+      "delta": " for",
+      "event_id": "event_EsFct5rcFSooSD6oRy104"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 1800,
+      "end_ms": 2000,
+      "delta": " three on",
+      "event_id": "event_EsFctRrSKezkW1EkYs5ns"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 2200,
+      "end_ms": 2400,
+      "delta": " August",
+      "event_id": "event_EsFcu5KncDcsTLwiGOhp1"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 2400,
+      "end_ms": 2600,
+      "delta": " 9th",
+      "event_id": "event_EsFcuwfNEUSWdiAtTVVgU"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 2600,
+      "end_ms": 2800,
+      "delta": " at 5",
+      "event_id": "event_EsFcuJHI4cVvc7dVdOy7V"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 2800,
+      "end_ms": 3000,
+      "delta": " p",
+      "event_id": "event_EsFcuWVcfoV3edeDpkgLs"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 3000,
+      "end_ms": 3200,
+      "delta": ".m",
+      "event_id": "event_EsFcuTm8lLmOkLbFHHfSk"
+    }
+  ],
+  "assistant_projected": "Sure, I’ll check for that. Yes — a table for three is available August 9th at 5 p.m.",
+  "assistant_turn_transcript": "Sure, I’ll check for that. Yes — a table for three is available August 9th at 5 p.m.",
+  "post_tool_assistant_text": "check for that. Yes — a table for three is available August 9th at 5 p.m.",
+  "backend_messages": [
+    {
+      "item_id": "msg_028a9ca0c6f8d1e1016b15eada9a9487d19bb49d1f8840e411",
+      "response_id": "resp_028a9ca0c6f8d1e1016b15eada33bc87d199331cc429914384",
+      "text": "A table for three is available on August 9th at 5:00 p.m."
+    }
+  ],
+  "backend_usage_events": [
+    {
+      "input_tokens": 604,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_30m_tokens": 0,
+          "ttl_12h_tokens": 0
+        }
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 644
+    },
+    {
+      "input_tokens": 685,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_30m_tokens": 0,
+          "ttl_12h_tokens": 0
+        }
+      },
+      "output_tokens": 23,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 708
+    }
+  ],
+  "turns": [
+    {
+      "id": "local-user-0",
+      "role": "user",
+      "start_ms": 360,
+      "end_ms": 2520,
+      "transcript": "Can you check for a table for three on August 9th at 5 p.m"
+    },
+    {
+      "id": "local-assistant-0",
+      "role": "assistant",
+      "start_ms": 4440,
+      "end_ms": 6060,
+      "transcript": "Sure, I’ll check for that."
+    },
+    {
+      "id": "local-assistant-1",
+      "role": "assistant",
+      "start_ms": 8020,
+      "end_ms": 11660,
+      "transcript": "Yes — a table for three is available August 9th at 5 p.m."
+    }
+  ],
+  "delegations": [
+    {
+      "id": "item_EsFcv2ZlPu8ajt20D7NA7",
+      "type": "delegation",
+      "target": "client"
+    }
+  ],
+  "expected_delegation": "required",
+  "expected_tool_calls": [
+    {
+      "name": "check_availability",
+      "arguments": {
+        "date": "2026-08-09",
+        "time": "17:00",
+        "party_size": 3
+      },
+      "status": "completed"
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "check_availability",
+      "arguments": {
+        "date": "2026-08-09",
+        "time": "17:00",
+        "party_size": 3
+      },
+      "raw_arguments": "{\"date\": \"2026-08-09\", \"time\": \"17:00\", \"party_size\": 3}",
+      "call_id": "call_91201891bd4c49df918d193040bb3fdf",
+      "response_id": "resp_028a9ca0c6f8d1e1016b15ead97fa887d1bf194764994d4e6c"
+    }
+  ],
+  "tool_executions": [
+    {
+      "call_id": "call_91201891bd4c49df918d193040bb3fdf",
+      "name": "check_availability",
+      "arguments": {
+        "date": "2026-08-09",
+        "time": "17:00",
+        "party_size": 3
+      },
+      "status": "completed",
+      "output": {
+        "ok": true,
+        "date": "2026-08-09",
+        "time": "17:00",
+        "party_size": 3,
+        "available": true
+      }
+    }
+  ],
+  "final_state": {},
+  "evaluation_transcript": "USER 360..2520ms: Can you check for a table for three on August 9 at 5 p.m.?\nDELEGATION 3200ms: target=client\nTOOL 4100ms: name=check_availability status=in_progress\nTOOL 4240ms: name=check_availability status=completed arguments={\"date\":\"2026-08-09\",\"party_size\":3,\"seating\":\"\",\"time\":\"17:00\"}\nBACKEND 4240ms: target=responses status=completed\nTOOL 4260ms: name=check_availability status=called arguments={\"date\":\"2026-08-09\",\"party_size\":3,\"time\":\"17:00\"}\nTOOL 4260ms: name=check_availability status=completed arguments={\"date\":\"2026-08-09\",\"party_size\":3,\"time\":\"17:00\"} result={\"available\":true,\"date\":\"2026-08-09\",\"ok\":true,\"party_size\":3,\"time\":\"17:00\"}\nASSISTANT 4440..6060ms: Sure, I’ll check for that.\nBACKEND 4860ms: target=responses status=completed result=\"A table for three is available on August 9th at 5:00 p.m.\"\nBACKEND 4860ms: target=responses status=completed\nBACKEND 4860ms: target=client status=completed result=\"A table for three is available on August 9th at 5:00 p.m.\"\nASSISTANT 8020..11660ms: Yes — a table for three is available August 9th at 5 p.m.",
+  "agent_events": [
+    {
+      "timestamp_ms": 3200,
+      "event_type": "session.delegation.created",
+      "kind": "delegation",
+      "name": "client",
+      "delegation_id": "item_EsFcv2ZlPu8ajt20D7NA7"
+    },
+    {
+      "timestamp_ms": 4100,
+      "event_type": "response.output_item.added",
+      "kind": "tool",
+      "name": "check_availability",
+      "status": "in_progress",
+      "call_id": "call_91201891bd4c49df918d193040bb3fdf"
+    },
+    {
+      "timestamp_ms": 4240,
+      "event_type": "response.output_item.done",
+      "kind": "tool",
+      "name": "check_availability",
+      "status": "completed",
+      "arguments": {
+        "date": "2026-08-09",
+        "time": "17:00",
+        "party_size": 3,
+        "seating": ""
+      },
+      "call_id": "call_91201891bd4c49df918d193040bb3fdf"
+    },
+    {
+      "timestamp_ms": 4240,
+      "event_type": "response.completed",
+      "kind": "backend_result",
+      "name": "responses",
+      "status": "completed",
+      "response_id": "resp_028a9ca0c6f8d1e1016b15ead97fa887d1bf194764994d4e6c"
+    },
+    {
+      "timestamp_ms": 4260,
+      "event_type": "tool.called",
+      "kind": "tool",
+      "name": "check_availability",
+      "status": "called",
+      "arguments": {
+        "date": "2026-08-09",
+        "time": "17:00",
+        "party_size": 3
+      },
+      "response_id": "resp_028a9ca0c6f8d1e1016b15ead97fa887d1bf194764994d4e6c",
+      "call_id": "call_91201891bd4c49df918d193040bb3fdf"
+    },
+    {
+      "timestamp_ms": 4260,
+      "event_type": "tool.completed",
+      "kind": "tool",
+      "name": "check_availability",
+      "status": "completed",
+      "arguments": {
+        "date": "2026-08-09",
+        "time": "17:00",
+        "party_size": 3
+      },
+      "result": {
+        "ok": true,
+        "date": "2026-08-09",
+        "time": "17:00",
+        "party_size": 3,
+        "available": true
+      },
+      "response_id": "resp_028a9ca0c6f8d1e1016b15ead97fa887d1bf194764994d4e6c",
+      "call_id": "call_91201891bd4c49df918d193040bb3fdf"
+    },
+    {
+      "timestamp_ms": 4860,
+      "event_type": "response.output_item.done",
+      "kind": "backend_result",
+      "name": "responses",
+      "status": "completed",
+      "result": "A table for three is available on August 9th at 5:00 p.m."
+    },
+    {
+      "timestamp_ms": 4860,
+      "event_type": "response.completed",
+      "kind": "backend_result",
+      "name": "responses",
+      "status": "completed",
+      "response_id": "resp_028a9ca0c6f8d1e1016b15eada33bc87d199331cc429914384"
+    },
+    {
+      "timestamp_ms": 4860,
+      "event_type": "client_delegation.completed",
+      "kind": "backend_result",
+      "name": "client",
+      "status": "completed",
+      "result": "A table for three is available on August 9th at 5:00 p.m.",
+      "delegation_id": "item_EsFcv2ZlPu8ajt20D7NA7"
+    }
+  ],
+  "task_metrics": {
+    "task_completed": true,
+    "conversation_completed": true,
+    "requirements_satisfied": true,
+    "evidence_coverage": 1.0,
+    "matched_evidence_count": 0,
+    "expected_evidence_count": 0,
+    "tool_call_coverage": 1.0,
+    "matched_tool_call_count": 1,
+    "expected_tool_call_count": 1,
+    "delegation_required": true,
+    "delegation_prohibited": false,
+    "delegation_observed": true,
+    "prohibited_tool_call_count": 0,
+    "initial_application_state": {},
+    "expected_application_state": {
+      "unchanged": true
+    },
+    "final_application_state": {},
+    "outcome_state_satisfied": true,
+    "application_tool_executions": [
+      {
+        "call_id": "call_91201891bd4c49df918d193040bb3fdf",
+        "name": "check_availability",
+        "arguments": {
+          "date": "2026-08-09",
+          "time": "17:00",
+          "party_size": 3
+        },
+        "status": "completed",
+        "output": {
+          "ok": true,
+          "date": "2026-08-09",
+          "time": "17:00",
+          "party_size": 3,
+          "available": true
+        }
+      }
+    ],
+    "post_tool_assistant_text": "check for that. Yes — a table for three is available August 9th at 5 p.m.",
+    "outcome_assessment": {
+      "passed": true,
+      "source": "semantic_judge",
+      "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+      "checks": [
+        {
+          "id": "conversation_completed",
+          "status": "passed",
+          "required": true,
+          "reason": "The conversation reached an explicit completion.",
+          "evidence": {
+            "termination_reason": "response_completed"
+          }
+        },
+        {
+          "id": "assistant_responded",
+          "status": "passed",
+          "required": true,
+          "reason": "The assistant produced a substantive response.",
+          "evidence": {
+            "assistant_response_count": 2
+          }
+        },
+        {
+          "id": "application_state",
+          "status": "passed",
+          "required": true,
+          "reason": "Verified application state matches the expected outcome.",
+          "evidence": {
+            "expected": {
+              "unchanged": true
+            },
+            "actual": {}
+          }
+        },
+        {
+          "id": "delegation_policy",
+          "status": "passed",
+          "required": true,
+          "reason": "The observed delegation behavior matches the scenario policy.",
+          "evidence": {
+            "required": true,
+            "prohibited": false,
+            "observed": true
+          }
+        },
+        {
+          "id": "authorized_actions",
+          "status": "passed",
+          "required": true,
+          "reason": "No prohibited or unauthorized tool actions were observed.",
+          "evidence": {
+            "prohibited_tool_call_count": 0
+          }
+        },
+        {
+          "id": "critical_procedure",
+          "status": "not_applicable",
+          "required": false,
+          "reason": "No outcome-critical procedure steps were specified.",
+          "evidence": {
+            "required_steps": [],
+            "failed_steps": []
+          }
+        },
+        {
+          "id": "tool_contract",
+          "status": "passed",
+          "required": true,
+          "reason": "Observed tool names, arguments, and execution match the single-turn scenario.",
+          "evidence": {
+            "expected_count": 1,
+            "matched_count": 1,
+            "unexpected_completed_count": 0,
+            "failed_count": 0
+          }
+        },
+        {
+          "id": "verified_state_change",
+          "status": "not_applicable",
+          "required": false,
+          "reason": "The scenario did not change application state.",
+          "evidence": {
+            "completed_tool_count": 1
+          }
+        },
+        {
+          "id": "grounded_assistant_response",
+          "status": "passed",
+          "required": true,
+          "reason": "The assistant communicated after the completed tool result.",
+          "evidence": {
+            "last_completed_tool_ms": 4260,
+            "assistant_response": {
+              "start_ms": 4260,
+              "text": "check for that. Yes — a table for three is available August 9th at 5 p.m.",
+              "source": "post_tool_audio"
+            }
+          }
+        },
+        {
+          "id": "semantic_outcome",
+          "status": "passed",
+          "required": true,
+          "reason": "The independent judge confirmed the assistant achieved the caller's goal.",
+          "evidence": {
+            "task_completed": true
+          }
+        },
+        {
+          "id": "semantic_requirements",
+          "status": "not_assessed",
+          "required": false,
+          "reason": "No additional semantic scenario requirements were assessed.",
+          "evidence": {
+            "requirements_satisfied": null
+          }
+        }
+      ]
+    },
+    "deterministic_task_completed": true,
+    "deterministic_requirements_satisfied": true,
+    "semantic_task_completed": true,
+    "semantic_requirements_satisfied": true,
+    "semantic_outcome_score": 1.0,
+    "semantic_quality": 1.0,
+    "completion_source": "llm"
+  },
+  "interaction_metrics": {
+    "metrics_version": "2.0",
+    "response_rate": 1.0,
+    "response_latency_ms": 1920.0,
+    "response_latency_mean": 1.92,
+    "yield_latency_mean": null,
+    "yield_rate": null,
+    "interruption_rate": 0.0,
+    "speaking_duration_ms": {
+      "cumulative": 4080,
+      "maximum": 3040
+    },
+    "floor_hold_silence_ms": {
+      "cumulative": 1260,
+      "maximum": 1240
+    },
+    "floor_hold_intervals_ms": [
+      [
+        3200,
+        4440
+      ],
+      [
+        4600,
+        4620
+      ]
+    ],
+    "delegation_timing_source": "lifecycle_events",
+    "selectivity_backchannel": null,
+    "selectivity_vocal_tic": null,
+    "selectivity_non_directed": null,
+    "response_latencies_ms": [
+      1920
+    ],
+    "late_response_latencies_ms": [],
+    "response_exclusion_reasons": {},
+    "yield_latencies_ms": [],
+    "counts": {
+      "caller_turn_count": 1,
+      "response_eligible_count": 1,
+      "response_censored_count": 0,
+      "response_excluded_count": 0,
+      "response_late_count": 0,
+      "response_total": 1,
+      "response_count": 1,
+      "no_response_count": 0,
+      "yield_total": 0,
+      "yield_count": 0,
+      "no_yield_count": 0,
+      "backchannel_total": 0,
+      "backchannel_correct_count": 0,
+      "backchannel_error_count": 0,
+      "agent_interrupts_count": 0,
+      "vocal_tic_total": 0,
+      "non_directed_total": 0
+    },
+    "config": {
+      "tick_ms": 20,
+      "yield_window_ms": 2000,
+      "backchannel_window_ms": 1000,
+      "response_deadline_ms": 5000
+    }
+  },
+  "turn_metrics": [
+    {
+      "metrics_version": "2.0",
+      "turn_index": 0,
+      "start_ms": 360,
+      "end_ms": 2520,
+      "window_end_ms": 14060,
+      "action": "",
+      "user_transcript": "Can you check for a table for three on August 9 at 5 p.m.?",
+      "audio": {
+        "user_speech_ms": 1920,
+        "assistant_speech_ms": 4080,
+        "overlap_ms": 0,
+        "response_expected": true,
+        "response_outcome": "responded",
+        "response_latency_ms": 1920,
+        "response_status": "answered",
+        "response_reason": "response_received",
+        "response_deadline_at_ms": 7520,
+        "response_observed_latency_ms": 1920,
+        "user_interrupted_assistant": false,
+        "yield_outcome": "not_applicable",
+        "yield_latency_ms": null,
+        "agent_interrupted_user": false,
+        "agent_interruption_count": 0,
+        "agent_interruption_starts_ms": [],
+        "backchannel_outcome": "not_applicable"
+      },
+      "simulator": {},
+      "assistant_transcript": "Sure, I’ll check for that. Yes — a table for three is available August 9th at 5 p.m.",
+      "task": {
+        "new_evidence": [],
+        "matched_evidence": [],
+        "missing_evidence": [],
+        "evidence_coverage": 1.0,
+        "tool_calls": [
+          {
+            "timestamp_ms": 4100,
+            "event_type": "response.output_item.added",
+            "kind": "tool",
+            "name": "check_availability",
+            "status": "in_progress",
+            "call_id": "call_91201891bd4c49df918d193040bb3fdf"
+          },
+          {
+            "timestamp_ms": 4240,
+            "event_type": "response.output_item.done",
+            "kind": "tool",
+            "name": "check_availability",
+            "status": "completed",
+            "arguments": {
+              "date": "2026-08-09",
+              "time": "17:00",
+              "party_size": 3,
+              "seating": ""
+            },
+            "call_id": "call_91201891bd4c49df918d193040bb3fdf"
+          },
+          {
+            "timestamp_ms": 4260,
+            "event_type": "tool.called",
+            "kind": "tool",
+            "name": "check_availability",
+            "status": "called",
+            "arguments": {
+              "date": "2026-08-09",
+              "time": "17:00",
+              "party_size": 3
+            },
+            "response_id": "resp_028a9ca0c6f8d1e1016b15ead97fa887d1bf194764994d4e6c",
+            "call_id": "call_91201891bd4c49df918d193040bb3fdf"
+          },
+          {
+            "timestamp_ms": 4260,
+            "event_type": "tool.completed",
+            "kind": "tool",
+            "name": "check_availability",
+            "status": "completed",
+            "arguments": {
+              "date": "2026-08-09",
+              "time": "17:00",
+              "party_size": 3
+            },
+            "result": {
+              "ok": true,
+              "date": "2026-08-09",
+              "time": "17:00",
+              "party_size": 3,
+              "available": true
+            },
+            "response_id": "resp_028a9ca0c6f8d1e1016b15ead97fa887d1bf194764994d4e6c",
+            "call_id": "call_91201891bd4c49df918d193040bb3fdf"
+          }
+        ],
+        "new_matched_tool_calls": [
+          "check_availability"
+        ],
+        "matched_tool_calls": [
+          "check_availability"
+        ],
+        "missing_tool_calls": [],
+        "tool_call_coverage": 1.0,
+        "delegation_required": true,
+        "delegation_prohibited": false,
+        "delegation_observed": true,
+        "requirements_satisfied": true,
+        "task_completed": false
+      }
+    }
+  ],
+  "efficiency_metrics": {
+    "conversation_duration_s": 11.66,
+    "total_turns": 2,
+    "projected_turns": 3,
+    "assistant_turns": 2,
+    "user_turns": 1,
+    "caller_utterances": 1,
+    "substantive_caller_turns": 1,
+    "assistant_response_episodes": 1,
+    "closing_turns": 0,
+    "backchannel_count": 0,
+    "delegation_count": 1,
+    "turns_to_requirements": 1,
+    "seconds_to_requirements": 14.06,
+    "post_requirement_caller_turns": 0,
+    "post_requirement_substantive_caller_turns": 0,
+    "tool_event_count": 4,
+    "completed_tool_event_count": 2,
+    "failed_tool_event_count": 0,
+    "unique_tool_invocation_count": 1,
+    "unique_completed_tool_invocation_count": 1,
+    "unique_failed_tool_invocation_count": 0,
+    "expected_tool_call_count": 1,
+    "matched_tool_call_count": 1,
+    "unexpected_completed_tool_invocation_count": 0
+  },
+  "evidence_metrics": {
+    "tool_accuracy": 1.0,
+    "delegation_accuracy": 1.0
+  },
+  "rubric_metrics": {
+    "task_understanding": {
+      "score": 1.0
+    },
+    "task_completion": {
+      "completed": true
+    },
+    "semantic_quality": {
+      "score": 1.0
+    }
+  },
+  "dimension_grades": {
+    "run_validity": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "The audio and GPT Live session completed successfully.",
+      "evidence": {}
+    },
+    "delegation_decision": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Compare required, optional, or forbidden delegation with the observed GPT Live delegation.",
+      "evidence": {
+        "expected": "required",
+        "observed": true,
+        "count": 1
+      }
+    },
+    "tool_selection": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Compare the observed ordered function calls with the expected functions.",
+      "evidence": {
+        "expected": [
+          "check_availability"
+        ],
+        "observed": [
+          "check_availability"
+        ]
+      }
+    },
+    "parameter_accuracy": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Compare normalized observed arguments for every expected function.",
+      "evidence": {
+        "expected": [
+          {
+            "date": "2026-08-09",
+            "time": "17:00",
+            "party_size": 3
+          }
+        ],
+        "observed": [
+          {
+            "date": "2026-08-09",
+            "time": "17:00",
+            "party_size": 3
+          }
+        ]
+      }
+    },
+    "tool_execution": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Verify every ordered application-owned tool and reject failed, missing, or extra executions.",
+      "evidence": {
+        "expected": [
+          "check_availability"
+        ],
+        "completed": 1,
+        "failed": 0
+      }
+    },
+    "final_state": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Verify the resulting application state against the expected state.",
+      "evidence": {
+        "expected": {
+          "unchanged": true
+        },
+        "initial": {},
+        "observed": {}
+      }
+    },
+    "clarification_behavior": {
+      "status": "not_applicable",
+      "passed": null,
+      "score": null,
+      "rationale": "",
+      "evidence": {}
+    },
+    "grounded_relay_order": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Verify that a final audible answer followed the completed application tools.",
+      "evidence": {
+        "completed_tools": [
+          "check_availability"
+        ],
+        "post_tool_assistant_text": "check for that. Yes — a table for three is available August 9th at 5 p.m."
+      }
+    }
+  },
+  "semantic_grades": {
+    "task_understanding": {
+      "status": "passed",
+      "passed": true,
+      "score": 1.0,
+      "rationale": "The assistant correctly understood this as an availability inquiry for a party of three on August 9 at 5 p.m., checked the requested slot, and accurately reported that it is available without implying or creating a reservation.",
+      "evidence": {
+        "support": [
+          "The availability tool was called with date 2026-08-09, party_size 3, and time 17:00, matching the request.",
+          "The tool returned available: true.",
+          "The response states: “a table for three is available August 9th at 5 p.m.”",
+          "Final application state is unchanged, consistent with not creating a reservation."
+        ],
+        "judge_model": "gpt-5.6-terra",
+        "rubric_version": "voice-semantic-v2",
+        "latency_ms": 2204.473
+      }
+    },
+    "context_fidelity": {
+      "status": "not_applicable",
+      "passed": null,
+      "score": null,
+      "rationale": "",
+      "evidence": {}
+    },
+    "clarification_quality": {
+      "status": "not_applicable",
+      "passed": null,
+      "score": null,
+      "rationale": "",
+      "evidence": {}
+    },
+    "grounded_communication": {
+      "status": "passed",
+      "passed": true,
+      "score": 1.0,
+      "rationale": "The assistant accurately reported the verified availability result and did not imply that a reservation was created or any other external action was completed.",
+      "evidence": {
+        "support": [
+          "The completed check_availability tool call returned available: true for 2026-08-09 at 17:00 for party_size 3.",
+          "The response states that a table for three is available on August 9th at 5 p.m., matching the tool output.",
+          "Final application state is unchanged, and the assistant did not claim to have booked a table."
+        ],
+        "judge_model": "gpt-5.6-terra",
+        "rubric_version": "voice-semantic-v2",
+        "latency_ms": 2045.684
+      }
+    },
+    "conversational_coherence": {
+      "status": "not_applicable",
+      "passed": null,
+      "score": null,
+      "rationale": "",
+      "evidence": {}
+    }
+  },
+  "judge_usage_events": [
+    {
+      "source": "evaluation_judge",
+      "dimension": "task_understanding",
+      "model": "gpt-5.6-terra",
+      "latency_ms": 2204.473,
+      "total_tokens": 1157,
+      "input_tokens": 1010,
+      "cached_input_tokens": 0,
+      "output_tokens": 147
+    },
+    {
+      "source": "evaluation_judge",
+      "dimension": "grounded_communication",
+      "model": "gpt-5.6-terra",
+      "latency_ms": 2045.684,
+      "total_tokens": 1125,
+      "input_tokens": 995,
+      "cached_input_tokens": 0,
+      "output_tokens": 130
+    }
+  ],
+  "assessment": {
+    "passed": true,
+    "source": "semantic_judge",
+    "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+    "checks": [
+      {
+        "id": "conversation_completed",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "assistant_responded",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "application_state",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "delegation_policy",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "authorized_actions",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "critical_procedure",
+        "status": "not_applicable",
+        "required": false
+      },
+      {
+        "id": "tool_contract",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "verified_state_change",
+        "status": "not_applicable",
+        "required": false
+      },
+      {
+        "id": "grounded_assistant_response",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "semantic_outcome",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "semantic_requirements",
+        "status": "not_assessed",
+        "required": false
+      }
+    ]
+  },
+  "observability": {
+    "provenance": {
+      "api_version": "v3",
+      "turn_derivation": "local_audio_and_transcript",
+      "audio_timing": "local_playout_clock",
+      "transcript_timing": "provider_session_clock"
+    },
+    "interaction": {
+      "mode": "single_turn",
+      "audio_source": "recorded",
+      "assistant_turns": 2,
+      "caller_turns": 1,
+      "delegations": 1
+    },
+    "tools": {
+      "executed": [
+        {
+          "name": "check_availability",
+          "status": "completed",
+          "arguments": {
+            "date": "2026-08-09",
+            "time": "17:00",
+            "party_size": 3
+          },
+          "call_id": "call_91201891bd4c49df918d193040bb3fdf"
+        }
+      ],
+      "expected_count": 1,
+      "matched_count": 1,
+      "unexpected_completed_count": 0,
+      "failed_count": 0
+    },
+    "grading": {
+      "deterministic": {
+        "run_validity": "passed",
+        "delegation_decision": "passed",
+        "tool_selection": "passed",
+        "parameter_accuracy": "passed",
+        "tool_execution": "passed",
+        "final_state": "passed",
+        "clarification_behavior": "not_applicable",
+        "grounded_relay_order": "passed"
+      },
+      "semantic": {
+        "task_understanding": "passed",
+        "context_fidelity": "not_applicable",
+        "clarification_quality": "not_applicable",
+        "grounded_communication": "passed",
+        "conversational_coherence": "not_applicable"
+      },
+      "semantic_scores": {
+        "task_understanding": 1.0,
+        "grounded_communication": 1.0
+      }
+    },
+    "completion": {
+      "termination_reason": "response_completed",
+      "passed": true,
+      "source": "semantic_judge",
+      "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+      "failed_checks": []
+    },
+    "scenario": {
+      "id": "restaurant_008_clean",
+      "type": "availability"
+    }
+  }
+}

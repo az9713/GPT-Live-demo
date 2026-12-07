@@ -1,0 +1,606 @@
+{
+ "in": [
+  {
+   "delta": " We won the",
+   "start_ms": 800,
+   "end_ms": 1000,
+   "at": 1350
+  },
+  {
+   "delta": " final",
+   "start_ms": 1200,
+   "end_ms": 1400,
+   "at": 1860
+  },
+  {
+   "delta": ".",
+   "start_ms": 1400,
+   "end_ms": 1600,
+   "at": 2058
+  },
+  {
+   "delta": " I am",
+   "start_ms": 2400,
+   "end_ms": 2600,
+   "at": 3047
+  },
+  {
+   "delta": " so",
+   "start_ms": 2600,
+   "end_ms": 2800,
+   "at": 3187
+  },
+  {
+   "delta": " happy",
+   "start_ms": 3000,
+   "end_ms": 3200,
+   "at": 3651
+  },
+  {
+   "delta": ".",
+   "start_ms": 3200,
+   "end_ms": 3400,
+   "at": 3850
+  },
+  {
+   "delta": " This",
+   "start_ms": 3600,
+   "end_ms": 3800,
+   "at": 4270
+  },
+  {
+   "delta": " is",
+   "start_ms": 3800,
+   "end_ms": 4000,
+   "at": 4455
+  },
+  {
+   "delta": " the",
+   "start_ms": 4000,
+   "end_ms": 4200,
+   "at": 4594
+  },
+  {
+   "delta": " best",
+   "start_ms": 4200,
+   "end_ms": 4400,
+   "at": 4787
+  },
+  {
+   "delta": " day",
+   "start_ms": 4400,
+   "end_ms": 4600,
+   "at": 4944
+  },
+  {
+   "delta": " ever",
+   "start_ms": 4800,
+   "end_ms": 5000,
+   "at": 5497
+  },
+  {
+   "delta": ".",
+   "start_ms": 5000,
+   "end_ms": 5200,
+   "at": 5675
+  },
+  {
+   "delta": " The",
+   "start_ms": 15600,
+   "end_ms": 15800,
+   "at": 15615
+  },
+  {
+   "delta": " bus",
+   "start_ms": 15800,
+   "end_ms": 16000,
+   "at": 15704
+  },
+  {
+   "delta": " left",
+   "start_ms": 16000,
+   "end_ms": 16200,
+   "at": 15763
+  },
+  {
+   "delta": " without",
+   "start_ms": 16400,
+   "end_ms": 16600,
+   "at": 15963
+  },
+  {
+   "delta": " me",
+   "start_ms": 16600,
+   "end_ms": 16800,
+   "at": 16144
+  },
+  {
+   "delta": " again",
+   "start_ms": 17000,
+   "end_ms": 17200,
+   "at": 16420
+  },
+  {
+   "delta": " I",
+   "start_ms": 18000,
+   "end_ms": 18200,
+   "at": 17158
+  },
+  {
+   "delta": " am",
+   "start_ms": 18200,
+   "end_ms": 18400,
+   "at": 17297
+  },
+  {
+   "delta": " really",
+   "start_ms": 18400,
+   "end_ms": 18600,
+   "at": 17346
+  },
+  {
+   "delta": " angry",
+   "start_ms": 19000,
+   "end_ms": 19200,
+   "at": 17884
+  },
+  {
+   "delta": ".",
+   "start_ms": 19200,
+   "end_ms": 19400,
+   "at": 18045
+  },
+  {
+   "delta": " This",
+   "start_ms": 19600,
+   "end_ms": 19800,
+   "at": 18504
+  },
+  {
+   "delta": " is the",
+   "start_ms": 19800,
+   "end_ms": 20000,
+   "at": 18676
+  },
+  {
+   "delta": " third",
+   "start_ms": 20000,
+   "end_ms": 20200,
+   "at": 18825
+  },
+  {
+   "delta": " time",
+   "start_ms": 20400,
+   "end_ms": 20600,
+   "at": 19398
+  },
+  {
+   "delta": " this",
+   "start_ms": 20600,
+   "end_ms": 20800,
+   "at": 19593
+  },
+  {
+   "delta": " week.",
+   "start_ms": 21000,
+   "end_ms": 21200,
+   "at": 19964
+  },
+  {
+   "delta": " Hmm.",
+   "start_ms": 31400,
+   "end_ms": 31600,
+   "at": 29549
+  },
+  {
+   "delta": " I",
+   "start_ms": 31800,
+   "end_ms": 32000,
+   "at": 29742
+  },
+  {
+   "delta": " do",
+   "start_ms": 32000,
+   "end_ms": 32200,
+   "at": 30079
+  },
+  {
+   "delta": " not",
+   "start_ms": 32200,
+   "end_ms": 32400,
+   "at": 30099
+  },
+  {
+   "delta": " get",
+   "start_ms": 32400,
+   "end_ms": 32600,
+   "at": 30129
+  },
+  {
+   "delta": " it",
+   "start_ms": 32600,
+   "end_ms": 32800,
+   "at": 30374
+  },
+  {
+   "delta": ".",
+   "start_ms": 32800,
+   "end_ms": 33000,
+   "at": 30553
+  },
+  {
+   "delta": " Which",
+   "start_ms": 33600,
+   "end_ms": 33800,
+   "at": 31281
+  },
+  {
+   "delta": " form",
+   "start_ms": 34000,
+   "end_ms": 34200,
+   "at": 31703
+  },
+  {
+   "delta": " am I",
+   "start_ms": 34200,
+   "end_ms": 34400,
+   "at": 31857
+  },
+  {
+   "delta": " supposed to",
+   "start_ms": 34800,
+   "end_ms": 35000,
+   "at": 32440
+  },
+  {
+   "delta": " fill",
+   "start_ms": 35200,
+   "end_ms": 35400,
+   "at": 32968
+  },
+  {
+   "delta": " in",
+   "start_ms": 35400,
+   "end_ms": 35600,
+   "at": 33150
+  },
+  {
+   "delta": "?",
+   "start_ms": 35600,
+   "end_ms": 35800,
+   "at": 33357
+  },
+  {
+   "delta": " I am",
+   "start_ms": 36400,
+   "end_ms": 36600,
+   "at": 34051
+  },
+  {
+   "delta": " lost.",
+   "start_ms": 37000,
+   "end_ms": 37200,
+   "at": 34739
+  },
+  {
+   "delta": " Then",
+   "start_ms": 47400,
+   "end_ms": 47600,
+   "at": 44529
+  },
+  {
+   "delta": " I",
+   "start_ms": 47600,
+   "end_ms": 47800,
+   "at": 44630
+  },
+  {
+   "delta": " made",
+   "start_ms": 47800,
+   "end_ms": 48000,
+   "at": 44732
+  },
+  {
+   "delta": " some",
+   "start_ms": 48000,
+   "end_ms": 48200,
+   "at": 44831
+  },
+  {
+   "delta": " tea",
+   "start_ms": 48200,
+   "end_ms": 48400,
+   "at": 44928
+  },
+  {
+   "delta": " and",
+   "start_ms": 48400,
+   "end_ms": 48600,
+   "at": 45030
+  },
+  {
+   "delta": " read",
+   "start_ms": 48600,
+   "end_ms": 48800,
+   "at": 45128
+  },
+  {
+   "delta": " the",
+   "start_ms": 48800,
+   "end_ms": 49000,
+   "at": 45248
+  },
+  {
+   "delta": " news",
+   "start_ms": 49200,
+   "end_ms": 49400,
+   "at": 45766
+  },
+  {
+   "delta": ".",
+   "start_ms": 49400,
+   "end_ms": 49600,
+   "at": 45953
+  },
+  {
+   "delta": " Nothing",
+   "start_ms": 50400,
+   "end_ms": 50600,
+   "at": 46836
+  },
+  {
+   "delta": " special.",
+   "start_ms": 51000,
+   "end_ms": 51200,
+   "at": 47581
+  }
+ ],
+ "out": [
+  {
+   "delta": " Wow,",
+   "start_ms": 1200,
+   "end_ms": 1400,
+   "at": 1864
+  },
+  {
+   "delta": " congrats",
+   "start_ms": 1600,
+   "end_ms": 1800,
+   "at": 2239
+  },
+  {
+   "delta": ".",
+   "start_ms": 2200,
+   "end_ms": 2400,
+   "at": 2851
+  },
+  {
+   "delta": " That's",
+   "start_ms": 3000,
+   "end_ms": 3200,
+   "at": 3654
+  },
+  {
+   "delta": " awesome",
+   "start_ms": 3200,
+   "end_ms": 3400,
+   "at": 3852
+  },
+  {
+   "delta": ".",
+   "start_ms": 3800,
+   "end_ms": 4000,
+   "at": 4457
+  },
+  {
+   "delta": " I'm really",
+   "start_ms": 4800,
+   "end_ms": 5000,
+   "at": 5501
+  },
+  {
+   "delta": " glad",
+   "start_ms": 5000,
+   "end_ms": 5200,
+   "at": 5677
+  },
+  {
+   "delta": " to",
+   "start_ms": 5200,
+   "end_ms": 5400,
+   "at": 5887
+  },
+  {
+   "delta": " hear",
+   "start_ms": 5400,
+   "end_ms": 5600,
+   "at": 6075
+  },
+  {
+   "delta": " that",
+   "start_ms": 5600,
+   "end_ms": 5800,
+   "at": 6255
+  },
+  {
+   "delta": ".",
+   "start_ms": 5800,
+   "end_ms": 6000,
+   "at": 6450
+  },
+  {
+   "delta": " Oh",
+   "start_ms": 16800,
+   "end_ms": 17000,
+   "at": 16280
+  },
+  {
+   "delta": ",",
+   "start_ms": 17000,
+   "end_ms": 17200,
+   "at": 16427
+  },
+  {
+   "delta": " that's",
+   "start_ms": 17200,
+   "end_ms": 17400,
+   "at": 16554
+  },
+  {
+   "delta": " frustrating",
+   "start_ms": 17400,
+   "end_ms": 17600,
+   "at": 16714
+  },
+  {
+   "delta": ".",
+   "start_ms": 18000,
+   "end_ms": 18200,
+   "at": 17213
+  },
+  {
+   "delta": " Ugh",
+   "start_ms": 20600,
+   "end_ms": 20800,
+   "at": 19594
+  },
+  {
+   "delta": ",",
+   "start_ms": 20800,
+   "end_ms": 21000,
+   "at": 19745
+  },
+  {
+   "delta": " that",
+   "start_ms": 21000,
+   "end_ms": 21200,
+   "at": 19968
+  },
+  {
+   "delta": " would",
+   "start_ms": 21200,
+   "end_ms": 21400,
+   "at": 20160
+  },
+  {
+   "delta": " wear",
+   "start_ms": 21400,
+   "end_ms": 21600,
+   "at": 20371
+  },
+  {
+   "delta": " me",
+   "start_ms": 21600,
+   "end_ms": 21800,
+   "at": 20565
+  },
+  {
+   "delta": " down",
+   "start_ms": 21800,
+   "end_ms": 22000,
+   "at": 20762
+  },
+  {
+   "delta": " too",
+   "start_ms": 22000,
+   "end_ms": 22200,
+   "at": 20953
+  },
+  {
+   "delta": ".",
+   "start_ms": 22400,
+   "end_ms": 22600,
+   "at": 21356
+  },
+  {
+   "delta": " Yeah",
+   "start_ms": 32800,
+   "end_ms": 33000,
+   "at": 30554
+  },
+  {
+   "delta": ",",
+   "start_ms": 33000,
+   "end_ms": 33200,
+   "at": 30746
+  },
+  {
+   "delta": " I’m",
+   "start_ms": 35200,
+   "end_ms": 35400,
+   "at": 32970
+  },
+  {
+   "delta": " not sure",
+   "start_ms": 35400,
+   "end_ms": 35600,
+   "at": 33150
+  },
+  {
+   "delta": ".",
+   "start_ms": 35800,
+   "end_ms": 36000,
+   "at": 33531
+  },
+  {
+   "delta": " That sounds",
+   "start_ms": 36800,
+   "end_ms": 37000,
+   "at": 34568
+  },
+  {
+   "delta": " really",
+   "start_ms": 37000,
+   "end_ms": 37200,
+   "at": 34745
+  },
+  {
+   "delta": " confusing",
+   "start_ms": 37600,
+   "end_ms": 37800,
+   "at": 35345
+  },
+  {
+   "delta": ".",
+   "start_ms": 38000,
+   "end_ms": 38200,
+   "at": 35739
+  },
+  {
+   "delta": " Mm-h",
+   "start_ms": 49200,
+   "end_ms": 49400,
+   "at": 45769
+  },
+  {
+   "delta": "mm.",
+   "start_ms": 49400,
+   "end_ms": 49600,
+   "at": 45956
+  },
+  {
+   "delta": " Sounds",
+   "start_ms": 50800,
+   "end_ms": 51000,
+   "at": 47377
+  },
+  {
+   "delta": " quietly",
+   "start_ms": 51200,
+   "end_ms": 51400,
+   "at": 47741
+  },
+  {
+   "delta": " grounding",
+   "start_ms": 51600,
+   "end_ms": 51800,
+   "at": 48179
+  },
+  {
+   "delta": ".",
+   "start_ms": 52000,
+   "end_ms": 52200,
+   "at": 48568
+  }
+ ]
+}

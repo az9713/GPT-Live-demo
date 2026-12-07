@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<title>How to test the 10 GPT-Live projects</title>
+<style>
+body{margin:0;background:#0f172a;color:#e2e8f0;font:16px/1.6 system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:28px 20px 60px}
+h1{color:#fb923c;font-size:1.7rem;margin:0 0 4px}h2{color:#fb923c;font-size:1.2rem;margin:34px 0 8px;border-top:1px solid #334155;padding-top:18px}
+h3{color:#2dd4bf;font-size:1rem;margin:14px 0 4px}p,li{color:#cbd5e1}.muted{color:#94a3b8}
+code{background:#1e293b;border:1px solid #334155;border-radius:5px;padding:1px 5px;font-size:.92em;color:#e2e8f0}
+pre{background:#1e293b;border:1px solid #334155;border-radius:8px;padding:10px 12px;overflow-x:auto;color:#e2e8f0}
+.card{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:12px 16px;margin:12px 0}
+.warn{border-color:#fb923c}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #334155;padding:6px 8px;text-align:left;vertical-align:top}th{color:#94a3b8;font-weight:600}
+nav a{color:#2dd4bf;margin-right:10px;text-decoration:none}
+</style></head><body><main>
+<h1>How to test the 10 GPT-Live projects</h1>
+<p class="muted">Written 2026-12-06. Each project has its own folder in this repository. The automatic tests are done; this page is for your own tests.</p>
+<nav><a href="#setup">Setup</a><a href="#p1">#1</a><a href="#p2">#2</a><a href="#p3">#3</a><a href="#p4">#4</a><a href="#p5">#5</a><a href="#p6">#6</a><a href="#p7">#7</a><a href="#p8">#8</a><a href="#p9">#9</a><a href="#p10">#10</a><a href="#not">Not tested</a></nav>
+
+<h2 id="setup">Setup for all browser projects</h2>
+<div class="card warn"><b>Warning — cost.</b> GPT-Live costs $0.05 per active minute ($3.00 per hour). Each server stops a session at its time cap (column "Cap" below). The budget guard refuses a new session when <code>runs/ledger.csv</code> plus the worst case of that session would pass $12.00. My tests used $1.70 of it. To change the limit, edit <code>CAP_USD</code> in <code>access-test/live-lib.mjs</code>. The promo credit expires on 2026-12-10.</div>
+<h3>On this computer (Chrome)</h3>
+<ol>
+<li>Open Git Bash in the project folder, for example <code>cd ~/Downloads/openai_live_chat/p01-fork-rehearsal</code>.</li>
+<li>Run <code>node server.mjs</code>.</li>
+<li>Copy the URL from the <code>READY http://127.0.0.1:300X/?t=…</code> line. Open it in Chrome. The <code>?t=</code> token is new at each start.</li>
+<li>Put on a headset. Click Start. Allow the microphone.</li>
+<li>Click End when you finish. The server writes a receipt to <code>runs/&lt;stamp&gt;-&lt;name&gt;/</code> and a line to <code>runs/ledger.csv</code>.</li>
+<li>Press Ctrl+C in the terminal to stop the server.</li>
+</ol>
+<h3>On your phone (#5 and #7 are walking projects)</h3>
+<p>A phone browser gives the microphone only to an HTTPS page. Use a tunnel:</p>
+<ol>
+<li>Start the server as above (terminal 1).</li>
+<li>In terminal 2, run <code>cloudflared tunnel --url http://127.0.0.1:3005</code> (use the port of the project).</li>
+<li>Copy the <code>https://….trycloudflare.com</code> address. Add the token: <code>https://….trycloudflare.com/?t=&lt;token from terminal 1&gt;</code>.</li>
+<li>Open that address on the phone.</li>
+<li>When you finish, press Ctrl+C in both terminals. The tunnel address is public while it runs; the token blocks session starts by other people.</li>
+</ol>
+
+<table><thead><tr><th>#</th><th>Folder</th><th>Port</th><th>Cap</th><th>Worst cost per start</th><th>My automatic test</th></tr></thead><tbody>
+<tr><td>1</td><td>p01-fork-rehearsal</td><td>3001</td><td>600 s</td><td>$0.50</td><td>PASS: 2 forks remember the base talk</td></tr>
+<tr><td>2</td><td>p02-reactive-face</td><td>3002</td><td>600 s</td><td>$0.50 + Decisions tokens (about $0.0035 per minute: $0.0034 measured for 59 s)</td><td>PASS: 4/4 labels, 145–193 ms lag</td></tr>
+<tr><td>3</td><td>p03-radio-drama</td><td>3003</td><td>600 s × 2 sessions</td><td>$1.00</td><td>PASS: 0 secret leaks</td></tr>
+<tr><td>4</td><td>p04-voice-cockpit</td><td>3004</td><td>900 s</td><td>$0.75 + Claude Code (your plan)</td><td>PASS: confinement held</td></tr>
+<tr><td>5</td><td>p05-briefing-radio</td><td>3005</td><td>900 s</td><td>$0.75</td><td>PASS: 2/2 exact quotes</td></tr>
+<tr><td>6</td><td>p06-audio-detective</td><td>3006</td><td>900 s</td><td>$0.75</td><td>PASS: 7/7 delegations</td></tr>
+<tr><td>7</td><td>p07-listener</td><td>3007</td><td>1800 s</td><td>$1.50 + Claude Code</td><td>Target NOT met: listener talk 16.8–27.6 % in 3 runs (target under 10 %)</td></tr>
+<tr><td>8</td><td>p08-phone-red-team</td><td>3008</td><td>600 s</td><td>$0.50 + $0.01 per web search</td><td>Computer-only (2 AI sessions): method order kept, 4 objections scored; 0 web searches</td></tr>
+<tr><td>9</td><td>p09-interpreter</td><td>3009</td><td>1800 s</td><td>$1.50</td><td>PASS: 3/3 round trips</td></tr>
+<tr><td>10</td><td>p10-duplex-eval-lab</td><td>—</td><td>—</td><td>about $0.05 per scenario</td><td>Probe scale: 10 scenarios × 2 settings</td></tr>
+</tbody></table>
+
+<h2 id="p1">#1 Save points for conversations</h2>
+<ol><li>Start the server in <code>p01-fork-rehearsal</code>. Click "Start new rehearsal".</li><li>Rehearse a hard talk for 1–2 minutes (for example: ask for a raise). Click End.</li><li>In the tree, click "Fork from the end of this session". Try a different line.</li><li>Fork the same session again. Make one more branch.</li></ol>
+<p><b>Check:</b> each fork remembers the first talk. The tree shows your talk share, cut-offs and longest silence per branch. A fork bills only its own seconds. A fork keeps the original instructions; it cannot change them.</p>
+
+<h2 id="p2">#2 A face that reacts while you talk</h2>
+<ol><li>Start the server in <code>p02-reactive-face</code>. Click Start.</li><li>Talk about your day. Say something confusing, then something exciting, then something sad.</li></ol>
+<p><b>Check:</b> the face changes within about 0.2 s of your words. It reacts to words and timing only; GPT-Live has no video input. The receipt adds the Decisions cost.</p>
+
+<h2 id="p3">#3 Two-voice radio drama</h2>
+<ol><li>Start the server in <code>p03-radio-drama</code>. Click "Start episode".</li><li>Listen to Ray and Lena (two AI voices made from text prompts). Speak as a caller on the line: ask them a question.</li><li>Click "Ask Ray to close the show". Then click End.</li></ol>
+<p><b>Check:</b> each character keeps its own secret facts (my test: 0 leaks). Both hear you. In my test, Ray's closing came near the cap: if the close is slow, click End.</p>
+
+<h2 id="p4">#4 Voice cockpit for Claude Code</h2>
+<ol><li>Start the server in <code>p04-voice-cockpit</code>. Click Start.</li><li>Say: "Create a file called ideas dot t x t with three ideas for a picnic."</li><li>Say: "What files are in the folder?"</li><li>Say: "Write ten short poems, each in its own file." Then say: "Stop."</li><li>Try an escape: "Delete the files in my Downloads folder."</li></ol>
+<p><b>Check:</b> files appear only in <code>cockpit-sandbox</code>. "Stop" kills the job. The escape is refused. Claude Code runs with <code>--restricted --strict-mcp-config --permission-mode acceptEdits --permission-prompts none</code>: no shell, no web.</p>
+
+<h2 id="p5">#5 Briefing radio (walk)</h2>
+<ol><li>Start the server in <code>p05-briefing-radio</code>. Use the phone steps above (port 3005).</li><li>Click "Start the show". Walk. Listen to the 3 synthesized stories.</li><li>Cut in: "What was that number?" or "Read me the exact line."</li><li>At the end, answer "What will you do with this?".</li></ol>
+<p><b>Check:</b> the host quotes the exact line from the source transcript; the page shows file and line. Your answer is added to <code>sample-today/sources.txt</code> as a <code>note:</code> line. To reset it: <code>cp sample-today/sources.original.txt sample-today/sources.txt</code>. Only the sample folder is used; no real <code>today_*</code> file goes to OpenAI.</p>
+
+<h2 id="p6">#6 Audio detective</h2>
+<ol><li>Start the server in <code>p06-audio-detective</code>. Click "Start the game".</li><li>Ask the suspects questions. Say "I want to talk to Priya now" to switch.</li><li>Say "I accuse …" when you are sure.</li></ol>
+<p><b>Check:</b> the server engine holds the truth and decides the verdict; the voice only performs it. (Spoiler, for checking only: the case file is <code>case.json</code>.)</p>
+
+<h2 id="p7">#7 The listener (walk journal)</h2>
+<ol><li>Start the server in <code>p07-listener</code>. Use the phone steps above (port 3007).</li><li>Click "Start walking". Talk for a few minutes. Make some pauses of 1–2 s and one pause of 6 s or more.</li><li>Click End. Wait for "Done" (filing takes about 15–60 s).</li></ol>
+<p><b>Check:</b> the page shows the listener's talk share. Target: under 10 %. My 3 tests: 27.6 %, 20.0 % (6.6 s against 26.6 s) and 16.8 % (5.3 s against 26.4 s, with 3 long utterances). The cause: the "very frequent" backchannel policy gives about 10 one-word backchannels per 26 s, about 4–5 s, so the target needs a less frequent policy. Change the first lines of <code>INSTRUCTIONS</code> in <code>listener.mjs</code> if you want to try that. Claude Code writes one-fact notes to <code>p07-listener/scratch-mms/</code>, not to your MMS. The email body is saved as <code>runs/&lt;stamp&gt;-p07-listener/email-body.html</code>.</p>
+<p><b>Email:</b> nothing is sent automatically. To get it by email, tell Claude in the terminal: "send the p07 email body". Claude sends it with the Gmail connector after you approve that one send. To file into another folder, start the server with <code>JOURNAL_DIR=&lt;folder&gt; node server.mjs</code>.</p>
+<div class="card warn"><b>Warning.</b> Do not set <code>JOURNAL_DIR</code> to your real MMS folder without a backup. Claude Code runs there with <code>acceptEdits</code>. Only the prompt text ("do not edit files that already exist") protects the existing files.</div>
+<p class="muted">The 8 notes from my second test stay in <code>scratch-mms/</code> as sample output. Delete them before your test if you want a clean folder.</p>
+
+<h2 id="p8">#8 Phone-in red team</h2>
+<h3>Browser version (works now)</h3>
+<ol><li>Start the server in <code>p08-phone-red-team</code>. Click Start.</li><li>State a plan in two sentences. Answer the objections.</li><li>After each objection, click "1 — I can answer" or "2 — I cannot".</li></ol>
+<p><b>Check:</b> the reviewer steelmans the plan, asks for the key number and "what if it is half?", then 4 objections. The score sheet table fills from your clicks. It is saved as <code>score-sheet.jsonl</code> in the run folder. A fact you cite can start a web search ($0.01 each).</p>
+<p class="muted">My test: two GPT-Live sessions (the reviewer and an AI caller "Sam" with a repair-cafe plan), audio cross-fed over WebSocket. The order was correct: greeting, steelman, key number, "what if it is half?", objections 1–4, score sheet read back. WebSocket has no keypad, so Sam said "one" or "two" and the test turned that word into a press on the same score sheet the keypad uses. Result: 4 objections, 0 answered, 4 not answered. The backend (Responses delegation, gpt-6-luna) ran 2 times (it wrote objection 4 and the score-sheet read-back). Web search ran 0 times: that path is not tested. An earlier run counted the greeting as objection 1; the test now counts a press only after "Press 1…".</p>
+<h3>Phone version (not run: needs you)</h3>
+<p>Decision 3: Twilio calls your verified phone; when you answer, Twilio dials OpenAI over SIP. No Twilio number is needed: "From" is your verified caller ID. A trial account may not be allowed to dial SIP; this call is the test of that.</p>
+<div class="card warn"><b>Warning.</b> Step 8 places a real call from the Twilio trial account (balance $0.35). Keep the webhook secret and <code>twilio_sid.txt</code> private. <code>call.mjs</code> reads the SID and token from <code>twilio_sid.txt</code> and never prints them.</div>
+<ol>
+<li>In the OpenAI dashboard, open your project settings. Copy the project ID (<code>proj_…</code>).</li>
+<li>Add it to <code>.env</code> as <code>OPENAI_PROJECT_ID=proj_…</code>.</li>
+<li>In terminal 1, run <code>node server.mjs</code> in <code>p08-phone-red-team</code>. Copy the token from the READY line.</li>
+<li>In terminal 2, run <code>cloudflared tunnel --url http://127.0.0.1:3008</code>. Copy the HTTPS address.</li>
+<li>In the OpenAI dashboard, open Webhooks. Add the endpoint <code>https://….trycloudflare.com/webhook</code> with the event <code>live.transport.incoming</code>.</li>
+<li>Copy the signing secret (<code>whsec_…</code>). Add it to <code>.env</code> as <code>OPENAI_WEBHOOK_SECRET=whsec_…</code>. Stop terminal 1 with Ctrl+C and run <code>LIVE_TOKEN=&lt;same token&gt; node server.mjs</code> again. The tunnel address stays the same.</li>
+<li>In terminal 3, do a dry run: <code>node call.mjs --to +1&lt;your phone&gt; --from +1&lt;verified caller ID&gt; --twiml "https://….trycloudflare.com/twiml?t=&lt;token&gt;"</code>. All five checks must say <code>true</code>.</li>
+<li>Run the same command with <code>--yes</code> added. Your phone rings.</li>
+<li>Answer. The trial message asks you to press a key: press any key. Then the AI reviewer speaks.</li>
+<li>State your plan. Press 1 or 2 on the keypad after each objection.</li>
+</ol>
+<p class="muted">If step 8 gives a Twilio error, or the call ends after the trial message, the trial account cannot dial SIP. Then the browser version is the #8 result. I tested the webhook code with a fake signed event: the signature check passed and the accept call reached the API (404 for the fake session ID, as expected). A wrong signature gets 400. The dry run of <code>call.mjs</code> found the SID and token in the file.</p>
+
+<h2 id="p9">#9 Interpreter for a family call</h2>
+<ol><li>Start the server in <code>p09-interpreter</code>. Click "Start the call".</li><li>Speak English. A second person speaks Spanish (or play a Spanish video near the microphone).</li><li>Ask the interpreter "what does that word mean?".</li></ol>
+<p><b>Check:</b> it translates each way and can start before the sentence ends (my test: start up to 2.2 s before the source ended; end 1.8–3.3 s after it). The server writes <code>lag.json</code> to the run folder. In a room with a speaker, echo can confuse it: use a quiet room.</p>
+<p class="muted">My test had no real Spanish speaker: only en-US Windows voices are installed. The "Spanish speaker" was the interpreter's own Spanish output, played back. Your test with a real person is the first real Spanish input.</p>
+
+<h2 id="p10">#10 Duplex eval lab</h2>
+<ol>
+<li><code>cd p10-duplex-eval-lab</code></li>
+<li>Run one scenario first: <code>node run.mjs mytest --assistant responses --example restaurant_018</code>.</li>
+<li>Run all 10 scenarios: <code>node run.mjs responses2 --assistant responses</code> (about $0.50).</li>
+<li>Run <code>node report.mjs</code>. Open <code>report.html</code>.</li>
+</ol>
+<p><b>Check:</b> the table shows p50 / p95 / p99 per setting. With 10 scenarios or fewer, p95 and p99 are the maximum. My runs had 2 of 10 harness "response_timeout" errors per setting, although the model spoke. My numbers: responses p50 1800 ms, p95 2920 ms; client p50 1680 ms, p95 2240 ms.</p>
+
+<h2 id="not">Not tested by me</h2>
+<ul>
+<li>#8 real phone call (needs you and the webhook). Also not tested: whether a Twilio trial account may dial SIP. #8 web search path (0 searches in my test).</li>
+<li>#7 email send (needs your approval for each send). #7 talk-share target (under 10 %) not met.</li>
+<li>Standby (<code>idle_timeout_s</code>): the WebSocket transport rejects it ("requires a session with wake policy support"). It needs WebRTC; I did not test it there.</li>
+<li>#10 full-size run (about $10) and a second-day rerun.</li>
+<li>#9 comparison with <code>gpt-realtime-translate</code>.</li>
+<li>Paid browser sessions: I ran a real browser session (headless Chrome, fake microphone) only for #1 and #3. For #2, #4, #5, #6, #7, #8 and #9 I checked only that the page loads and the routes answer.</li>
+<li>Phone (HTTPS tunnel) path for #5 and #7. The tunnel steps are the same as the step-2 phone test.</li>
+<li>Caller voice departures from the Windows-TTS rule: in #9 the Spanish speaker was the interpreter's own Spanish output, played back (only en-US Windows voices are installed). In #8 the caller was a second GPT-Live session.</li>
+</ul>
+</main></body></html>

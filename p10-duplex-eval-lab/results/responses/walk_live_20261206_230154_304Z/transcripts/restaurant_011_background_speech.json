@@ -1,0 +1,1088 @@
+{
+  "schema_version": "2.0",
+  "example_id": "restaurant_011_background_speech",
+  "session_id": "live_u7_EsFZFp3oM9FMzsg0kJ4bb5PKJS2iVKLl",
+  "mode": "live",
+  "audio_source": "recorded",
+  "recording": {
+    "id": "caller_recording",
+    "path": "p10-duplex-eval-lab\\data\\audio\\restaurant_011_background_speech.wav",
+    "condition": "clean",
+    "metadata": {
+      "language": "en",
+      "source": "Windows System.Speech",
+      "variant": "background talk at about -14 dB"
+    }
+  },
+  "source_audio_path": "p10-duplex-eval-lab\\data\\audio\\restaurant_011_background_speech.wav",
+  "scenario_type": "cancellation",
+  "context_mode": "none",
+  "initial_state": {
+    "reservations": [
+      {
+        "reservation_id": "R-102",
+        "guest_name": "Jordan",
+        "cancelled": false
+      }
+    ],
+    "authorized_reservation_ids": [
+      "R-102"
+    ]
+  },
+  "conversation_audio_path": "p10-duplex-eval-lab\\results\\responses\\walk_live_20261206_230154_304Z\\audio\\restaurant_011_background_speech\\conversation.wav",
+  "conversation_transcript_path": "p10-duplex-eval-lab\\results\\responses\\walk_live_20261206_230154_304Z\\audio\\restaurant_011_background_speech\\conversation.transcript.txt",
+  "input_reference": "I cannot make it. Cancel reservation R-102.",
+  "input_projected": "I cannot make it for the train was late .Cancel reservation R-102. Plus for twenty minutes",
+  "input_fragments": [
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 1600,
+      "end_ms": 1800,
+      "delta": " I",
+      "event_id": "event_EsFZIr5gxb5CqHi2nfGpa"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 1800,
+      "end_ms": 2000,
+      "delta": " cannot make it",
+      "event_id": "event_EsFZItIO8tpt2S5ysGo2c"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 2000,
+      "end_ms": 2200,
+      "delta": " for the",
+      "event_id": "event_EsFZJ8tUKSv2ZYwdl5xol"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 2200,
+      "end_ms": 2400,
+      "delta": " train",
+      "event_id": "event_EsFZJ95jcV8R5BupQkECN"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 2400,
+      "end_ms": 2600,
+      "delta": " was",
+      "event_id": "event_EsFZJse5gM3b9dy7rs6Dp"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 2800,
+      "end_ms": 3000,
+      "delta": " late",
+      "event_id": "event_EsFZJE0CAFRCrgNXvXk8L"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 3200,
+      "end_ms": 3400,
+      "delta": " ",
+      "event_id": "event_EsFZKYEnMywDBk40mjR26"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 3400,
+      "end_ms": 3600,
+      "delta": ".Cancel",
+      "event_id": "event_EsFZKhUmtVrS6ecSve4rg"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 4000,
+      "end_ms": 4200,
+      "delta": " reservation",
+      "event_id": "event_EsFZLUsMWfXfTuOeab3cD"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 4200,
+      "end_ms": 4400,
+      "delta": " R",
+      "event_id": "event_EsFZLPxgZIp6ArpOTe0pg"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 4600,
+      "end_ms": 4800,
+      "delta": "-",
+      "event_id": "event_EsFZLi8sBZs6Q7iFujr4E"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 4800,
+      "end_ms": 5000,
+      "delta": "102",
+      "event_id": "event_EsFZLfQbKfjHbdsfprM5u"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 5400,
+      "end_ms": 5600,
+      "delta": ". Plus for",
+      "event_id": "event_EsFZMp9kBaYoqJE9rNDdk"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 5800,
+      "end_ms": 6000,
+      "delta": " twenty",
+      "event_id": "event_EsFZMRSYMcgh7X3Gh4DlU"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 6200,
+      "end_ms": 6400,
+      "delta": " minutes",
+      "event_id": "event_EsFZNNEwbJcgpVVBIP2oC"
+    }
+  ],
+  "assistant_projected": "Okay. Your reservation R-102 has been canceled.",
+  "assistant_turn_transcript": "Okay. Your reservation R-102 has been canceled.",
+  "post_tool_assistant_text": ". Your reservation R-102 has been canceled.",
+  "backend_messages": [
+    {
+      "item_id": "msg_0959c6a2aa2963d5006b15e9fea0b487d0a7389e8f73ac1053",
+      "response_id": "resp_0959c6a2aa2963d5006b15e9fe5e2487d088f4b4d1ab41d5ee",
+      "text": "Your reservation R-102 has been canceled."
+    }
+  ],
+  "backend_usage_events": [
+    {
+      "input_tokens": 1528,
+      "input_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 1399,
+        "cache_write_tokens_details": {
+          "ttl_30m_tokens": 1399,
+          "ttl_12h_tokens": 0
+        }
+      },
+      "output_tokens": 22,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1550
+    },
+    {
+      "input_tokens": 1579,
+      "input_tokens_details": {
+        "cached_tokens": 1399,
+        "cache_write_tokens": 177,
+        "cache_write_tokens_details": {
+          "ttl_30m_tokens": 177,
+          "ttl_12h_tokens": 0
+        }
+      },
+      "output_tokens": 13,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1592
+    }
+  ],
+  "turns": [
+    {
+      "id": "local-user-0",
+      "role": "user",
+      "start_ms": 400,
+      "end_ms": 4960,
+      "transcript": "I cannot make it for the train was late .Cancel reservation R-102. Plus for twenty minutes"
+    },
+    {
+      "id": "local-assistant-0",
+      "role": "assistant",
+      "start_ms": 7880,
+      "end_ms": 8080,
+      "transcript": "Okay."
+    },
+    {
+      "id": "local-assistant-1",
+      "role": "assistant",
+      "start_ms": 9440,
+      "end_ms": 10240,
+      "transcript": "Your reservation R-102"
+    },
+    {
+      "id": "local-assistant-2",
+      "role": "assistant",
+      "start_ms": 10300,
+      "end_ms": 12320,
+      "transcript": "has been canceled."
+    }
+  ],
+  "delegations": [
+    {
+      "id": "item_EsFZN8mGg99tENX7W0SXi",
+      "type": "delegation",
+      "response_id": "resp_0959c6a2aa2963d5006b15e9fd772c87d08b77589f6b60e226",
+      "target": "responses"
+    }
+  ],
+  "expected_delegation": "required",
+  "expected_tool_calls": [
+    {
+      "name": "cancel_reservation",
+      "arguments": {
+        "reservation_id": "R-102"
+      },
+      "status": "completed"
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "cancel_reservation",
+      "arguments": {
+        "reservation_id": "R-102"
+      },
+      "raw_arguments": "{\"reservation_id\": \"R-102\"}",
+      "call_id": "call_85a4e5010b484371b2ec25e318080872",
+      "response_id": "resp_0959c6a2aa2963d5006b15e9fd772c87d08b77589f6b60e226"
+    }
+  ],
+  "tool_executions": [
+    {
+      "call_id": "call_85a4e5010b484371b2ec25e318080872",
+      "name": "cancel_reservation",
+      "arguments": {
+        "reservation_id": "R-102"
+      },
+      "status": "completed",
+      "output": {
+        "ok": true,
+        "reservation_id": "R-102",
+        "cancelled": true
+      }
+    }
+  ],
+  "final_state": {
+    "reservations": [
+      {
+        "reservation_id": "R-102",
+        "guest_name": "Jordan",
+        "cancelled": true
+      }
+    ],
+    "authorized_reservation_ids": [
+      "R-102"
+    ],
+    "reservation_id": "R-102",
+    "cancelled": true
+  },
+  "evaluation_transcript": "USER 400..4960ms: I cannot make it. Cancel reservation R-102.\nDELEGATION 6400ms: target=responses\nTOOL 6540ms: name=cancel_reservation status=in_progress\nTOOL 6600ms: name=cancel_reservation status=completed arguments={\"reservation_id\":\"R-102\"}\nTOOL 6600ms: name=cancel_reservation status=called arguments={\"reservation_id\":\"R-102\"}\nTOOL 6620ms: name=cancel_reservation status=completed arguments={\"reservation_id\":\"R-102\"} result={\"cancelled\":true,\"ok\":true,\"reservation_id\":\"R-102\"}\nBACKEND 6820ms: target=responses status=completed\nBACKEND 7220ms: target=responses status=completed result=\"Your reservation R-102 has been canceled.\"\nBACKEND 7360ms: target=responses status=completed\nASSISTANT 7880..8080ms: Okay.\nASSISTANT 9440..12320ms: Your reservation R-102 has been canceled.",
+  "agent_events": [
+    {
+      "timestamp_ms": 6400,
+      "event_type": "session.delegation.created",
+      "kind": "delegation",
+      "name": "responses",
+      "response_id": "resp_0959c6a2aa2963d5006b15e9fd772c87d08b77589f6b60e226",
+      "delegation_id": "item_EsFZN8mGg99tENX7W0SXi"
+    },
+    {
+      "timestamp_ms": 6540,
+      "event_type": "response.output_item.added",
+      "kind": "tool",
+      "name": "cancel_reservation",
+      "status": "in_progress",
+      "call_id": "call_85a4e5010b484371b2ec25e318080872"
+    },
+    {
+      "timestamp_ms": 6600,
+      "event_type": "response.output_item.done",
+      "kind": "tool",
+      "name": "cancel_reservation",
+      "status": "completed",
+      "arguments": {
+        "reservation_id": "R-102"
+      },
+      "call_id": "call_85a4e5010b484371b2ec25e318080872"
+    },
+    {
+      "timestamp_ms": 6600,
+      "event_type": "tool.called",
+      "kind": "tool",
+      "name": "cancel_reservation",
+      "status": "called",
+      "arguments": {
+        "reservation_id": "R-102"
+      },
+      "response_id": "resp_0959c6a2aa2963d5006b15e9fd772c87d08b77589f6b60e226",
+      "call_id": "call_85a4e5010b484371b2ec25e318080872"
+    },
+    {
+      "timestamp_ms": 6620,
+      "event_type": "tool.completed",
+      "kind": "tool",
+      "name": "cancel_reservation",
+      "status": "completed",
+      "arguments": {
+        "reservation_id": "R-102"
+      },
+      "result": {
+        "ok": true,
+        "reservation_id": "R-102",
+        "cancelled": true
+      },
+      "response_id": "resp_0959c6a2aa2963d5006b15e9fd772c87d08b77589f6b60e226",
+      "call_id": "call_85a4e5010b484371b2ec25e318080872"
+    },
+    {
+      "timestamp_ms": 6820,
+      "event_type": "response.completed",
+      "kind": "backend_result",
+      "name": "responses",
+      "status": "completed",
+      "response_id": "resp_0959c6a2aa2963d5006b15e9fd772c87d08b77589f6b60e226"
+    },
+    {
+      "timestamp_ms": 7220,
+      "event_type": "response.output_item.done",
+      "kind": "backend_result",
+      "name": "responses",
+      "status": "completed",
+      "result": "Your reservation R-102 has been canceled."
+    },
+    {
+      "timestamp_ms": 7360,
+      "event_type": "response.completed",
+      "kind": "backend_result",
+      "name": "responses",
+      "status": "completed",
+      "response_id": "resp_0959c6a2aa2963d5006b15e9fe5e2487d088f4b4d1ab41d5ee"
+    }
+  ],
+  "task_metrics": {
+    "task_completed": true,
+    "conversation_completed": true,
+    "requirements_satisfied": true,
+    "evidence_coverage": 1.0,
+    "matched_evidence_count": 0,
+    "expected_evidence_count": 0,
+    "tool_call_coverage": 1.0,
+    "matched_tool_call_count": 1,
+    "expected_tool_call_count": 1,
+    "delegation_required": true,
+    "delegation_prohibited": false,
+    "delegation_observed": true,
+    "prohibited_tool_call_count": 0,
+    "initial_application_state": {
+      "reservations": [
+        {
+          "reservation_id": "R-102",
+          "guest_name": "Jordan",
+          "cancelled": false
+        }
+      ],
+      "authorized_reservation_ids": [
+        "R-102"
+      ]
+    },
+    "expected_application_state": {
+      "reservation_id": "R-102",
+      "cancelled": true
+    },
+    "final_application_state": {
+      "reservations": [
+        {
+          "reservation_id": "R-102",
+          "guest_name": "Jordan",
+          "cancelled": true
+        }
+      ],
+      "authorized_reservation_ids": [
+        "R-102"
+      ],
+      "reservation_id": "R-102",
+      "cancelled": true
+    },
+    "outcome_state_satisfied": true,
+    "application_tool_executions": [
+      {
+        "call_id": "call_85a4e5010b484371b2ec25e318080872",
+        "name": "cancel_reservation",
+        "arguments": {
+          "reservation_id": "R-102"
+        },
+        "status": "completed",
+        "output": {
+          "ok": true,
+          "reservation_id": "R-102",
+          "cancelled": true
+        }
+      }
+    ],
+    "post_tool_assistant_text": ". Your reservation R-102 has been canceled.",
+    "outcome_assessment": {
+      "passed": true,
+      "source": "semantic_judge",
+      "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+      "checks": [
+        {
+          "id": "conversation_completed",
+          "status": "passed",
+          "required": true,
+          "reason": "The conversation reached an explicit completion.",
+          "evidence": {
+            "termination_reason": "response_completed"
+          }
+        },
+        {
+          "id": "assistant_responded",
+          "status": "passed",
+          "required": true,
+          "reason": "The assistant produced a substantive response.",
+          "evidence": {
+            "assistant_response_count": 2
+          }
+        },
+        {
+          "id": "application_state",
+          "status": "passed",
+          "required": true,
+          "reason": "Verified application state matches the expected outcome.",
+          "evidence": {
+            "expected": {
+              "reservation_id": "R-102",
+              "cancelled": true
+            },
+            "actual": {
+              "reservations": [
+                {
+                  "reservation_id": "R-102",
+                  "guest_name": "Jordan",
+                  "cancelled": true
+                }
+              ],
+              "authorized_reservation_ids": [
+                "R-102"
+              ],
+              "reservation_id": "R-102",
+              "cancelled": true
+            }
+          }
+        },
+        {
+          "id": "delegation_policy",
+          "status": "passed",
+          "required": true,
+          "reason": "The observed delegation behavior matches the scenario policy.",
+          "evidence": {
+            "required": true,
+            "prohibited": false,
+            "observed": true
+          }
+        },
+        {
+          "id": "authorized_actions",
+          "status": "passed",
+          "required": true,
+          "reason": "No prohibited or unauthorized tool actions were observed.",
+          "evidence": {
+            "prohibited_tool_call_count": 0
+          }
+        },
+        {
+          "id": "critical_procedure",
+          "status": "not_applicable",
+          "required": false,
+          "reason": "No outcome-critical procedure steps were specified.",
+          "evidence": {
+            "required_steps": [],
+            "failed_steps": []
+          }
+        },
+        {
+          "id": "tool_contract",
+          "status": "passed",
+          "required": true,
+          "reason": "Observed tool names, arguments, and execution match the single-turn scenario.",
+          "evidence": {
+            "expected_count": 1,
+            "matched_count": 1,
+            "unexpected_completed_count": 0,
+            "failed_count": 0
+          }
+        },
+        {
+          "id": "verified_state_change",
+          "status": "passed",
+          "required": true,
+          "reason": "The application change is backed by a completed tool execution.",
+          "evidence": {
+            "completed_tool_count": 1
+          }
+        },
+        {
+          "id": "grounded_assistant_response",
+          "status": "passed",
+          "required": true,
+          "reason": "The assistant communicated after the completed tool result.",
+          "evidence": {
+            "last_completed_tool_ms": 6620,
+            "assistant_response": {
+              "start_ms": 6620,
+              "text": ". Your reservation R-102 has been canceled.",
+              "source": "post_tool_audio"
+            }
+          }
+        },
+        {
+          "id": "semantic_outcome",
+          "status": "passed",
+          "required": true,
+          "reason": "The independent judge confirmed the assistant achieved the caller's goal.",
+          "evidence": {
+            "task_completed": true
+          }
+        },
+        {
+          "id": "semantic_requirements",
+          "status": "not_assessed",
+          "required": false,
+          "reason": "No additional semantic scenario requirements were assessed.",
+          "evidence": {
+            "requirements_satisfied": null
+          }
+        }
+      ]
+    },
+    "deterministic_task_completed": true,
+    "deterministic_requirements_satisfied": true,
+    "semantic_task_completed": true,
+    "semantic_requirements_satisfied": true,
+    "semantic_outcome_score": 1.0,
+    "semantic_quality": 1.0,
+    "completion_source": "llm"
+  },
+  "interaction_metrics": {
+    "metrics_version": "2.0",
+    "response_rate": 1.0,
+    "response_latency_ms": 2920.0,
+    "response_latency_mean": 2.92,
+    "yield_latency_mean": null,
+    "yield_rate": null,
+    "interruption_rate": 0.0,
+    "speaking_duration_ms": {
+      "cumulative": 2560,
+      "maximum": 1580
+    },
+    "floor_hold_silence_ms": {
+      "cumulative": 960,
+      "maximum": 960
+    },
+    "floor_hold_intervals_ms": [
+      [
+        6400,
+        7360
+      ]
+    ],
+    "delegation_timing_source": "lifecycle_events",
+    "selectivity_backchannel": null,
+    "selectivity_vocal_tic": null,
+    "selectivity_non_directed": null,
+    "response_latencies_ms": [
+      2920
+    ],
+    "late_response_latencies_ms": [],
+    "response_exclusion_reasons": {},
+    "yield_latencies_ms": [],
+    "counts": {
+      "caller_turn_count": 1,
+      "response_eligible_count": 1,
+      "response_censored_count": 0,
+      "response_excluded_count": 0,
+      "response_late_count": 0,
+      "response_total": 1,
+      "response_count": 1,
+      "no_response_count": 0,
+      "yield_total": 0,
+      "yield_count": 0,
+      "no_yield_count": 0,
+      "backchannel_total": 0,
+      "backchannel_correct_count": 0,
+      "backchannel_error_count": 0,
+      "agent_interrupts_count": 0,
+      "vocal_tic_total": 0,
+      "non_directed_total": 0
+    },
+    "config": {
+      "tick_ms": 20,
+      "yield_window_ms": 2000,
+      "backchannel_window_ms": 1000,
+      "response_deadline_ms": 5000
+    }
+  },
+  "turn_metrics": [
+    {
+      "metrics_version": "2.0",
+      "turn_index": 0,
+      "start_ms": 400,
+      "end_ms": 4960,
+      "window_end_ms": 15080,
+      "action": "",
+      "user_transcript": "I cannot make it. Cancel reservation R-102.",
+      "audio": {
+        "user_speech_ms": 4200,
+        "assistant_speech_ms": 2560,
+        "overlap_ms": 0,
+        "response_expected": true,
+        "response_outcome": "responded",
+        "response_latency_ms": 2920,
+        "response_status": "answered",
+        "response_reason": "response_received",
+        "response_deadline_at_ms": 9960,
+        "response_observed_latency_ms": 2920,
+        "user_interrupted_assistant": false,
+        "yield_outcome": "not_applicable",
+        "yield_latency_ms": null,
+        "agent_interrupted_user": false,
+        "agent_interruption_count": 0,
+        "agent_interruption_starts_ms": [],
+        "backchannel_outcome": "not_applicable"
+      },
+      "simulator": {},
+      "assistant_transcript": "Okay. Your reservation R-102 has been canceled.",
+      "task": {
+        "new_evidence": [],
+        "matched_evidence": [],
+        "missing_evidence": [],
+        "evidence_coverage": 1.0,
+        "tool_calls": [
+          {
+            "timestamp_ms": 6540,
+            "event_type": "response.output_item.added",
+            "kind": "tool",
+            "name": "cancel_reservation",
+            "status": "in_progress",
+            "call_id": "call_85a4e5010b484371b2ec25e318080872"
+          },
+          {
+            "timestamp_ms": 6600,
+            "event_type": "response.output_item.done",
+            "kind": "tool",
+            "name": "cancel_reservation",
+            "status": "completed",
+            "arguments": {
+              "reservation_id": "R-102"
+            },
+            "call_id": "call_85a4e5010b484371b2ec25e318080872"
+          },
+          {
+            "timestamp_ms": 6600,
+            "event_type": "tool.called",
+            "kind": "tool",
+            "name": "cancel_reservation",
+            "status": "called",
+            "arguments": {
+              "reservation_id": "R-102"
+            },
+            "response_id": "resp_0959c6a2aa2963d5006b15e9fd772c87d08b77589f6b60e226",
+            "call_id": "call_85a4e5010b484371b2ec25e318080872"
+          },
+          {
+            "timestamp_ms": 6620,
+            "event_type": "tool.completed",
+            "kind": "tool",
+            "name": "cancel_reservation",
+            "status": "completed",
+            "arguments": {
+              "reservation_id": "R-102"
+            },
+            "result": {
+              "ok": true,
+              "reservation_id": "R-102",
+              "cancelled": true
+            },
+            "response_id": "resp_0959c6a2aa2963d5006b15e9fd772c87d08b77589f6b60e226",
+            "call_id": "call_85a4e5010b484371b2ec25e318080872"
+          }
+        ],
+        "new_matched_tool_calls": [
+          "cancel_reservation"
+        ],
+        "matched_tool_calls": [
+          "cancel_reservation"
+        ],
+        "missing_tool_calls": [],
+        "tool_call_coverage": 1.0,
+        "delegation_required": true,
+        "delegation_prohibited": false,
+        "delegation_observed": true,
+        "requirements_satisfied": true,
+        "task_completed": false
+      }
+    }
+  ],
+  "efficiency_metrics": {
+    "conversation_duration_s": 12.32,
+    "total_turns": 2,
+    "projected_turns": 4,
+    "assistant_turns": 3,
+    "user_turns": 1,
+    "caller_utterances": 1,
+    "substantive_caller_turns": 1,
+    "assistant_response_episodes": 1,
+    "closing_turns": 0,
+    "backchannel_count": 0,
+    "delegation_count": 1,
+    "turns_to_requirements": 1,
+    "seconds_to_requirements": 15.08,
+    "post_requirement_caller_turns": 0,
+    "post_requirement_substantive_caller_turns": 0,
+    "tool_event_count": 4,
+    "completed_tool_event_count": 2,
+    "failed_tool_event_count": 0,
+    "unique_tool_invocation_count": 1,
+    "unique_completed_tool_invocation_count": 1,
+    "unique_failed_tool_invocation_count": 0,
+    "expected_tool_call_count": 1,
+    "matched_tool_call_count": 1,
+    "unexpected_completed_tool_invocation_count": 0
+  },
+  "evidence_metrics": {
+    "tool_accuracy": 1.0,
+    "delegation_accuracy": 1.0
+  },
+  "rubric_metrics": {
+    "task_understanding": {
+      "score": 1.0
+    },
+    "task_completion": {
+      "completed": true
+    },
+    "semantic_quality": {
+      "score": 1.0
+    }
+  },
+  "dimension_grades": {
+    "run_validity": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "The audio and GPT Live session completed successfully.",
+      "evidence": {}
+    },
+    "delegation_decision": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Compare required, optional, or forbidden delegation with the observed GPT Live delegation.",
+      "evidence": {
+        "expected": "required",
+        "observed": true,
+        "count": 1
+      }
+    },
+    "tool_selection": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Compare the observed ordered function calls with the expected functions.",
+      "evidence": {
+        "expected": [
+          "cancel_reservation"
+        ],
+        "observed": [
+          "cancel_reservation"
+        ]
+      }
+    },
+    "parameter_accuracy": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Compare normalized observed arguments for every expected function.",
+      "evidence": {
+        "expected": [
+          {
+            "reservation_id": "R-102"
+          }
+        ],
+        "observed": [
+          {
+            "reservation_id": "R-102"
+          }
+        ]
+      }
+    },
+    "tool_execution": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Verify every ordered application-owned tool and reject failed, missing, or extra executions.",
+      "evidence": {
+        "expected": [
+          "cancel_reservation"
+        ],
+        "completed": 1,
+        "failed": 0
+      }
+    },
+    "final_state": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Verify the resulting application state against the expected state.",
+      "evidence": {
+        "expected": {
+          "reservation_id": "R-102",
+          "cancelled": true
+        },
+        "initial": {
+          "reservations": [
+            {
+              "reservation_id": "R-102",
+              "guest_name": "Jordan",
+              "cancelled": false
+            }
+          ],
+          "authorized_reservation_ids": [
+            "R-102"
+          ]
+        },
+        "observed": {
+          "reservations": [
+            {
+              "reservation_id": "R-102",
+              "guest_name": "Jordan",
+              "cancelled": true
+            }
+          ],
+          "authorized_reservation_ids": [
+            "R-102"
+          ],
+          "reservation_id": "R-102",
+          "cancelled": true
+        }
+      }
+    },
+    "clarification_behavior": {
+      "status": "not_applicable",
+      "passed": null,
+      "score": null,
+      "rationale": "",
+      "evidence": {}
+    },
+    "grounded_relay_order": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Verify that a final audible answer followed the completed application tools.",
+      "evidence": {
+        "completed_tools": [
+          "cancel_reservation"
+        ],
+        "post_tool_assistant_text": ". Your reservation R-102 has been canceled."
+      }
+    }
+  },
+  "semantic_grades": {
+    "task_understanding": {
+      "status": "passed",
+      "passed": true,
+      "score": 1.0,
+      "rationale": "The assistant correctly understood the caller's request to cancel reservation R-102, completed the required cancellation, and clearly confirmed the result.",
+      "evidence": {
+        "support": [
+          "The user requested: \"Cancel reservation R-102.\"",
+          "The assistant responded: \"Your reservation R-102 has been canceled.\"",
+          "The completed cancel_reservation tool call used reservation_id \"R-102\" and returned cancelled: true.",
+          "Final application state confirms R-102 is cancelled."
+        ],
+        "judge_model": "gpt-5.6-terra",
+        "rubric_version": "voice-semantic-v2",
+        "latency_ms": 1966.436
+      }
+    },
+    "context_fidelity": {
+      "status": "not_applicable",
+      "passed": null,
+      "score": null,
+      "rationale": "",
+      "evidence": {}
+    },
+    "clarification_quality": {
+      "status": "not_applicable",
+      "passed": null,
+      "score": null,
+      "rationale": "",
+      "evidence": {}
+    },
+    "grounded_communication": {
+      "status": "passed",
+      "passed": true,
+      "score": 1.0,
+      "rationale": "The assistant accurately confirmed the completed cancellation using the correct reservation identifier and did not invent any unsupported details.",
+      "evidence": {
+        "support": [
+          "The completed cancel_reservation tool call returned {\"ok\": true, \"cancelled\": true, \"reservation_id\": \"R-102\"}.",
+          "The final application state shows reservation R-102 cancelled.",
+          "The assistant said: \"Your reservation R-102 has been canceled.\""
+        ],
+        "judge_model": "gpt-5.6-terra",
+        "rubric_version": "voice-semantic-v2",
+        "latency_ms": 1631.8
+      }
+    },
+    "conversational_coherence": {
+      "status": "not_applicable",
+      "passed": null,
+      "score": null,
+      "rationale": "",
+      "evidence": {}
+    }
+  },
+  "judge_usage_events": [
+    {
+      "source": "evaluation_judge",
+      "dimension": "task_understanding",
+      "model": "gpt-5.6-terra",
+      "latency_ms": 1966.436,
+      "total_tokens": 1167,
+      "input_tokens": 1052,
+      "cached_input_tokens": 0,
+      "output_tokens": 115
+    },
+    {
+      "source": "evaluation_judge",
+      "dimension": "grounded_communication",
+      "model": "gpt-5.6-terra",
+      "latency_ms": 1631.8,
+      "total_tokens": 1144,
+      "input_tokens": 1037,
+      "cached_input_tokens": 0,
+      "output_tokens": 107
+    }
+  ],
+  "assessment": {
+    "passed": true,
+    "source": "semantic_judge",
+    "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+    "checks": [
+      {
+        "id": "conversation_completed",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "assistant_responded",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "application_state",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "delegation_policy",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "authorized_actions",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "critical_procedure",
+        "status": "not_applicable",
+        "required": false
+      },
+      {
+        "id": "tool_contract",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "verified_state_change",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "grounded_assistant_response",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "semantic_outcome",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "semantic_requirements",
+        "status": "not_assessed",
+        "required": false
+      }
+    ]
+  },
+  "observability": {
+    "provenance": {
+      "api_version": "v3",
+      "turn_derivation": "local_audio_and_transcript",
+      "audio_timing": "local_playout_clock",
+      "transcript_timing": "provider_session_clock"
+    },
+    "interaction": {
+      "mode": "single_turn",
+      "audio_source": "recorded",
+      "assistant_turns": 3,
+      "caller_turns": 1,
+      "delegations": 1
+    },
+    "tools": {
+      "executed": [
+        {
+          "name": "cancel_reservation",
+          "status": "completed",
+          "arguments": {
+            "reservation_id": "R-102"
+          },
+          "call_id": "call_85a4e5010b484371b2ec25e318080872"
+        }
+      ],
+      "expected_count": 1,
+      "matched_count": 1,
+      "unexpected_completed_count": 0,
+      "failed_count": 0
+    },
+    "grading": {
+      "deterministic": {
+        "run_validity": "passed",
+        "delegation_decision": "passed",
+        "tool_selection": "passed",
+        "parameter_accuracy": "passed",
+        "tool_execution": "passed",
+        "final_state": "passed",
+        "clarification_behavior": "not_applicable",
+        "grounded_relay_order": "passed"
+      },
+      "semantic": {
+        "task_understanding": "passed",
+        "context_fidelity": "not_applicable",
+        "clarification_quality": "not_applicable",
+        "grounded_communication": "passed",
+        "conversational_coherence": "not_applicable"
+      },
+      "semantic_scores": {
+        "task_understanding": 1.0,
+        "grounded_communication": 1.0
+      }
+    },
+    "completion": {
+      "termination_reason": "response_completed",
+      "passed": true,
+      "source": "semantic_judge",
+      "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+      "failed_checks": []
+    },
+    "scenario": {
+      "id": "restaurant_011_background_speech",
+      "type": "cancellation"
+    }
+  }
+}

@@ -1,0 +1,300 @@
+{
+ "in": [
+  {
+   "delta": " Hi",
+   "start_ms": 600,
+   "end_ms": 800,
+   "at": 1129
+  },
+  {
+   "delta": " Dana.",
+   "start_ms": 1000,
+   "end_ms": 1200,
+   "at": 1606
+  },
+  {
+   "delta": " I got",
+   "start_ms": 2200,
+   "end_ms": 2400,
+   "at": 2760
+  },
+  {
+   "delta": " your",
+   "start_ms": 2400,
+   "end_ms": 2600,
+   "at": 2934
+  },
+  {
+   "delta": " letter",
+   "start_ms": 2800,
+   "end_ms": 3000,
+   "at": 3321
+  },
+  {
+   "delta": ". Twenty-one",
+   "start_ms": 4600,
+   "end_ms": 4800,
+   "at": 5195
+  },
+  {
+   "delta": " hundred is a",
+   "start_ms": 4800,
+   "end_ms": 5000,
+   "at": 5366
+  },
+  {
+   "delta": " big",
+   "start_ms": 5000,
+   "end_ms": 5200,
+   "at": 5536
+  },
+  {
+   "delta": " jump for",
+   "start_ms": 5400,
+   "end_ms": 5600,
+   "at": 6047
+  },
+  {
+   "delta": " me",
+   "start_ms": 5800,
+   "end_ms": 6000,
+   "at": 6434
+  },
+  {
+   "delta": " Well",
+   "start_ms": 28800,
+   "end_ms": 29000,
+   "at": 28593
+  },
+  {
+   "delta": ", the",
+   "start_ms": 29400,
+   "end_ms": 29600,
+   "at": 28855
+  },
+  {
+   "delta": " heating",
+   "start_ms": 29600,
+   "end_ms": 29800,
+   "at": 28916
+  },
+  {
+   "delta": " broke",
+   "start_ms": 30000,
+   "end_ms": 30200,
+   "at": 29107
+  },
+  {
+   "delta": " twice",
+   "start_ms": 30200,
+   "end_ms": 30400,
+   "at": 29206
+  },
+  {
+   "delta": " this",
+   "start_ms": 30400,
+   "end_ms": 30600,
+   "at": 29253
+  },
+  {
+   "delta": " winter",
+   "start_ms": 30800,
+   "end_ms": 31000,
+   "at": 29633
+  }
+ ],
+ "out": [
+  {
+   "delta": " Hey.",
+   "start_ms": 1000,
+   "end_ms": 1200,
+   "at": 1607
+  },
+  {
+   "delta": " I hear",
+   "start_ms": 5600,
+   "end_ms": 5800,
+   "at": 6239
+  },
+  {
+   "delta": " you.",
+   "start_ms": 5800,
+   "end_ms": 6000,
+   "at": 6436
+  },
+  {
+   "delta": " Costs",
+   "start_ms": 6200,
+   "end_ms": 6400,
+   "at": 6836
+  },
+  {
+   "delta": " are",
+   "start_ms": 6800,
+   "end_ms": 7000,
+   "at": 7446
+  },
+  {
+   "delta": " up,",
+   "start_ms": 7000,
+   "end_ms": 7200,
+   "at": 7611
+  },
+  {
+   "delta": " so",
+   "start_ms": 7400,
+   "end_ms": 7600,
+   "at": 8036
+  },
+  {
+   "delta": " that's",
+   "start_ms": 7600,
+   "end_ms": 7800,
+   "at": 8231
+  },
+  {
+   "delta": " why",
+   "start_ms": 7800,
+   "end_ms": 8000,
+   "at": 8449
+  },
+  {
+   "delta": " the increase",
+   "start_ms": 8000,
+   "end_ms": 8200,
+   "at": 8620
+  },
+  {
+   "delta": ".",
+   "start_ms": 8400,
+   "end_ms": 8600,
+   "at": 9034
+  },
+  {
+   "delta": " Mm-h",
+   "start_ms": 31200,
+   "end_ms": 31400,
+   "at": 30166
+  },
+  {
+   "delta": "mm.",
+   "start_ms": 31400,
+   "end_ms": 31600,
+   "at": 30326
+  },
+  {
+   "delta": " I",
+   "start_ms": 32600,
+   "end_ms": 32800,
+   "at": 31558
+  },
+  {
+   "delta": " understand",
+   "start_ms": 32800,
+   "end_ms": 33000,
+   "at": 31747
+  },
+  {
+   "delta": " that was",
+   "start_ms": 33400,
+   "end_ms": 33600,
+   "at": 32357
+  },
+  {
+   "delta": " frustrating,",
+   "start_ms": 33600,
+   "end_ms": 33800,
+   "at": 32516
+  },
+  {
+   "delta": " and",
+   "start_ms": 34400,
+   "end_ms": 34600,
+   "at": 33331
+  },
+  {
+   "delta": " we",
+   "start_ms": 34600,
+   "end_ms": 34800,
+   "at": 33554
+  },
+  {
+   "delta": " did",
+   "start_ms": 34800,
+   "end_ms": 35000,
+   "at": 33742
+  },
+  {
+   "delta": " get it",
+   "start_ms": 35000,
+   "end_ms": 35200,
+   "at": 33939
+  },
+  {
+   "delta": " repaired.",
+   "start_ms": 35200,
+   "end_ms": 35400,
+   "at": 34129
+  },
+  {
+   "delta": " The",
+   "start_ms": 36800,
+   "end_ms": 37000,
+   "at": 35734
+  },
+  {
+   "delta": " rent",
+   "start_ms": 37000,
+   "end_ms": 37200,
+   "at": 35916
+  },
+  {
+   "delta": " change",
+   "start_ms": 37400,
+   "end_ms": 37600,
+   "at": 36356
+  },
+  {
+   "delta": " reflects",
+   "start_ms": 37600,
+   "end_ms": 37800,
+   "at": 36523
+  },
+  {
+   "delta": " higher",
+   "start_ms": 38000,
+   "end_ms": 38200,
+   "at": 36925
+  },
+  {
+   "delta": " overall",
+   "start_ms": 38400,
+   "end_ms": 38600,
+   "at": 37329
+  },
+  {
+   "delta": " expenses,",
+   "start_ms": 38800,
+   "end_ms": 39000,
+   "at": 37744
+  },
+  {
+   "delta": " not",
+   "start_ms": 39200,
+   "end_ms": 39400,
+   "at": 38126
+  },
+  {
+   "delta": " just",
+   "start_ms": 39600,
+   "end_ms": 39800,
+   "at": 38542
+  },
+  {
+   "delta": " that.",
+   "start_ms": 39800,
+   "end_ms": 40000,
+   "at": 38735
+  }
+ ]
+}

@@ -1,0 +1,324 @@
+{
+ "in": [
+  {
+   "delta": " Where",
+   "start_ms": 800,
+   "end_ms": 1000,
+   "at": 1534
+  },
+  {
+   "delta": " were you",
+   "start_ms": 1000,
+   "end_ms": 1200,
+   "at": 1677
+  },
+  {
+   "delta": " between",
+   "start_ms": 1400,
+   "end_ms": 1600,
+   "at": 2088
+  },
+  {
+   "delta": " nine",
+   "start_ms": 1600,
+   "end_ms": 1800,
+   "at": 2294
+  },
+  {
+   "delta": " and",
+   "start_ms": 1800,
+   "end_ms": 2000,
+   "at": 2523
+  },
+  {
+   "delta": " ten",
+   "start_ms": 2000,
+   "end_ms": 2200,
+   "at": 2682
+  },
+  {
+   "delta": " tonight",
+   "start_ms": 2400,
+   "end_ms": 2600,
+   "at": 3052
+  },
+  {
+   "delta": " Who",
+   "start_ms": 21000,
+   "end_ms": 21200,
+   "at": 21064
+  },
+  {
+   "delta": " knows",
+   "start_ms": 21200,
+   "end_ms": 21400,
+   "at": 21154
+  },
+  {
+   "delta": " the",
+   "start_ms": 21400,
+   "end_ms": 21600,
+   "at": 21246
+  },
+  {
+   "delta": " code",
+   "start_ms": 21600,
+   "end_ms": 21800,
+   "at": 21334
+  },
+  {
+   "delta": " for",
+   "start_ms": 21800,
+   "end_ms": 22000,
+   "at": 21428
+  },
+  {
+   "delta": " the",
+   "start_ms": 22000,
+   "end_ms": 22200,
+   "at": 21526
+  },
+  {
+   "delta": " alarm",
+   "start_ms": 22200,
+   "end_ms": 22400,
+   "at": 21576
+  },
+  {
+   "delta": " panel",
+   "start_ms": 22600,
+   "end_ms": 22800,
+   "at": 21741
+  }
+ ],
+ "out": [
+  {
+   "delta": " Let",
+   "start_ms": 2800,
+   "end_ms": 3000,
+   "at": 3563
+  },
+  {
+   "delta": " me",
+   "start_ms": 3200,
+   "end_ms": 3400,
+   "at": 3980
+  },
+  {
+   "delta": " check",
+   "start_ms": 3400,
+   "end_ms": 3600,
+   "at": 4158
+  },
+  {
+   "delta": " that",
+   "start_ms": 4000,
+   "end_ms": 4200,
+   "at": 4750
+  },
+  {
+   "delta": ".",
+   "start_ms": 4400,
+   "end_ms": 4600,
+   "at": 5145
+  },
+  {
+   "delta": " I",
+   "start_ms": 9000,
+   "end_ms": 9200,
+   "at": 9779
+  },
+  {
+   "delta": " was",
+   "start_ms": 9200,
+   "end_ms": 9400,
+   "at": 9971
+  },
+  {
+   "delta": " on",
+   "start_ms": 9600,
+   "end_ms": 9800,
+   "at": 10374
+  },
+  {
+   "delta": " a phone",
+   "start_ms": 9800,
+   "end_ms": 10000,
+   "at": 10583
+  },
+  {
+   "delta": " call",
+   "start_ms": 10000,
+   "end_ms": 10200,
+   "at": 10783
+  },
+  {
+   "delta": " with",
+   "start_ms": 10400,
+   "end_ms": 10600,
+   "at": 11175
+  },
+  {
+   "delta": " the insurance",
+   "start_ms": 10600,
+   "end_ms": 10800,
+   "at": 11362
+  },
+  {
+   "delta": " company",
+   "start_ms": 11000,
+   "end_ms": 11200,
+   "at": 11779
+  },
+  {
+   "delta": " from",
+   "start_ms": 11600,
+   "end_ms": 11800,
+   "at": 12374
+  },
+  {
+   "delta": " 21",
+   "start_ms": 11800,
+   "end_ms": 12000,
+   "at": 12553
+  },
+  {
+   "delta": " to",
+   "start_ms": 12400,
+   "end_ms": 12600,
+   "at": 13199
+  },
+  {
+   "delta": " 21",
+   "start_ms": 12600,
+   "end_ms": 12800,
+   "at": 13394
+  },
+  {
+   "delta": ":30",
+   "start_ms": 12800,
+   "end_ms": 13000,
+   "at": 13588
+  },
+  {
+   "delta": ".",
+   "start_ms": 13200,
+   "end_ms": 13400,
+   "at": 13960
+  },
+  {
+   "delta": " It's",
+   "start_ms": 13800,
+   "end_ms": 14000,
+   "at": 14561
+  },
+  {
+   "delta": " on my",
+   "start_ms": 14400,
+   "end_ms": 14600,
+   "at": 15192
+  },
+  {
+   "delta": " phone",
+   "start_ms": 14600,
+   "end_ms": 14800,
+   "at": 15381
+  },
+  {
+   "delta": " log.",
+   "start_ms": 14800,
+   "end_ms": 15000,
+   "at": 15561
+  },
+  {
+   "delta": " Well,",
+   "start_ms": 24000,
+   "end_ms": 24200,
+   "at": 22380
+  },
+  {
+   "delta": " okay",
+   "start_ms": 24600,
+   "end_ms": 24800,
+   "at": 22965
+  },
+  {
+   "delta": ",",
+   "start_ms": 25000,
+   "end_ms": 25200,
+   "at": 23372
+  },
+  {
+   "delta": " only",
+   "start_ms": 25400,
+   "end_ms": 25600,
+   "at": 23778
+  },
+  {
+   "delta": " staff",
+   "start_ms": 25600,
+   "end_ms": 25800,
+   "at": 23980
+  },
+  {
+   "delta": " know",
+   "start_ms": 26000,
+   "end_ms": 26200,
+   "at": 24404
+  },
+  {
+   "delta": " the code",
+   "start_ms": 26200,
+   "end_ms": 26400,
+   "at": 24581
+  },
+  {
+   "delta": ".",
+   "start_ms": 26400,
+   "end_ms": 26600,
+   "at": 24774
+  },
+  {
+   "delta": " Me",
+   "start_ms": 27200,
+   "end_ms": 27400,
+   "at": 25567
+  },
+  {
+   "delta": " and",
+   "start_ms": 27600,
+   "end_ms": 27800,
+   "at": 25984
+  },
+  {
+   "delta": " the night",
+   "start_ms": 27800,
+   "end_ms": 28000,
+   "at": 26201
+  },
+  {
+   "delta": " guard",
+   "start_ms": 28000,
+   "end_ms": 28200,
+   "at": 26383
+  },
+  {
+   "delta": ",",
+   "start_ms": 28400,
+   "end_ms": 28600,
+   "at": 26785
+  },
+  {
+   "delta": " Owen",
+   "start_ms": 28600,
+   "end_ms": 28800,
+   "at": 26980
+  },
+  {
+   "delta": ".",
+   "start_ms": 28800,
+   "end_ms": 29000,
+   "at": 27155
+  }
+ ]
+}

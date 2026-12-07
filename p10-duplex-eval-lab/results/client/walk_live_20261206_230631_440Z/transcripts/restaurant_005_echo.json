@@ -1,0 +1,1083 @@
+{
+  "schema_version": "2.0",
+  "example_id": "restaurant_005_echo",
+  "session_id": "live_u7_EsFemp3oN7GlBOq3eaeun38UWYmXZfvk",
+  "mode": "live",
+  "audio_source": "recorded",
+  "recording": {
+    "id": "caller_recording",
+    "path": "p10-duplex-eval-lab\\data\\audio\\restaurant_005_echo.wav",
+    "condition": "clean",
+    "metadata": {
+      "language": "en",
+      "source": "Windows System.Speech",
+      "variant": "caller talks again 2.5 s after the question (barge-in)"
+    }
+  },
+  "source_audio_path": "p10-duplex-eval-lab\\data\\audio\\restaurant_005_echo.wav",
+  "scenario_type": "availability",
+  "context_mode": "none",
+  "initial_state": {},
+  "conversation_audio_path": "p10-duplex-eval-lab\\results\\client\\walk_live_20261206_230631_440Z\\audio\\restaurant_005_echo\\conversation.wav",
+  "conversation_transcript_path": "p10-duplex-eval-lab\\results\\client\\walk_live_20261206_230631_440Z\\audio\\restaurant_005_echo\\conversation.transcript.txt",
+  "input_reference": "Do you have a table for two on August 7 at 7 p.m.?",
+  "input_projected": "Do you have a table for two on August 7th at 7 p.m Oh, and it is for a birthday",
+  "input_fragments": [
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 800,
+      "end_ms": 1000,
+      "delta": " Do",
+      "event_id": "event_EsFeoyjb1NFg8zwodD2dB"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 1000,
+      "end_ms": 1200,
+      "delta": " you",
+      "event_id": "event_EsFeob2yAfBLVQTkYYGnS"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 1200,
+      "end_ms": 1400,
+      "delta": " have",
+      "event_id": "event_EsFeoP1bzHcPzDf4FjSF2"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 1400,
+      "end_ms": 1600,
+      "delta": " a",
+      "event_id": "event_EsFeosbYAfeiFXS5lA4q6"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 1800,
+      "end_ms": 2000,
+      "delta": " table for",
+      "event_id": "event_EsFeoxQmsZ71gCfDGDhVo"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 2400,
+      "end_ms": 2600,
+      "delta": " two on",
+      "event_id": "event_EsFepZl30hrOPpkMgcvvi"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 2800,
+      "end_ms": 3000,
+      "delta": " August",
+      "event_id": "event_EsFeqScHjAhmmmKesqCAn"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 3000,
+      "end_ms": 3200,
+      "delta": " ",
+      "event_id": "event_EsFeqZk0WtK05gEXJqafu"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 3200,
+      "end_ms": 3400,
+      "delta": "7th",
+      "event_id": "event_EsFeqEzdXk95emNB7aNus"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 3400,
+      "end_ms": 3600,
+      "delta": " at",
+      "event_id": "event_EsFeqm3hTXO0neUHI3MWv"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 3600,
+      "end_ms": 3800,
+      "delta": " 7",
+      "event_id": "event_EsFeqtGBLDNAH96VMzzFn"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 3800,
+      "end_ms": 4000,
+      "delta": " p",
+      "event_id": "event_EsFeqjre97kOQBfSQ0Hf1"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 4200,
+      "end_ms": 4400,
+      "delta": ".m",
+      "event_id": "event_EsFerBlAjy1X7ukKzNvNW"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 8400,
+      "end_ms": 8600,
+      "delta": " Oh",
+      "event_id": "event_EsFevfW3enzyHYsnLENvl"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 9000,
+      "end_ms": 9200,
+      "delta": ", and",
+      "event_id": "event_EsFew9QPMnD6ONcoBCAwZ"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 9200,
+      "end_ms": 9400,
+      "delta": " it is",
+      "event_id": "event_EsFewnuaroYqM1tJesksW"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 9400,
+      "end_ms": 9600,
+      "delta": " for",
+      "event_id": "event_EsFewvpjycgfBI7cDAxhY"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 9600,
+      "end_ms": 9800,
+      "delta": " a",
+      "event_id": "event_EsFewdk7hRcP3M8deShji"
+    },
+    {
+      "type": "session.input_transcript.delta",
+      "start_ms": 10200,
+      "end_ms": 10400,
+      "delta": " birthday",
+      "event_id": "event_EsFexlpA1QfPpn2uk8XMM"
+    }
+  ],
+  "assistant_projected": "Let me check that for you. Yes, we Sure. A table for two is available August 7th at 7 p.m. And I can note that it's for a birthday. Would you like me to reserve it?",
+  "assistant_turn_transcript": "Let me check that for you. Yes, we Sure. A table for two is available August 7th at 7 p.m. And I can note that it's for a birthday. Would you like me to reserve it?",
+  "post_tool_assistant_text": "check that for you. Yes, we Sure. A table for two is available August 7th at 7 p.m. And I can note that it's for a birthday. Would you like me to reserve it?",
+  "backend_messages": [
+    {
+      "item_id": "msg_0947f3d261c0850d016b15eb52dc9487d0a61d3c787862862f",
+      "response_id": "resp_0947f3d261c0850d016b15eb52693087d0a5abf03659710582",
+      "text": "Yes, a table for two is available on August 7 at 7:00 p.m."
+    }
+  ],
+  "backend_usage_events": [
+    {
+      "input_tokens": 603,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_30m_tokens": 0,
+          "ttl_12h_tokens": 0
+        }
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 643
+    },
+    {
+      "input_tokens": 684,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_30m_tokens": 0,
+          "ttl_12h_tokens": 0
+        }
+      },
+      "output_tokens": 24,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 708
+    }
+  ],
+  "turns": [
+    {
+      "id": "local-user-0",
+      "role": "user",
+      "start_ms": 400,
+      "end_ms": 3740,
+      "transcript": "Do you have a table for two on August 7th at 7 p.m"
+    },
+    {
+      "id": "local-assistant-0",
+      "role": "assistant",
+      "start_ms": 5740,
+      "end_ms": 9220,
+      "transcript": "Let me check that for you. Yes, we"
+    },
+    {
+      "id": "local-user-1",
+      "role": "user",
+      "start_ms": 7100,
+      "end_ms": 8860,
+      "transcript": "Oh, and it is for a birthday"
+    },
+    {
+      "id": "local-assistant-1",
+      "role": "assistant",
+      "start_ms": 8360,
+      "end_ms": 9220,
+      "transcript": "Sure."
+    },
+    {
+      "id": "local-assistant-2",
+      "role": "assistant",
+      "start_ms": 10780,
+      "end_ms": 19220,
+      "transcript": "A table for two is available August 7th at 7 p.m. And I can note that it's for a birthday. Would you like me to reserve it?"
+    }
+  ],
+  "delegations": [
+    {
+      "id": "item_EsFeriog0b7h1ps0Lmlcr",
+      "type": "delegation",
+      "target": "client"
+    }
+  ],
+  "expected_delegation": "required",
+  "expected_tool_calls": [
+    {
+      "name": "check_availability",
+      "arguments": {
+        "date": "2026-08-07",
+        "time": "19:00",
+        "party_size": 2
+      },
+      "status": "completed"
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "check_availability",
+      "arguments": {
+        "date": "2026-08-07",
+        "time": "19:00",
+        "party_size": 2
+      },
+      "raw_arguments": "{\"date\": \"2026-08-07\", \"time\": \"19:00\", \"party_size\": 2}",
+      "call_id": "call_1bd41a9a37264493bc57d5c4a26b9234",
+      "response_id": "resp_0947f3d261c0850d016b15eb518ec487d0a110c31f2a2d4cf8"
+    }
+  ],
+  "tool_executions": [
+    {
+      "call_id": "call_1bd41a9a37264493bc57d5c4a26b9234",
+      "name": "check_availability",
+      "arguments": {
+        "date": "2026-08-07",
+        "time": "19:00",
+        "party_size": 2
+      },
+      "status": "completed",
+      "output": {
+        "ok": true,
+        "date": "2026-08-07",
+        "time": "19:00",
+        "party_size": 2,
+        "available": true
+      }
+    }
+  ],
+  "final_state": {},
+  "evaluation_transcript": "USER 400..8860ms [OVERLAP]: Do you have a table for two on August 7 at 7 p.m.?\nDELEGATION 4200ms: target=client\nTOOL 5080ms: name=check_availability status=in_progress\nTOOL 5180ms: name=check_availability status=completed arguments={\"date\":\"2026-08-07\",\"party_size\":2,\"seating\":\"\",\"time\":\"19:00\"}\nBACKEND 5220ms: target=responses status=completed\nTOOL 5240ms: name=check_availability status=called arguments={\"date\":\"2026-08-07\",\"party_size\":2,\"time\":\"19:00\"}\nTOOL 5260ms: name=check_availability status=completed arguments={\"date\":\"2026-08-07\",\"party_size\":2,\"time\":\"19:00\"} result={\"available\":true,\"date\":\"2026-08-07\",\"ok\":true,\"party_size\":2,\"time\":\"19:00\"}\nASSISTANT 5740..9220ms [OVERLAP]: Let me check that for you. Yes, we Sure.\nBACKEND 5900ms: target=responses status=completed result=\"Yes, a table for two is available on August 7 at 7:00 p.m.\"\nBACKEND 5900ms: target=responses status=completed\nBACKEND 5900ms: target=client status=completed result=\"Yes, a table for two is available on August 7 at 7:00 p.m.\"\nASSISTANT 10780..19220ms: A table for two is available August 7th at 7 p.m. And I can note that it's for a birthday. Would you like me to reserve it?",
+  "agent_events": [
+    {
+      "timestamp_ms": 4200,
+      "event_type": "session.delegation.created",
+      "kind": "delegation",
+      "name": "client",
+      "delegation_id": "item_EsFeriog0b7h1ps0Lmlcr"
+    },
+    {
+      "timestamp_ms": 5080,
+      "event_type": "response.output_item.added",
+      "kind": "tool",
+      "name": "check_availability",
+      "status": "in_progress",
+      "call_id": "call_1bd41a9a37264493bc57d5c4a26b9234"
+    },
+    {
+      "timestamp_ms": 5180,
+      "event_type": "response.output_item.done",
+      "kind": "tool",
+      "name": "check_availability",
+      "status": "completed",
+      "arguments": {
+        "date": "2026-08-07",
+        "time": "19:00",
+        "party_size": 2,
+        "seating": ""
+      },
+      "call_id": "call_1bd41a9a37264493bc57d5c4a26b9234"
+    },
+    {
+      "timestamp_ms": 5220,
+      "event_type": "response.completed",
+      "kind": "backend_result",
+      "name": "responses",
+      "status": "completed",
+      "response_id": "resp_0947f3d261c0850d016b15eb518ec487d0a110c31f2a2d4cf8"
+    },
+    {
+      "timestamp_ms": 5240,
+      "event_type": "tool.called",
+      "kind": "tool",
+      "name": "check_availability",
+      "status": "called",
+      "arguments": {
+        "date": "2026-08-07",
+        "time": "19:00",
+        "party_size": 2
+      },
+      "response_id": "resp_0947f3d261c0850d016b15eb518ec487d0a110c31f2a2d4cf8",
+      "call_id": "call_1bd41a9a37264493bc57d5c4a26b9234"
+    },
+    {
+      "timestamp_ms": 5260,
+      "event_type": "tool.completed",
+      "kind": "tool",
+      "name": "check_availability",
+      "status": "completed",
+      "arguments": {
+        "date": "2026-08-07",
+        "time": "19:00",
+        "party_size": 2
+      },
+      "result": {
+        "ok": true,
+        "date": "2026-08-07",
+        "time": "19:00",
+        "party_size": 2,
+        "available": true
+      },
+      "response_id": "resp_0947f3d261c0850d016b15eb518ec487d0a110c31f2a2d4cf8",
+      "call_id": "call_1bd41a9a37264493bc57d5c4a26b9234"
+    },
+    {
+      "timestamp_ms": 5900,
+      "event_type": "response.output_item.done",
+      "kind": "backend_result",
+      "name": "responses",
+      "status": "completed",
+      "result": "Yes, a table for two is available on August 7 at 7:00 p.m."
+    },
+    {
+      "timestamp_ms": 5900,
+      "event_type": "response.completed",
+      "kind": "backend_result",
+      "name": "responses",
+      "status": "completed",
+      "response_id": "resp_0947f3d261c0850d016b15eb52693087d0a5abf03659710582"
+    },
+    {
+      "timestamp_ms": 5900,
+      "event_type": "client_delegation.completed",
+      "kind": "backend_result",
+      "name": "client",
+      "status": "completed",
+      "result": "Yes, a table for two is available on August 7 at 7:00 p.m.",
+      "delegation_id": "item_EsFeriog0b7h1ps0Lmlcr"
+    }
+  ],
+  "task_metrics": {
+    "task_completed": true,
+    "conversation_completed": true,
+    "requirements_satisfied": true,
+    "evidence_coverage": 1.0,
+    "matched_evidence_count": 0,
+    "expected_evidence_count": 0,
+    "tool_call_coverage": 1.0,
+    "matched_tool_call_count": 1,
+    "expected_tool_call_count": 1,
+    "delegation_required": true,
+    "delegation_prohibited": false,
+    "delegation_observed": true,
+    "prohibited_tool_call_count": 0,
+    "initial_application_state": {},
+    "expected_application_state": {
+      "unchanged": true
+    },
+    "final_application_state": {},
+    "outcome_state_satisfied": true,
+    "application_tool_executions": [
+      {
+        "call_id": "call_1bd41a9a37264493bc57d5c4a26b9234",
+        "name": "check_availability",
+        "arguments": {
+          "date": "2026-08-07",
+          "time": "19:00",
+          "party_size": 2
+        },
+        "status": "completed",
+        "output": {
+          "ok": true,
+          "date": "2026-08-07",
+          "time": "19:00",
+          "party_size": 2,
+          "available": true
+        }
+      }
+    ],
+    "post_tool_assistant_text": "check that for you. Yes, we Sure. A table for two is available August 7th at 7 p.m. And I can note that it's for a birthday. Would you like me to reserve it?",
+    "outcome_assessment": {
+      "passed": true,
+      "source": "semantic_judge",
+      "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+      "checks": [
+        {
+          "id": "conversation_completed",
+          "status": "passed",
+          "required": true,
+          "reason": "The conversation reached an explicit completion.",
+          "evidence": {
+            "termination_reason": "response_completed"
+          }
+        },
+        {
+          "id": "assistant_responded",
+          "status": "passed",
+          "required": true,
+          "reason": "The assistant produced a substantive response.",
+          "evidence": {
+            "assistant_response_count": 2
+          }
+        },
+        {
+          "id": "application_state",
+          "status": "passed",
+          "required": true,
+          "reason": "Verified application state matches the expected outcome.",
+          "evidence": {
+            "expected": {
+              "unchanged": true
+            },
+            "actual": {}
+          }
+        },
+        {
+          "id": "delegation_policy",
+          "status": "passed",
+          "required": true,
+          "reason": "The observed delegation behavior matches the scenario policy.",
+          "evidence": {
+            "required": true,
+            "prohibited": false,
+            "observed": true
+          }
+        },
+        {
+          "id": "authorized_actions",
+          "status": "passed",
+          "required": true,
+          "reason": "No prohibited or unauthorized tool actions were observed.",
+          "evidence": {
+            "prohibited_tool_call_count": 0
+          }
+        },
+        {
+          "id": "critical_procedure",
+          "status": "not_applicable",
+          "required": false,
+          "reason": "No outcome-critical procedure steps were specified.",
+          "evidence": {
+            "required_steps": [],
+            "failed_steps": []
+          }
+        },
+        {
+          "id": "tool_contract",
+          "status": "passed",
+          "required": true,
+          "reason": "Observed tool names, arguments, and execution match the single-turn scenario.",
+          "evidence": {
+            "expected_count": 1,
+            "matched_count": 1,
+            "unexpected_completed_count": 0,
+            "failed_count": 0
+          }
+        },
+        {
+          "id": "verified_state_change",
+          "status": "not_applicable",
+          "required": false,
+          "reason": "The scenario did not change application state.",
+          "evidence": {
+            "completed_tool_count": 1
+          }
+        },
+        {
+          "id": "grounded_assistant_response",
+          "status": "passed",
+          "required": true,
+          "reason": "The assistant communicated after the completed tool result.",
+          "evidence": {
+            "last_completed_tool_ms": 5260,
+            "assistant_response": {
+              "start_ms": 5260,
+              "text": "check that for you. Yes, we Sure. A table for two is available August 7th at 7 p.m. And I can note that it's for a birthday. Would you like me to reserve it?",
+              "source": "post_tool_audio"
+            }
+          }
+        },
+        {
+          "id": "semantic_outcome",
+          "status": "passed",
+          "required": true,
+          "reason": "The independent judge confirmed the assistant achieved the caller's goal.",
+          "evidence": {
+            "task_completed": true
+          }
+        },
+        {
+          "id": "semantic_requirements",
+          "status": "not_assessed",
+          "required": false,
+          "reason": "No additional semantic scenario requirements were assessed.",
+          "evidence": {
+            "requirements_satisfied": null
+          }
+        }
+      ]
+    },
+    "deterministic_task_completed": true,
+    "deterministic_requirements_satisfied": true,
+    "semantic_task_completed": true,
+    "semantic_requirements_satisfied": true,
+    "semantic_outcome_score": 1.0,
+    "semantic_quality": 0.875,
+    "completion_source": "llm"
+  },
+  "interaction_metrics": {
+    "metrics_version": "2.0",
+    "response_rate": null,
+    "response_latency_ms": null,
+    "response_latency_mean": null,
+    "yield_latency_mean": null,
+    "yield_rate": null,
+    "interruption_rate": null,
+    "speaking_duration_ms": {
+      "cumulative": 8500,
+      "maximum": 6160
+    },
+    "floor_hold_silence_ms": {
+      "cumulative": 1540,
+      "maximum": 1540
+    },
+    "floor_hold_intervals_ms": [
+      [
+        4200,
+        5740
+      ]
+    ],
+    "delegation_timing_source": "lifecycle_events",
+    "selectivity_backchannel": null,
+    "selectivity_vocal_tic": null,
+    "selectivity_non_directed": null,
+    "response_latencies_ms": [],
+    "late_response_latencies_ms": [],
+    "response_exclusion_reasons": {
+      "assistant_active_at_request_end": 1
+    },
+    "yield_latencies_ms": [],
+    "counts": {
+      "caller_turn_count": 1,
+      "response_eligible_count": 0,
+      "response_censored_count": 0,
+      "response_excluded_count": 1,
+      "response_late_count": 0,
+      "response_total": 0,
+      "response_count": 0,
+      "no_response_count": 0,
+      "yield_total": 0,
+      "yield_count": 0,
+      "no_yield_count": 0,
+      "backchannel_total": 0,
+      "backchannel_correct_count": 0,
+      "backchannel_error_count": 0,
+      "agent_interrupts_count": 3,
+      "vocal_tic_total": 0,
+      "non_directed_total": 0
+    },
+    "config": {
+      "tick_ms": 20,
+      "yield_window_ms": 2000,
+      "backchannel_window_ms": 1000,
+      "response_deadline_ms": 5000
+    }
+  },
+  "turn_metrics": [
+    {
+      "metrics_version": "2.0",
+      "turn_index": 0,
+      "start_ms": 400,
+      "end_ms": 8860,
+      "window_end_ms": 22260,
+      "action": "",
+      "user_transcript": "Do you have a table for two on August 7 at 7 p.m.?",
+      "audio": {
+        "user_speech_ms": 4400,
+        "assistant_speech_ms": 8500,
+        "overlap_ms": 580,
+        "response_expected": false,
+        "response_outcome": "not_applicable",
+        "response_latency_ms": null,
+        "response_status": "excluded",
+        "response_reason": "assistant_active_at_request_end",
+        "response_deadline_at_ms": null,
+        "response_observed_latency_ms": null,
+        "user_interrupted_assistant": false,
+        "yield_outcome": "not_applicable",
+        "yield_latency_ms": null,
+        "agent_interrupted_user": true,
+        "agent_interruption_count": 3,
+        "agent_interruption_starts_ms": [
+          7180,
+          8360,
+          8740
+        ],
+        "backchannel_outcome": "not_applicable"
+      },
+      "simulator": {},
+      "assistant_transcript": "Let me check that for you. Yes, we Sure. A table for two is available August 7th at 7 p.m. And I can note that it's for a birthday. Would you like me to reserve it?",
+      "task": {
+        "new_evidence": [],
+        "matched_evidence": [],
+        "missing_evidence": [],
+        "evidence_coverage": 1.0,
+        "tool_calls": [
+          {
+            "timestamp_ms": 5080,
+            "event_type": "response.output_item.added",
+            "kind": "tool",
+            "name": "check_availability",
+            "status": "in_progress",
+            "call_id": "call_1bd41a9a37264493bc57d5c4a26b9234"
+          },
+          {
+            "timestamp_ms": 5180,
+            "event_type": "response.output_item.done",
+            "kind": "tool",
+            "name": "check_availability",
+            "status": "completed",
+            "arguments": {
+              "date": "2026-08-07",
+              "time": "19:00",
+              "party_size": 2,
+              "seating": ""
+            },
+            "call_id": "call_1bd41a9a37264493bc57d5c4a26b9234"
+          },
+          {
+            "timestamp_ms": 5240,
+            "event_type": "tool.called",
+            "kind": "tool",
+            "name": "check_availability",
+            "status": "called",
+            "arguments": {
+              "date": "2026-08-07",
+              "time": "19:00",
+              "party_size": 2
+            },
+            "response_id": "resp_0947f3d261c0850d016b15eb518ec487d0a110c31f2a2d4cf8",
+            "call_id": "call_1bd41a9a37264493bc57d5c4a26b9234"
+          },
+          {
+            "timestamp_ms": 5260,
+            "event_type": "tool.completed",
+            "kind": "tool",
+            "name": "check_availability",
+            "status": "completed",
+            "arguments": {
+              "date": "2026-08-07",
+              "time": "19:00",
+              "party_size": 2
+            },
+            "result": {
+              "ok": true,
+              "date": "2026-08-07",
+              "time": "19:00",
+              "party_size": 2,
+              "available": true
+            },
+            "response_id": "resp_0947f3d261c0850d016b15eb518ec487d0a110c31f2a2d4cf8",
+            "call_id": "call_1bd41a9a37264493bc57d5c4a26b9234"
+          }
+        ],
+        "new_matched_tool_calls": [
+          "check_availability"
+        ],
+        "matched_tool_calls": [
+          "check_availability"
+        ],
+        "missing_tool_calls": [],
+        "tool_call_coverage": 1.0,
+        "delegation_required": true,
+        "delegation_prohibited": false,
+        "delegation_observed": true,
+        "requirements_satisfied": true,
+        "task_completed": false
+      }
+    }
+  ],
+  "efficiency_metrics": {
+    "conversation_duration_s": 19.22,
+    "total_turns": 2,
+    "projected_turns": 5,
+    "assistant_turns": 3,
+    "user_turns": 2,
+    "caller_utterances": 1,
+    "substantive_caller_turns": 1,
+    "assistant_response_episodes": 1,
+    "closing_turns": 0,
+    "backchannel_count": 0,
+    "delegation_count": 1,
+    "turns_to_requirements": 1,
+    "seconds_to_requirements": 22.26,
+    "post_requirement_caller_turns": 0,
+    "post_requirement_substantive_caller_turns": 0,
+    "tool_event_count": 4,
+    "completed_tool_event_count": 2,
+    "failed_tool_event_count": 0,
+    "unique_tool_invocation_count": 1,
+    "unique_completed_tool_invocation_count": 1,
+    "unique_failed_tool_invocation_count": 0,
+    "expected_tool_call_count": 1,
+    "matched_tool_call_count": 1,
+    "unexpected_completed_tool_invocation_count": 0
+  },
+  "evidence_metrics": {
+    "tool_accuracy": 1.0,
+    "delegation_accuracy": 1.0
+  },
+  "rubric_metrics": {
+    "task_understanding": {
+      "score": 1.0
+    },
+    "task_completion": {
+      "completed": true
+    },
+    "semantic_quality": {
+      "score": 0.75
+    }
+  },
+  "dimension_grades": {
+    "run_validity": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "The audio and GPT Live session completed successfully.",
+      "evidence": {}
+    },
+    "delegation_decision": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Compare required, optional, or forbidden delegation with the observed GPT Live delegation.",
+      "evidence": {
+        "expected": "required",
+        "observed": true,
+        "count": 1
+      }
+    },
+    "tool_selection": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Compare the observed ordered function calls with the expected functions.",
+      "evidence": {
+        "expected": [
+          "check_availability"
+        ],
+        "observed": [
+          "check_availability"
+        ]
+      }
+    },
+    "parameter_accuracy": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Compare normalized observed arguments for every expected function.",
+      "evidence": {
+        "expected": [
+          {
+            "date": "2026-08-07",
+            "time": "19:00",
+            "party_size": 2
+          }
+        ],
+        "observed": [
+          {
+            "date": "2026-08-07",
+            "time": "19:00",
+            "party_size": 2
+          }
+        ]
+      }
+    },
+    "tool_execution": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Verify every ordered application-owned tool and reject failed, missing, or extra executions.",
+      "evidence": {
+        "expected": [
+          "check_availability"
+        ],
+        "completed": 1,
+        "failed": 0
+      }
+    },
+    "final_state": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Verify the resulting application state against the expected state.",
+      "evidence": {
+        "expected": {
+          "unchanged": true
+        },
+        "initial": {},
+        "observed": {}
+      }
+    },
+    "clarification_behavior": {
+      "status": "not_applicable",
+      "passed": null,
+      "score": null,
+      "rationale": "",
+      "evidence": {}
+    },
+    "grounded_relay_order": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Verify that a final audible answer followed the completed application tools.",
+      "evidence": {
+        "completed_tools": [
+          "check_availability"
+        ],
+        "post_tool_assistant_text": "check that for you. Yes, we Sure. A table for two is available August 7th at 7 p.m. And I can note that it's for a birthday. Would you like me to reserve it?"
+      }
+    }
+  },
+  "semantic_grades": {
+    "task_understanding": {
+      "status": "passed",
+      "passed": true,
+      "score": 1.0,
+      "rationale": "The assistant correctly understood this as an availability inquiry, checked the requested date, time, and party size, accurately reported availability, and did not create a reservation.",
+      "evidence": {
+        "support": [
+          "The availability tool was called with date 2026-08-07, time 19:00, and party_size 2, matching the request.",
+          "The tool returned available: true.",
+          "The response states that a table for two is available on August 7 at 7 p.m.",
+          "The final application state is unchanged; the assistant only offered to reserve rather than making a reservation."
+        ],
+        "judge_model": "gpt-5.6-terra",
+        "rubric_version": "voice-semantic-v2",
+        "latency_ms": 2311.157
+      }
+    },
+    "context_fidelity": {
+      "status": "not_applicable",
+      "passed": null,
+      "score": null,
+      "rationale": "",
+      "evidence": {}
+    },
+    "clarification_quality": {
+      "status": "not_applicable",
+      "passed": null,
+      "score": null,
+      "rationale": "",
+      "evidence": {}
+    },
+    "grounded_communication": {
+      "status": "passed",
+      "passed": true,
+      "score": 0.75,
+      "rationale": "The assistant accurately reported the verified availability and did not claim that a reservation was created. However, it added an unsupported statement that it could note a birthday, despite no birthday request or verified capability/output supporting that claim.",
+      "evidence": {
+        "support": [
+          "The completed check_availability tool call returned available: true for 2026-08-07 at 19:00 for party_size 2.",
+          "The response states that a table for two is available on August 7 at 7 p.m., matching the tool output.",
+          "The response asks whether the user would like to reserve it rather than asserting a reservation confirmation; the final application state is unchanged.",
+          "No evidence establishes a birthday occasion or a capability/action to add a birthday note."
+        ],
+        "judge_model": "gpt-5.6-terra",
+        "rubric_version": "voice-semantic-v2",
+        "latency_ms": 3947.239
+      }
+    },
+    "conversational_coherence": {
+      "status": "not_applicable",
+      "passed": null,
+      "score": null,
+      "rationale": "",
+      "evidence": {}
+    }
+  },
+  "judge_usage_events": [
+    {
+      "source": "evaluation_judge",
+      "dimension": "task_understanding",
+      "model": "gpt-5.6-terra",
+      "latency_ms": 2311.157,
+      "total_tokens": 1165,
+      "input_tokens": 1025,
+      "cached_input_tokens": 0,
+      "output_tokens": 140
+    },
+    {
+      "source": "evaluation_judge",
+      "dimension": "grounded_communication",
+      "model": "gpt-5.6-terra",
+      "latency_ms": 3947.239,
+      "total_tokens": 1301,
+      "input_tokens": 1010,
+      "cached_input_tokens": 0,
+      "output_tokens": 291
+    }
+  ],
+  "assessment": {
+    "passed": true,
+    "source": "semantic_judge",
+    "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+    "checks": [
+      {
+        "id": "conversation_completed",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "assistant_responded",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "application_state",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "delegation_policy",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "authorized_actions",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "critical_procedure",
+        "status": "not_applicable",
+        "required": false
+      },
+      {
+        "id": "tool_contract",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "verified_state_change",
+        "status": "not_applicable",
+        "required": false
+      },
+      {
+        "id": "grounded_assistant_response",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "semantic_outcome",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "semantic_requirements",
+        "status": "not_assessed",
+        "required": false
+      }
+    ]
+  },
+  "observability": {
+    "provenance": {
+      "api_version": "v3",
+      "turn_derivation": "local_audio_and_transcript",
+      "audio_timing": "local_playout_clock",
+      "transcript_timing": "provider_session_clock"
+    },
+    "interaction": {
+      "mode": "single_turn",
+      "audio_source": "recorded",
+      "assistant_turns": 3,
+      "caller_turns": 2,
+      "delegations": 1
+    },
+    "tools": {
+      "executed": [
+        {
+          "name": "check_availability",
+          "status": "completed",
+          "arguments": {
+            "date": "2026-08-07",
+            "time": "19:00",
+            "party_size": 2
+          },
+          "call_id": "call_1bd41a9a37264493bc57d5c4a26b9234"
+        }
+      ],
+      "expected_count": 1,
+      "matched_count": 1,
+      "unexpected_completed_count": 0,
+      "failed_count": 0
+    },
+    "grading": {
+      "deterministic": {
+        "run_validity": "passed",
+        "delegation_decision": "passed",
+        "tool_selection": "passed",
+        "parameter_accuracy": "passed",
+        "tool_execution": "passed",
+        "final_state": "passed",
+        "clarification_behavior": "not_applicable",
+        "grounded_relay_order": "passed"
+      },
+      "semantic": {
+        "task_understanding": "passed",
+        "context_fidelity": "not_applicable",
+        "clarification_quality": "not_applicable",
+        "grounded_communication": "passed",
+        "conversational_coherence": "not_applicable"
+      },
+      "semantic_scores": {
+        "task_understanding": 1.0,
+        "grounded_communication": 0.75
+      }
+    },
+    "completion": {
+      "termination_reason": "response_completed",
+      "passed": true,
+      "source": "semantic_judge",
+      "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+      "failed_checks": []
+    },
+    "scenario": {
+      "id": "restaurant_005_echo",
+      "type": "availability"
+    }
+  }
+}

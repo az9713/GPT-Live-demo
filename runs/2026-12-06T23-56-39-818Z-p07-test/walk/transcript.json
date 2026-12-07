@@ -1,0 +1,708 @@
+{
+ "in": [
+  {
+   "delta": " So",
+   "start_ms": 800,
+   "end_ms": 1000,
+   "at": 1366
+  },
+  {
+   "delta": ", today",
+   "start_ms": 1400,
+   "end_ms": 1600,
+   "at": 1945
+  },
+  {
+   "delta": " I",
+   "start_ms": 1600,
+   "end_ms": 1800,
+   "at": 2162
+  },
+  {
+   "delta": " walked",
+   "start_ms": 1800,
+   "end_ms": 2000,
+   "at": 2317
+  },
+  {
+   "delta": " down to",
+   "start_ms": 2200,
+   "end_ms": 2400,
+   "at": 2782
+  },
+  {
+   "delta": " the",
+   "start_ms": 2400,
+   "end_ms": 2600,
+   "at": 2943
+  },
+  {
+   "delta": " harbor",
+   "start_ms": 2800,
+   "end_ms": 3000,
+   "at": 3434
+  },
+  {
+   "delta": " again.",
+   "start_ms": 3200,
+   "end_ms": 3400,
+   "at": 3803
+  },
+  {
+   "delta": " The",
+   "start_ms": 4200,
+   "end_ms": 4400,
+   "at": 4780
+  },
+  {
+   "delta": " new",
+   "start_ms": 4400,
+   "end_ms": 4600,
+   "at": 4921
+  },
+  {
+   "delta": " ferry",
+   "start_ms": 4800,
+   "end_ms": 5000,
+   "at": 5314
+  },
+  {
+   "delta": " schedule",
+   "start_ms": 5200,
+   "end_ms": 5400,
+   "at": 5715
+  },
+  {
+   "delta": " started",
+   "start_ms": 5600,
+   "end_ms": 5800,
+   "at": 6224
+  },
+  {
+   "delta": " this",
+   "start_ms": 5800,
+   "end_ms": 6000,
+   "at": 6409
+  },
+  {
+   "delta": " week",
+   "start_ms": 6200,
+   "end_ms": 6400,
+   "at": 6832
+  },
+  {
+   "delta": " and the",
+   "start_ms": 6800,
+   "end_ms": 7000,
+   "at": 7366
+  },
+  {
+   "delta": " eight",
+   "start_ms": 7000,
+   "end_ms": 7200,
+   "at": 7519
+  },
+  {
+   "delta": " fifteen",
+   "start_ms": 7400,
+   "end_ms": 7600,
+   "at": 7967
+  },
+  {
+   "delta": " boat",
+   "start_ms": 7600,
+   "end_ms": 7800,
+   "at": 8169
+  },
+  {
+   "delta": " was",
+   "start_ms": 7800,
+   "end_ms": 8000,
+   "at": 8320
+  },
+  {
+   "delta": " full.",
+   "start_ms": 8400,
+   "end_ms": 8600,
+   "at": 9026
+  },
+  {
+   "delta": " I",
+   "start_ms": 9400,
+   "end_ms": 9600,
+   "at": 9959
+  },
+  {
+   "delta": " met",
+   "start_ms": 9600,
+   "end_ms": 9800,
+   "at": 10129
+  },
+  {
+   "delta": " Tomas",
+   "start_ms": 10000,
+   "end_ms": 10200,
+   "at": 10579
+  },
+  {
+   "delta": " from the",
+   "start_ms": 10200,
+   "end_ms": 10400,
+   "at": 10709
+  },
+  {
+   "delta": " bakery",
+   "start_ms": 10800,
+   "end_ms": 11000,
+   "at": 11331
+  },
+  {
+   "delta": ". And he",
+   "start_ms": 11400,
+   "end_ms": 11600,
+   "at": 12008
+  },
+  {
+   "delta": " said",
+   "start_ms": 11600,
+   "end_ms": 11800,
+   "at": 12204
+  },
+  {
+   "delta": " they",
+   "start_ms": 11800,
+   "end_ms": 12000,
+   "at": 12361
+  },
+  {
+   "delta": " will",
+   "start_ms": 12000,
+   "end_ms": 12200,
+   "at": 12513
+  },
+  {
+   "delta": " open a",
+   "start_ms": 12400,
+   "end_ms": 12600,
+   "at": 12919
+  },
+  {
+   "delta": " second",
+   "start_ms": 12800,
+   "end_ms": 13000,
+   "at": 13343
+  },
+  {
+   "delta": " shop",
+   "start_ms": 13200,
+   "end_ms": 13400,
+   "at": 13781
+  },
+  {
+   "delta": " on",
+   "start_ms": 13400,
+   "end_ms": 13600,
+   "at": 13967
+  },
+  {
+   "delta": " Hill",
+   "start_ms": 13600,
+   "end_ms": 13800,
+   "at": 14174
+  },
+  {
+   "delta": " Street",
+   "start_ms": 13800,
+   "end_ms": 14000,
+   "at": 14441
+  },
+  {
+   "delta": " in",
+   "start_ms": 14000,
+   "end_ms": 14200,
+   "at": 14618
+  },
+  {
+   "delta": " March",
+   "start_ms": 14400,
+   "end_ms": 14600,
+   "at": 15021
+  },
+  {
+   "delta": " That",
+   "start_ms": 17400,
+   "end_ms": 17600,
+   "at": 17352
+  },
+  {
+   "delta": " made",
+   "start_ms": 17600,
+   "end_ms": 17800,
+   "at": 17464
+  },
+  {
+   "delta": " me",
+   "start_ms": 17800,
+   "end_ms": 18000,
+   "at": 17647
+  },
+  {
+   "delta": " think",
+   "start_ms": 18000,
+   "end_ms": 18200,
+   "at": 17816
+  },
+  {
+   "delta": " about",
+   "start_ms": 18400,
+   "end_ms": 18600,
+   "at": 18271
+  },
+  {
+   "delta": " my",
+   "start_ms": 18600,
+   "end_ms": 18800,
+   "at": 18465
+  },
+  {
+   "delta": " own",
+   "start_ms": 18800,
+   "end_ms": 19000,
+   "at": 18710
+  },
+  {
+   "delta": " plan",
+   "start_ms": 19400,
+   "end_ms": 19600,
+   "at": 19290
+  },
+  {
+   "delta": ", the",
+   "start_ms": 19800,
+   "end_ms": 20000,
+   "at": 19645
+  },
+  {
+   "delta": " small",
+   "start_ms": 20000,
+   "end_ms": 20200,
+   "at": 19829
+  },
+  {
+   "delta": " repair",
+   "start_ms": 20400,
+   "end_ms": 20600,
+   "at": 20232
+  },
+  {
+   "delta": " cafe.",
+   "start_ms": 21000,
+   "end_ms": 21200,
+   "at": 20819
+  },
+  {
+   "delta": " I",
+   "start_ms": 22000,
+   "end_ms": 22200,
+   "at": 21858
+  },
+  {
+   "delta": " keep",
+   "start_ms": 22200,
+   "end_ms": 22400,
+   "at": 22042
+  },
+  {
+   "delta": " saying I",
+   "start_ms": 22600,
+   "end_ms": 22800,
+   "at": 22448
+  },
+  {
+   "delta": " will",
+   "start_ms": 22800,
+   "end_ms": 23000,
+   "at": 22635
+  },
+  {
+   "delta": " start",
+   "start_ms": 23200,
+   "end_ms": 23400,
+   "at": 23050
+  },
+  {
+   "delta": " it",
+   "start_ms": 23400,
+   "end_ms": 23600,
+   "at": 23230
+  },
+  {
+   "delta": ", but I",
+   "start_ms": 24000,
+   "end_ms": 24200,
+   "at": 23822
+  },
+  {
+   "delta": " never",
+   "start_ms": 24400,
+   "end_ms": 24600,
+   "at": 24319
+  },
+  {
+   "delta": " pick a",
+   "start_ms": 24600,
+   "end_ms": 24800,
+   "at": 24522
+  },
+  {
+   "delta": " date.",
+   "start_ms": 25200,
+   "end_ms": 25400,
+   "at": 25096
+  },
+  {
+   "delta": " Okay",
+   "start_ms": 28000,
+   "end_ms": 28200,
+   "at": 27121
+  },
+  {
+   "delta": ". I",
+   "start_ms": 29000,
+   "end_ms": 29200,
+   "at": 28179
+  },
+  {
+   "delta": " will",
+   "start_ms": 29200,
+   "end_ms": 29400,
+   "at": 28353
+  },
+  {
+   "delta": " pick a",
+   "start_ms": 29400,
+   "end_ms": 29600,
+   "at": 28529
+  },
+  {
+   "delta": " date",
+   "start_ms": 29800,
+   "end_ms": 30000,
+   "at": 28963
+  },
+  {
+   "delta": ". The",
+   "start_ms": 31000,
+   "end_ms": 31200,
+   "at": 30046
+  },
+  {
+   "delta": " first",
+   "start_ms": 31200,
+   "end_ms": 31400,
+   "at": 30227
+  },
+  {
+   "delta": " Saturday of",
+   "start_ms": 31800,
+   "end_ms": 32000,
+   "at": 30815
+  },
+  {
+   "delta": " February.",
+   "start_ms": 32600,
+   "end_ms": 32800,
+   "at": 31712
+  },
+  {
+   "delta": " And I",
+   "start_ms": 33600,
+   "end_ms": 33800,
+   "at": 32633
+  },
+  {
+   "delta": " need",
+   "start_ms": 34000,
+   "end_ms": 34200,
+   "at": 33066
+  },
+  {
+   "delta": " three",
+   "start_ms": 34200,
+   "end_ms": 34400,
+   "at": 33215
+  },
+  {
+   "delta": " volunteers who",
+   "start_ms": 35000,
+   "end_ms": 35200,
+   "at": 34096
+  },
+  {
+   "delta": " can",
+   "start_ms": 35200,
+   "end_ms": 35400,
+   "at": 34213
+  },
+  {
+   "delta": " fix",
+   "start_ms": 35600,
+   "end_ms": 35800,
+   "at": 34644
+  },
+  {
+   "delta": " lamps",
+   "start_ms": 35800,
+   "end_ms": 36000,
+   "at": 34846
+  },
+  {
+   "delta": " and",
+   "start_ms": 36000,
+   "end_ms": 36200,
+   "at": 35025
+  },
+  {
+   "delta": " bikes",
+   "start_ms": 36600,
+   "end_ms": 36800,
+   "at": 35684
+  },
+  {
+   "delta": ".",
+   "start_ms": 36800,
+   "end_ms": 37000,
+   "at": 35893
+  },
+  {
+   "delta": " Yes",
+   "start_ms": 47800,
+   "end_ms": 48000,
+   "at": 46847
+  },
+  {
+   "delta": ". I",
+   "start_ms": 48800,
+   "end_ms": 49000,
+   "at": 47854
+  },
+  {
+   "delta": " think",
+   "start_ms": 49000,
+   "end_ms": 49200,
+   "at": 48050
+  },
+  {
+   "delta": " the",
+   "start_ms": 49200,
+   "end_ms": 49400,
+   "at": 48259
+  },
+  {
+   "delta": " hard",
+   "start_ms": 49400,
+   "end_ms": 49600,
+   "at": 48415
+  },
+  {
+   "delta": " part",
+   "start_ms": 49800,
+   "end_ms": 50000,
+   "at": 48873
+  },
+  {
+   "delta": " is",
+   "start_ms": 50000,
+   "end_ms": 50200,
+   "at": 49044
+  },
+  {
+   "delta": " asking",
+   "start_ms": 50400,
+   "end_ms": 50600,
+   "at": 49466
+  },
+  {
+   "delta": " people",
+   "start_ms": 50600,
+   "end_ms": 50800,
+   "at": 49740
+  },
+  {
+   "delta": " for",
+   "start_ms": 50800,
+   "end_ms": 51000,
+   "at": 49924
+  },
+  {
+   "delta": " help.",
+   "start_ms": 51400,
+   "end_ms": 51600,
+   "at": 50508
+  },
+  {
+   "delta": " That is",
+   "start_ms": 52400,
+   "end_ms": 52600,
+   "at": 51436
+  },
+  {
+   "delta": " it",
+   "start_ms": 52600,
+   "end_ms": 52800,
+   "at": 51649
+  },
+  {
+   "delta": " for",
+   "start_ms": 52800,
+   "end_ms": 53000,
+   "at": 51815
+  },
+  {
+   "delta": " today",
+   "start_ms": 53200,
+   "end_ms": 53400,
+   "at": 52247
+  },
+  {
+   "delta": ".",
+   "start_ms": 53400,
+   "end_ms": 53600,
+   "at": 52446
+  }
+ ],
+ "out": [
+  {
+   "delta": " Mm-h",
+   "start_ms": 2800,
+   "end_ms": 3000,
+   "at": 3435
+  },
+  {
+   "delta": "m.",
+   "start_ms": 3000,
+   "end_ms": 3200,
+   "at": 3607
+  },
+  {
+   "delta": " Yeah.",
+   "start_ms": 5800,
+   "end_ms": 6000,
+   "at": 6410
+  },
+  {
+   "delta": " Mm-h",
+   "start_ms": 8400,
+   "end_ms": 8600,
+   "at": 9027
+  },
+  {
+   "delta": "m.",
+   "start_ms": 8600,
+   "end_ms": 8800,
+   "at": 9207
+  },
+  {
+   "delta": " Yeah.",
+   "start_ms": 14000,
+   "end_ms": 14200,
+   "at": 14620
+  },
+  {
+   "delta": " Mm-h",
+   "start_ms": 19000,
+   "end_ms": 19200,
+   "at": 18902
+  },
+  {
+   "delta": "m.",
+   "start_ms": 19200,
+   "end_ms": 19400,
+   "at": 19101
+  },
+  {
+   "delta": " Mm.",
+   "start_ms": 24600,
+   "end_ms": 24800,
+   "at": 24523
+  },
+  {
+   "delta": " ",
+   "start_ms": 24800,
+   "end_ms": 25000,
+   "at": 24716
+  },
+  {
+   "delta": "Right.",
+   "start_ms": 25000,
+   "end_ms": 25200,
+   "at": 24906
+  },
+  {
+   "delta": " Mm-h",
+   "start_ms": 32400,
+   "end_ms": 32600,
+   "at": 31532
+  },
+  {
+   "delta": "m.",
+   "start_ms": 32600,
+   "end_ms": 32800,
+   "at": 31712
+  },
+  {
+   "delta": " Yeah.",
+   "start_ms": 36400,
+   "end_ms": 36600,
+   "at": 35510
+  },
+  {
+   "delta": " What",
+   "start_ms": 40200,
+   "end_ms": 40400,
+   "at": 39326
+  },
+  {
+   "delta": " feels",
+   "start_ms": 40400,
+   "end_ms": 40600,
+   "at": 39540
+  },
+  {
+   "delta": " exciting",
+   "start_ms": 40600,
+   "end_ms": 40800,
+   "at": 39726
+  },
+  {
+   "delta": " about",
+   "start_ms": 41200,
+   "end_ms": 41400,
+   "at": 40327
+  },
+  {
+   "delta": " that",
+   "start_ms": 41400,
+   "end_ms": 41600,
+   "at": 40548
+  },
+  {
+   "delta": " date?",
+   "start_ms": 41600,
+   "end_ms": 41800,
+   "at": 40742
+  },
+  {
+   "delta": " Mm-h",
+   "start_ms": 50800,
+   "end_ms": 51000,
+   "at": 49925
+  },
+  {
+   "delta": "m.",
+   "start_ms": 51000,
+   "end_ms": 51200,
+   "at": 50097
+  }
+ ]
+}

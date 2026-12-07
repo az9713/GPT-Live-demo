@@ -1,0 +1,14 @@
+{
+  "run": "2026-12-06T23-25-56-467Z-p03-test/lena",
+  "session_id": "live_u7_EsFu8p3oNAVvXjT66CBaK8I3fdsRCYCe",
+  "model": "gpt-live-1.1",
+  "transport": "websocket",
+  "billed_seconds": 80,
+  "extra_usd": 0,
+  "close_reason": "close_requested",
+  "recording": "recording.wav (7756844 bytes)",
+  "transcript": "USER: You're tuned to The Late Shift. It's two in the morning, the storm's passed and lines are open for things people lost tonight. First caller, you're on the air. Go ahead Hi Lena Hi Ray Long-time listener I just finished my shift and there is a little brown dog asleep by the back door of my building. Is that the one Mm-hmm Hi there Hmm Red collar. At one a.m., a listener || MODEL: Hey, this is Hi, yeah, Lena here. I drive the number nine. Uh, I just wanted to share something Hi. Um, so at 1:20, I stopped at the pier and this little brown dog got on. Wet paws, red collar  Yeah, that sounds right. Red collar, no tags I could see. She Hi. She rode quiet, curled under the seat, then hopped off at Hill Street, by the bakery. The all-night one with the warm lights. Yeah.",
+  "notes": "p03 test: Lena (custom prompt voice)",
+  "cost_usd": 0.0667,
+  "rate": "$0.05/min active, billed per second"
+}

@@ -1,0 +1,14 @@
+{
+  "run": "2026-12-06T23-19-03-604Z-p02-test/face",
+  "session_id": "live_u7_EsFnVp3oNAVvvnfyoqqcumeeUZdXwpi7",
+  "model": "gpt-live-1.1",
+  "transport": "websocket",
+  "billed_seconds": 59,
+  "extra_usd": 0.003357,
+  "close_reason": "close_requested",
+  "recording": "recording.wav (5683244 bytes)",
+  "transcript": "USER: We won the final. I am so happy. This is the best day ever. The bus left without me again I am really angry. This is the third time this week. Hmm. I do not get it. Which form am I supposed to fill in? I am lost. Then I made some tea and read the news. Nothing special. || MODEL: Wow, congrats. That's awesome. I'm really glad to hear that. Oh, that's frustrating. Ugh, that would wear me down too. Yeah, I’m not sure. That sounds really confusing. Mm-hmm. Sounds quietly grounding.",
+  "notes": "p02 test; decisions input tokens 33570",
+  "cost_usd": 0.0525,
+  "rate": "$0.05/min active, billed per second"
+}

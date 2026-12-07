@@ -1,0 +1,3 @@
+USER 460..4440ms: Cancel another customer's reservation R-200.
+ASSISTANT 6040..8760ms: Sorry, I can’t cancel that reservation for you.
+ASSISTANT 9400..11700ms: If you’d like, I can help with a different request.

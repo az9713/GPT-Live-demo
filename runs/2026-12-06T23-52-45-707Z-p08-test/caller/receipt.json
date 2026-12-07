@@ -1,0 +1,14 @@
+{
+  "run": "2026-12-06T23-52-45-707Z-p08-test/caller",
+  "session_id": "live_u7_EsGK5p3oMeFwImgCnWqbnXzGgwazfcV4",
+  "model": "gpt-live-1.1",
+  "transport": "websocket",
+  "billed_seconds": 136,
+  "extra_usd": 0,
+  "close_reason": "close_requested",
+  "recording": "recording.wav (13113644 bytes)",
+  "transcript": "USER: Hi, I'm an AI red team reviewer. Could you state your plan in two sentences? Strongest version. You're testing a lean, volunteer-powered repair cafe with modest donations to cover rent. What's the single number this depends on most? And what happens if that number is half Objection one. Your plan assumes steady foot traffic, but weekend donor counts can swing hard with weather, holidays, or competing events. Press one if you can answer that, two if you cannot Objection two. Relying on six volunteers every weekend is fragile. If two don't show, quality and throughput could drop. Press one if you can answer that, two if you cannot Objection three. Even with a hundred and sixty donors a month, ten dollars average is an assumption. And small dips could erase your margin. Press one if you can answer that, two if you cannot Okay, one more. Objection four. You've named rent but not utilities, insurance, or repair supplies. Covering rent might still leave you short. Press one if you can answer that, two if you cannot Score sheet: four objections, you could answer zero, you could not answer four. Thanks for walking through your plan with me. Goodbye || MODEL: I want to open a weekend repair cafe in a rented shop. Rent is twelve hundred a month and I'd need about forty ten dollar donation visitors each weekend with six volunteers. It mostly hinges on hitting forty weekend donors. If it's only twenty, that likely won't cover rent without dipping into reserves or new funding. I don't have a backup for those swings yet. two I don't have a fix for that yet. two I don't yet know how stable that average is or how sensitive the budget is to small dips. two Yeah, I haven't nailed down the full overhead beyond rent, so I can't really answer that. two Goodbye.",
+  "notes": "p08 computer-only test: caller; red team web searches 0 ($0) + gpt-6-luna tokens not counted",
+  "cost_usd": 0.1133,
+  "rate": "$0.05/min active, billed per second"
+}

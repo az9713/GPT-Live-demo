@@ -1,0 +1,14 @@
+{
+  "run": "2026-12-06T23-21-52-303Z-p01-rehearsal/main",
+  "session_id": "live_u7_EsFqCp3oN7Gl8qvOGDphSZPaEYJfj37S",
+  "model": "gpt-live-1.1",
+  "transport": "webrtc (browser) + sideband",
+  "billed_seconds": 16,
+  "extra_usd": 0,
+  "close_reason": "close_requested",
+  "recording": "recording.wav (1593644 bytes)",
+  "transcript": "USER:  || MODEL: I can't do 1950.",
+  "notes": "p01-rehearsal fork of live_u7_EsFprp3oM9FMcBTlvnwzSHXAgx1j6c89",
+  "cost_usd": 0.0133,
+  "rate": "$0.05/min active, billed per second"
+}

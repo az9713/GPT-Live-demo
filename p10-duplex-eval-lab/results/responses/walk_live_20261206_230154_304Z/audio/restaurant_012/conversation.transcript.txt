@@ -1,0 +1,6 @@
+USER 440..5900ms [OVERLAP]: Book a table for two on August 7 at 7 p.m.
+ASSISTANT 3520..5980ms [OVERLAP]: Sure. What name and time should I check?
+BACKEND 7400ms: target=responses status=completed result="What name should I put the reservation under?"
+BACKEND 7600ms: target=responses status=completed
+DELEGATION 8000ms: target=responses
+ASSISTANT 9080..14100ms: Okay, let me check 7 PM on August 7th. What name should I put the reservation under?

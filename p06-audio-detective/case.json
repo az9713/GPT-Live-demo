@@ -1,0 +1,38 @@
+{
+  "title": "The Harbor Logbook",
+  "intro": "Storm night at the small harbor museum. The 1890 logbook of the ship Wren was taken from its glass case between 21:00 and 22:00. Three people were in the building. Question them, then accuse one.",
+  "culprit": "owen",
+  "suspects": {
+    "marta": {
+      "name": "Marta Quill", "role": "the museum curator", "manner": "precise, a little impatient",
+      "facts": [
+        { "keys": ["alarm", "switched", "panel", "off"], "text": "The alarm log shows the alarm was switched off at 21:10 from the office panel. Only staff know the panel code: Marta and the night guard Owen." },
+        { "keys": ["where", "doing", "phone", "call", "alibi", "nine", "21"], "text": "From 21:00 to 21:30 Marta was on a phone call with the insurance company. The call is on her phone log." },
+        { "keys": ["key", "case", "glass", "lock"], "text": "The glass case was not broken. It was opened with a key. A spare key hangs in the office, next to the alarm panel." },
+        { "keys": ["priya", "researcher", "visitor"], "text": "Priya Nand had a visitor pass until 21:00. Marta did not see her after that." }
+      ]
+    },
+    "owen": {
+      "name": "Owen Hale", "role": "the night guard", "manner": "friendly, talks too much, nervous about the car",
+      "facts": [
+        { "keys": ["where", "doing", "rounds", "alibi", "nine", "21"], "text": "Owen says he did his rounds all evening, but from 21:05 to 21:20 he went out to move his car away from the rising water." },
+        { "keys": ["car", "move", "water", "parking"], "text": "Owen says his car was parked by the quay and the water was rising, so he moved it to the upper lot." },
+        { "keys": ["footprint", "footprints", "wet", "door", "east"], "text": "At 21:40 Owen saw wet footprints near the east door. He thinks someone came in from the storm." },
+        { "keys": ["alarm", "panel", "code", "switched", "off"], "text": "Owen knows the panel code, as all staff do. He says he did not touch the panel that night." }
+      ]
+    },
+    "priya": {
+      "name": "Priya Nand", "role": "a visiting researcher", "manner": "calm, careful with words",
+      "facts": [
+        { "keys": ["where", "doing", "back", "return", "umbrella", "alibi", "nine", "21"], "text": "Priya left at 21:00, then came back at 21:15 for her umbrella. She was inside for about two minutes." },
+        { "keys": ["guard", "owen", "chair", "desk", "saw", "see"], "text": "At 21:15 the guard's chair at the front desk was empty, and the office door behind it was open, with the light on." },
+        { "keys": ["footprint", "footprints", "wet", "door", "east"], "text": "Priya came in by the front door, not the east door. Her shoes were wet from the rain." },
+        { "keys": ["logbook", "wren", "research", "book"], "text": "Priya studies the Wren's voyages. She asked to see the logbook out of its case on Monday and was told no." }
+      ]
+    }
+  },
+  "verdicts": {
+    "right": "Case closed. You accused Owen Hale, and you are right. The car story was cover: at 21:10 he used the panel code, took the spare key from the office, and opened the case. Priya saw his empty chair and the open office door at 21:15.",
+    "wrong": "Case closed, but you accused the wrong person. The thief was Owen Hale. At 21:10 he switched off the alarm with the staff code and used the spare key while he said he was moving his car."
+  }
+}

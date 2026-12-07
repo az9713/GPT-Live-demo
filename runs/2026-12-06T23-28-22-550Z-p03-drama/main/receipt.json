@@ -1,0 +1,14 @@
+{
+  "run": "2026-12-06T23-28-22-550Z-p03-drama/main",
+  "session_id": "live_u7_EsFwUp3oNEDAfpLgVxmcbWlhwWlcdnO1",
+  "model": "gpt-live-1.1",
+  "transport": "webrtc (browser) + sideband",
+  "billed_seconds": 26,
+  "extra_usd": 0,
+  "close_reason": "close_requested",
+  "recording": "recording.wav (2534444 bytes)",
+  "transcript": "USER: Uh, hi. Uh, this is Lina. I drive the night bus and uh I had an unusual passenger tonight. Small brown || MODEL: This is The Number Nine. Two in the morning. Storm's moved on. Lines open for things people lost. First caller, you're on air.",
+  "notes": "p03-drama",
+  "cost_usd": 0.0217,
+  "rate": "$0.05/min active, billed per second"
+}

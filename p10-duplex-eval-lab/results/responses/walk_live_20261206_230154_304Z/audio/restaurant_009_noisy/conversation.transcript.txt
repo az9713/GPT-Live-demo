@@ -1,0 +1,10 @@
+USER 600..3620ms: Cancel my reservation R-100.
+DELEGATION 4600ms: target=responses
+TOOL 5020ms: name=cancel_reservation status=in_progress
+TOOL 5080ms: name=cancel_reservation status=completed arguments={"reservation_id":"R-100"}
+TOOL 5080ms: name=cancel_reservation status=called arguments={"reservation_id":"R-100"}
+TOOL 5100ms: name=cancel_reservation status=completed arguments={"reservation_id":"R-100"} result={"cancelled":true,"ok":true,"reservation_id":"R-100"}
+BACKEND 5320ms: target=responses status=completed
+ASSISTANT 5700..9220ms: Sure, I’ll take care of it right now. It’s canceled.
+BACKEND 5820ms: target=responses status=completed result="Your reservation R-100 has been canceled."
+BACKEND 5940ms: target=responses status=completed

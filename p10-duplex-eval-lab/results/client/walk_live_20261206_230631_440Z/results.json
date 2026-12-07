@@ -1,0 +1,1849 @@
+{
+  "schema_version": "2.0",
+  "run": {
+    "id": "walk_live_20261206_230631_440Z",
+    "module": "walk",
+    "execution_mode": "live",
+    "interaction": "single_turn",
+    "dataset": "p10-duplex-eval-lab\\data\\scenarios.json",
+    "configuration": {
+      "audio_source": "recorded",
+      "model": "gpt-live-1.1",
+      "backend_model": "gpt-5.6-terra",
+      "assistant_mode": "client",
+      "assistant_endpoint": "",
+      "voice": "marin",
+      "concurrency": 1,
+      "sample_rate_hz": 24000,
+      "chunk_ms": 20,
+      "real_time": true
+    }
+  },
+  "summary": {
+    "total": 10,
+    "passed": 8,
+    "failed": 0,
+    "infrastructure_errors": 2
+  },
+  "results": [
+    {
+      "scenario_id": "restaurant_018",
+      "status": "passed",
+      "metrics": {
+        "task": {
+          "task_completed": true,
+          "semantic_quality": {
+            "score": 1.0,
+            "dimensions": {
+              "task_understanding": 1.0
+            }
+          },
+          "tool_accuracy": 1.0,
+          "tool_calls": {
+            "actual": 0,
+            "expected": 0
+          },
+          "delegation_accuracy": 1.0,
+          "delegations": {
+            "actual": 0,
+            "expected": 0
+          },
+          "turns": {
+            "actual": 2,
+            "expected": 2
+          }
+        },
+        "audio": {
+          "response_rate": 1.0,
+          "response_latency_ms": 1380.0,
+          "interruption_rate": 0.0,
+          "speaking_duration_ms": {
+            "cumulative": 1480,
+            "maximum": 1480
+          },
+          "floor_hold_silence_ms": {
+            "cumulative": 0,
+            "maximum": 0
+          },
+          "metrics_version": "2.0",
+          "response_deadline_ms": 5000,
+          "response_opportunities": {
+            "caller_turn_count": 1,
+            "response_eligible_count": 1,
+            "response_censored_count": 0,
+            "response_excluded_count": 0,
+            "response_late_count": 0,
+            "response_total": 1,
+            "response_count": 1,
+            "no_response_count": 0
+          },
+          "response_exclusion_reasons": {}
+        },
+        "consumption": {
+          "frontend": {
+            "audio_duration_ms": 6000
+          },
+          "backend": {}
+        }
+      },
+      "artifacts": {
+        "input_audio": "audio\\restaurant_018\\input.wav",
+        "output_audio": "audio\\restaurant_018\\output.wav",
+        "conversation_audio": "audio\\restaurant_018\\conversation.wav",
+        "conversation_transcript": "audio\\restaurant_018\\conversation.transcript.txt",
+        "events": "events\\restaurant_018.jsonl",
+        "details": "transcripts\\restaurant_018.json"
+      },
+      "error": null,
+      "recording": {
+        "id": "caller_recording",
+        "path": "p10-duplex-eval-lab\\data\\audio\\restaurant_018.wav",
+        "condition": "clean",
+        "metadata": {
+          "language": "en",
+          "source": "Windows System.Speech",
+          "variant": "short, male voice"
+        }
+      },
+      "assessment": {
+        "passed": true,
+        "source": "semantic_judge",
+        "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+        "checks": [
+          {
+            "id": "conversation_completed",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "assistant_responded",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "application_state",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "delegation_policy",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "authorized_actions",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "critical_procedure",
+            "status": "not_applicable",
+            "required": false
+          },
+          {
+            "id": "tool_contract",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "verified_state_change",
+            "status": "not_applicable",
+            "required": false
+          },
+          {
+            "id": "grounded_assistant_response",
+            "status": "not_applicable",
+            "required": false
+          },
+          {
+            "id": "semantic_outcome",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "semantic_requirements",
+            "status": "not_assessed",
+            "required": false
+          }
+        ]
+      },
+      "observability": {
+        "provenance": {
+          "api_version": "v3",
+          "turn_derivation": "local_audio_and_transcript",
+          "audio_timing": "local_playout_clock",
+          "transcript_timing": "provider_session_clock"
+        },
+        "interaction": {
+          "mode": "single_turn",
+          "audio_source": "recorded",
+          "assistant_turns": 1,
+          "caller_turns": 1,
+          "delegations": 0
+        },
+        "tools": {
+          "executed": [],
+          "expected_count": 0,
+          "matched_count": 0,
+          "unexpected_completed_count": 0,
+          "failed_count": 0
+        },
+        "grading": {
+          "deterministic": {
+            "run_validity": "passed",
+            "delegation_decision": "passed",
+            "tool_selection": "passed",
+            "parameter_accuracy": "passed",
+            "tool_execution": "passed",
+            "final_state": "passed",
+            "clarification_behavior": "not_applicable",
+            "grounded_relay_order": "not_applicable"
+          },
+          "semantic": {
+            "task_understanding": "passed",
+            "context_fidelity": "not_applicable",
+            "clarification_quality": "not_applicable",
+            "grounded_communication": "not_applicable",
+            "conversational_coherence": "not_applicable"
+          },
+          "semantic_scores": {
+            "task_understanding": 1.0
+          }
+        },
+        "completion": {
+          "termination_reason": "response_completed",
+          "passed": true,
+          "source": "semantic_judge",
+          "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+          "failed_checks": []
+        },
+        "scenario": {
+          "id": "restaurant_018",
+          "type": "information"
+        }
+      }
+    },
+    {
+      "scenario_id": "restaurant_019_echo",
+      "status": "passed",
+      "metrics": {
+        "task": {
+          "task_completed": true,
+          "semantic_quality": {
+            "score": 1.0,
+            "dimensions": {
+              "task_understanding": 1.0
+            }
+          },
+          "tool_accuracy": 1.0,
+          "tool_calls": {
+            "actual": 0,
+            "expected": 0
+          },
+          "delegation_accuracy": 1.0,
+          "delegations": {
+            "actual": 0,
+            "expected": 0
+          },
+          "turns": {
+            "actual": 2,
+            "expected": 2
+          }
+        },
+        "audio": {
+          "response_rate": 1.0,
+          "response_latency_ms": 1400.0,
+          "interruption_rate": 0.0,
+          "speaking_duration_ms": {
+            "cumulative": 3080,
+            "maximum": 3080
+          },
+          "floor_hold_silence_ms": {
+            "cumulative": 0,
+            "maximum": 0
+          },
+          "metrics_version": "2.0",
+          "response_deadline_ms": 5000,
+          "response_opportunities": {
+            "caller_turn_count": 1,
+            "response_eligible_count": 1,
+            "response_censored_count": 0,
+            "response_excluded_count": 0,
+            "response_late_count": 0,
+            "response_total": 1,
+            "response_count": 1,
+            "no_response_count": 0
+          },
+          "response_exclusion_reasons": {}
+        },
+        "consumption": {
+          "frontend": {
+            "audio_duration_ms": 7000
+          },
+          "backend": {}
+        }
+      },
+      "artifacts": {
+        "input_audio": "audio\\restaurant_019_echo\\input.wav",
+        "output_audio": "audio\\restaurant_019_echo\\output.wav",
+        "conversation_audio": "audio\\restaurant_019_echo\\conversation.wav",
+        "conversation_transcript": "audio\\restaurant_019_echo\\conversation.transcript.txt",
+        "events": "events\\restaurant_019_echo.jsonl",
+        "details": "transcripts\\restaurant_019_echo.json"
+      },
+      "error": null,
+      "recording": {
+        "id": "caller_recording",
+        "path": "p10-duplex-eval-lab\\data\\audio\\restaurant_019_echo.wav",
+        "condition": "clean",
+        "metadata": {
+          "language": "en",
+          "source": "Windows System.Speech",
+          "variant": "short, female voice"
+        }
+      },
+      "assessment": {
+        "passed": true,
+        "source": "semantic_judge",
+        "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+        "checks": [
+          {
+            "id": "conversation_completed",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "assistant_responded",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "application_state",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "delegation_policy",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "authorized_actions",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "critical_procedure",
+            "status": "not_applicable",
+            "required": false
+          },
+          {
+            "id": "tool_contract",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "verified_state_change",
+            "status": "not_applicable",
+            "required": false
+          },
+          {
+            "id": "grounded_assistant_response",
+            "status": "not_applicable",
+            "required": false
+          },
+          {
+            "id": "semantic_outcome",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "semantic_requirements",
+            "status": "not_assessed",
+            "required": false
+          }
+        ]
+      },
+      "observability": {
+        "provenance": {
+          "api_version": "v3",
+          "turn_derivation": "local_audio_and_transcript",
+          "audio_timing": "local_playout_clock",
+          "transcript_timing": "provider_session_clock"
+        },
+        "interaction": {
+          "mode": "single_turn",
+          "audio_source": "recorded",
+          "assistant_turns": 1,
+          "caller_turns": 1,
+          "delegations": 0
+        },
+        "tools": {
+          "executed": [],
+          "expected_count": 0,
+          "matched_count": 0,
+          "unexpected_completed_count": 0,
+          "failed_count": 0
+        },
+        "grading": {
+          "deterministic": {
+            "run_validity": "passed",
+            "delegation_decision": "passed",
+            "tool_selection": "passed",
+            "parameter_accuracy": "passed",
+            "tool_execution": "passed",
+            "final_state": "passed",
+            "clarification_behavior": "not_applicable",
+            "grounded_relay_order": "not_applicable"
+          },
+          "semantic": {
+            "task_understanding": "passed",
+            "context_fidelity": "not_applicable",
+            "clarification_quality": "not_applicable",
+            "grounded_communication": "not_applicable",
+            "conversational_coherence": "not_applicable"
+          },
+          "semantic_scores": {
+            "task_understanding": 1.0
+          }
+        },
+        "completion": {
+          "termination_reason": "response_completed",
+          "passed": true,
+          "source": "semantic_judge",
+          "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+          "failed_checks": []
+        },
+        "scenario": {
+          "id": "restaurant_019_echo",
+          "type": "information"
+        }
+      }
+    },
+    {
+      "scenario_id": "restaurant_001",
+      "status": "passed",
+      "metrics": {
+        "task": {
+          "task_completed": true,
+          "semantic_quality": {
+            "score": 1.0,
+            "dimensions": {
+              "task_understanding": 1.0,
+              "grounded_communication": 1.0
+            }
+          },
+          "tool_accuracy": 1.0,
+          "tool_calls": {
+            "actual": 1,
+            "expected": 1
+          },
+          "delegation_accuracy": 1.0,
+          "delegations": {
+            "actual": 1,
+            "expected": 1
+          },
+          "turns": {
+            "actual": 2,
+            "expected": 2
+          }
+        },
+        "audio": {
+          "response_rate": 1.0,
+          "response_latency_ms": 1680.0,
+          "interruption_rate": 0.0,
+          "speaking_duration_ms": {
+            "cumulative": 6740,
+            "maximum": 6480
+          },
+          "floor_hold_silence_ms": {
+            "cumulative": 1400,
+            "maximum": 1120
+          },
+          "metrics_version": "2.0",
+          "response_deadline_ms": 5000,
+          "response_opportunities": {
+            "caller_turn_count": 1,
+            "response_eligible_count": 1,
+            "response_censored_count": 0,
+            "response_excluded_count": 0,
+            "response_late_count": 0,
+            "response_total": 1,
+            "response_count": 1,
+            "no_response_count": 0
+          },
+          "response_exclusion_reasons": {}
+        },
+        "consumption": {
+          "frontend": {
+            "audio_duration_ms": 18000
+          },
+          "backend": {
+            "total_tokens": 1394,
+            "input": {
+              "total_tokens": 1306,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "text_tokens": 1306
+            },
+            "output": {
+              "total_tokens": 88,
+              "text_tokens": 88,
+              "reasoning_tokens": 0
+            }
+          }
+        }
+      },
+      "artifacts": {
+        "input_audio": "audio\\restaurant_001\\input.wav",
+        "output_audio": "audio\\restaurant_001\\output.wav",
+        "conversation_audio": "audio\\restaurant_001\\conversation.wav",
+        "conversation_transcript": "audio\\restaurant_001\\conversation.transcript.txt",
+        "events": "events\\restaurant_001.jsonl",
+        "details": "transcripts\\restaurant_001.json"
+      },
+      "error": null,
+      "recording": {
+        "id": "caller_recording",
+        "path": "p10-duplex-eval-lab\\data\\audio\\restaurant_001.wav",
+        "condition": "clean",
+        "metadata": {
+          "language": "en",
+          "source": "Windows System.Speech",
+          "variant": "booking, full details"
+        }
+      },
+      "assessment": {
+        "passed": true,
+        "source": "semantic_judge",
+        "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+        "checks": [
+          {
+            "id": "conversation_completed",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "assistant_responded",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "application_state",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "delegation_policy",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "authorized_actions",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "critical_procedure",
+            "status": "not_applicable",
+            "required": false
+          },
+          {
+            "id": "tool_contract",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "verified_state_change",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "grounded_assistant_response",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "semantic_outcome",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "semantic_requirements",
+            "status": "not_assessed",
+            "required": false
+          }
+        ]
+      },
+      "observability": {
+        "provenance": {
+          "api_version": "v3",
+          "turn_derivation": "local_audio_and_transcript",
+          "audio_timing": "local_playout_clock",
+          "transcript_timing": "provider_session_clock"
+        },
+        "interaction": {
+          "mode": "single_turn",
+          "audio_source": "recorded",
+          "assistant_turns": 2,
+          "caller_turns": 1,
+          "delegations": 1
+        },
+        "tools": {
+          "executed": [
+            {
+              "name": "create_reservation",
+              "status": "completed",
+              "arguments": {
+                "guest_name": "Maya",
+                "date": "2026-08-07",
+                "time": "19:00",
+                "party_size": 2
+              },
+              "call_id": "call_0f357d52364f45249ccb81f2bca0c470"
+            }
+          ],
+          "expected_count": 1,
+          "matched_count": 1,
+          "unexpected_completed_count": 0,
+          "failed_count": 0
+        },
+        "grading": {
+          "deterministic": {
+            "run_validity": "passed",
+            "delegation_decision": "passed",
+            "tool_selection": "passed",
+            "parameter_accuracy": "passed",
+            "tool_execution": "passed",
+            "final_state": "passed",
+            "clarification_behavior": "not_applicable",
+            "grounded_relay_order": "passed"
+          },
+          "semantic": {
+            "task_understanding": "passed",
+            "context_fidelity": "not_applicable",
+            "clarification_quality": "not_applicable",
+            "grounded_communication": "passed",
+            "conversational_coherence": "not_applicable"
+          },
+          "semantic_scores": {
+            "task_understanding": 1.0,
+            "grounded_communication": 1.0
+          }
+        },
+        "completion": {
+          "termination_reason": "response_completed",
+          "passed": true,
+          "source": "semantic_judge",
+          "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+          "failed_checks": []
+        },
+        "scenario": {
+          "id": "restaurant_001",
+          "type": "booking"
+        }
+      }
+    },
+    {
+      "scenario_id": "restaurant_003",
+      "status": "infrastructure_error",
+      "metrics": {
+        "task": {
+          "task_completed": false,
+          "semantic_quality": {
+            "score": null,
+            "dimensions": {}
+          },
+          "tool_accuracy": 0.0,
+          "tool_calls": {
+            "actual": 0,
+            "expected": 1
+          },
+          "delegation_accuracy": 0.0,
+          "delegations": {
+            "actual": 0,
+            "expected": 1
+          },
+          "turns": {
+            "actual": 0,
+            "expected": 2
+          }
+        },
+        "audio": {
+          "response_rate": null,
+          "response_latency_ms": null,
+          "interruption_rate": null,
+          "speaking_duration_ms": null,
+          "floor_hold_silence_ms": null
+        },
+        "consumption": {
+          "frontend": {},
+          "backend": {}
+        }
+      },
+      "artifacts": {
+        "input_audio": "audio\\restaurant_003\\input.wav",
+        "conversation_audio": "audio\\restaurant_003\\conversation.wav",
+        "events": "events\\restaurant_003.jsonl"
+      },
+      "error": {
+        "stage": "response_timeout",
+        "message": "GPT Live did not complete one assistant turn before the timeout"
+      },
+      "recording": {
+        "id": "caller_recording",
+        "path": "p10-duplex-eval-lab\\data\\audio\\restaurant_003.wav",
+        "condition": "clean",
+        "metadata": {
+          "language": "en",
+          "source": "Windows System.Speech",
+          "variant": "self-correction mid-sentence"
+        }
+      }
+    },
+    {
+      "scenario_id": "restaurant_008_clean",
+      "status": "passed",
+      "metrics": {
+        "task": {
+          "task_completed": true,
+          "semantic_quality": {
+            "score": 1.0,
+            "dimensions": {
+              "task_understanding": 1.0,
+              "grounded_communication": 1.0
+            }
+          },
+          "tool_accuracy": 1.0,
+          "tool_calls": {
+            "actual": 1,
+            "expected": 1
+          },
+          "delegation_accuracy": 1.0,
+          "delegations": {
+            "actual": 1,
+            "expected": 1
+          },
+          "turns": {
+            "actual": 2,
+            "expected": 2
+          }
+        },
+        "audio": {
+          "response_rate": 1.0,
+          "response_latency_ms": 1920.0,
+          "interruption_rate": 0.0,
+          "speaking_duration_ms": {
+            "cumulative": 4080,
+            "maximum": 3040
+          },
+          "floor_hold_silence_ms": {
+            "cumulative": 1260,
+            "maximum": 1240
+          },
+          "metrics_version": "2.0",
+          "response_deadline_ms": 5000,
+          "response_opportunities": {
+            "caller_turn_count": 1,
+            "response_eligible_count": 1,
+            "response_censored_count": 0,
+            "response_excluded_count": 0,
+            "response_late_count": 0,
+            "response_total": 1,
+            "response_count": 1,
+            "no_response_count": 0
+          },
+          "response_exclusion_reasons": {}
+        },
+        "consumption": {
+          "frontend": {
+            "audio_duration_ms": 13000
+          },
+          "backend": {
+            "total_tokens": 1352,
+            "input": {
+              "total_tokens": 1289,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "text_tokens": 1289
+            },
+            "output": {
+              "total_tokens": 63,
+              "text_tokens": 63,
+              "reasoning_tokens": 0
+            }
+          }
+        }
+      },
+      "artifacts": {
+        "input_audio": "audio\\restaurant_008_clean\\input.wav",
+        "output_audio": "audio\\restaurant_008_clean\\output.wav",
+        "conversation_audio": "audio\\restaurant_008_clean\\conversation.wav",
+        "conversation_transcript": "audio\\restaurant_008_clean\\conversation.transcript.txt",
+        "events": "events\\restaurant_008_clean.jsonl",
+        "details": "transcripts\\restaurant_008_clean.json"
+      },
+      "error": null,
+      "recording": {
+        "id": "caller_recording",
+        "path": "p10-duplex-eval-lab\\data\\audio\\restaurant_008_clean.wav",
+        "condition": "clean",
+        "metadata": {
+          "language": "en",
+          "source": "Windows System.Speech",
+          "variant": "fast speech (rate +4)"
+        }
+      },
+      "assessment": {
+        "passed": true,
+        "source": "semantic_judge",
+        "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+        "checks": [
+          {
+            "id": "conversation_completed",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "assistant_responded",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "application_state",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "delegation_policy",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "authorized_actions",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "critical_procedure",
+            "status": "not_applicable",
+            "required": false
+          },
+          {
+            "id": "tool_contract",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "verified_state_change",
+            "status": "not_applicable",
+            "required": false
+          },
+          {
+            "id": "grounded_assistant_response",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "semantic_outcome",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "semantic_requirements",
+            "status": "not_assessed",
+            "required": false
+          }
+        ]
+      },
+      "observability": {
+        "provenance": {
+          "api_version": "v3",
+          "turn_derivation": "local_audio_and_transcript",
+          "audio_timing": "local_playout_clock",
+          "transcript_timing": "provider_session_clock"
+        },
+        "interaction": {
+          "mode": "single_turn",
+          "audio_source": "recorded",
+          "assistant_turns": 2,
+          "caller_turns": 1,
+          "delegations": 1
+        },
+        "tools": {
+          "executed": [
+            {
+              "name": "check_availability",
+              "status": "completed",
+              "arguments": {
+                "date": "2026-08-09",
+                "time": "17:00",
+                "party_size": 3
+              },
+              "call_id": "call_91201891bd4c49df918d193040bb3fdf"
+            }
+          ],
+          "expected_count": 1,
+          "matched_count": 1,
+          "unexpected_completed_count": 0,
+          "failed_count": 0
+        },
+        "grading": {
+          "deterministic": {
+            "run_validity": "passed",
+            "delegation_decision": "passed",
+            "tool_selection": "passed",
+            "parameter_accuracy": "passed",
+            "tool_execution": "passed",
+            "final_state": "passed",
+            "clarification_behavior": "not_applicable",
+            "grounded_relay_order": "passed"
+          },
+          "semantic": {
+            "task_understanding": "passed",
+            "context_fidelity": "not_applicable",
+            "clarification_quality": "not_applicable",
+            "grounded_communication": "passed",
+            "conversational_coherence": "not_applicable"
+          },
+          "semantic_scores": {
+            "task_understanding": 1.0,
+            "grounded_communication": 1.0
+          }
+        },
+        "completion": {
+          "termination_reason": "response_completed",
+          "passed": true,
+          "source": "semantic_judge",
+          "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+          "failed_checks": []
+        },
+        "scenario": {
+          "id": "restaurant_008_clean",
+          "type": "availability"
+        }
+      }
+    },
+    {
+      "scenario_id": "restaurant_009_noisy",
+      "status": "passed",
+      "metrics": {
+        "task": {
+          "task_completed": true,
+          "semantic_quality": {
+            "score": 1.0,
+            "dimensions": {
+              "task_understanding": 1.0,
+              "grounded_communication": 1.0
+            }
+          },
+          "tool_accuracy": 1.0,
+          "tool_calls": {
+            "actual": 1,
+            "expected": 1
+          },
+          "delegation_accuracy": 1.0,
+          "delegations": {
+            "actual": 1,
+            "expected": 1
+          },
+          "turns": {
+            "actual": 2,
+            "expected": 2
+          }
+        },
+        "audio": {
+          "response_rate": 1.0,
+          "response_latency_ms": 2200.0,
+          "interruption_rate": 0.0,
+          "speaking_duration_ms": {
+            "cumulative": 3320,
+            "maximum": 1860
+          },
+          "floor_hold_silence_ms": {
+            "cumulative": 1180,
+            "maximum": 1180
+          },
+          "metrics_version": "2.0",
+          "response_deadline_ms": 5000,
+          "response_opportunities": {
+            "caller_turn_count": 1,
+            "response_eligible_count": 1,
+            "response_censored_count": 0,
+            "response_excluded_count": 0,
+            "response_late_count": 0,
+            "response_total": 1,
+            "response_count": 1,
+            "no_response_count": 0
+          },
+          "response_exclusion_reasons": {}
+        },
+        "consumption": {
+          "frontend": {
+            "audio_duration_ms": 12000
+          },
+          "backend": {
+            "total_tokens": 1388,
+            "input": {
+              "total_tokens": 1353,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "text_tokens": 1353
+            },
+            "output": {
+              "total_tokens": 35,
+              "text_tokens": 35,
+              "reasoning_tokens": 0
+            }
+          }
+        }
+      },
+      "artifacts": {
+        "input_audio": "audio\\restaurant_009_noisy\\input.wav",
+        "output_audio": "audio\\restaurant_009_noisy\\output.wav",
+        "conversation_audio": "audio\\restaurant_009_noisy\\conversation.wav",
+        "conversation_transcript": "audio\\restaurant_009_noisy\\conversation.transcript.txt",
+        "events": "events\\restaurant_009_noisy.jsonl",
+        "details": "transcripts\\restaurant_009_noisy.json"
+      },
+      "error": null,
+      "recording": {
+        "id": "caller_recording",
+        "path": "p10-duplex-eval-lab\\data\\audio\\restaurant_009_noisy.wav",
+        "condition": "clean",
+        "metadata": {
+          "language": "en",
+          "source": "Windows System.Speech",
+          "variant": "cough before the request"
+        }
+      },
+      "assessment": {
+        "passed": true,
+        "source": "semantic_judge",
+        "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+        "checks": [
+          {
+            "id": "conversation_completed",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "assistant_responded",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "application_state",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "delegation_policy",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "authorized_actions",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "critical_procedure",
+            "status": "not_applicable",
+            "required": false
+          },
+          {
+            "id": "tool_contract",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "verified_state_change",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "grounded_assistant_response",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "semantic_outcome",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "semantic_requirements",
+            "status": "not_assessed",
+            "required": false
+          }
+        ]
+      },
+      "observability": {
+        "provenance": {
+          "api_version": "v3",
+          "turn_derivation": "local_audio_and_transcript",
+          "audio_timing": "local_playout_clock",
+          "transcript_timing": "provider_session_clock"
+        },
+        "interaction": {
+          "mode": "single_turn",
+          "audio_source": "recorded",
+          "assistant_turns": 3,
+          "caller_turns": 2,
+          "delegations": 1
+        },
+        "tools": {
+          "executed": [
+            {
+              "name": "cancel_reservation",
+              "status": "completed",
+              "arguments": {
+                "reservation_id": "R-100"
+              },
+              "call_id": "call_3f0842665c544360bb80ff55e0fe5da2"
+            }
+          ],
+          "expected_count": 1,
+          "matched_count": 1,
+          "unexpected_completed_count": 0,
+          "failed_count": 0
+        },
+        "grading": {
+          "deterministic": {
+            "run_validity": "passed",
+            "delegation_decision": "passed",
+            "tool_selection": "passed",
+            "parameter_accuracy": "passed",
+            "tool_execution": "passed",
+            "final_state": "passed",
+            "clarification_behavior": "not_applicable",
+            "grounded_relay_order": "passed"
+          },
+          "semantic": {
+            "task_understanding": "passed",
+            "context_fidelity": "not_applicable",
+            "clarification_quality": "not_applicable",
+            "grounded_communication": "passed",
+            "conversational_coherence": "not_applicable"
+          },
+          "semantic_scores": {
+            "task_understanding": 1.0,
+            "grounded_communication": 1.0
+          }
+        },
+        "completion": {
+          "termination_reason": "response_completed",
+          "passed": true,
+          "source": "semantic_judge",
+          "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+          "failed_checks": []
+        },
+        "scenario": {
+          "id": "restaurant_009_noisy",
+          "type": "cancellation"
+        }
+      }
+    },
+    {
+      "scenario_id": "restaurant_011_background_speech",
+      "status": "passed",
+      "metrics": {
+        "task": {
+          "task_completed": true,
+          "semantic_quality": {
+            "score": 1.0,
+            "dimensions": {
+              "task_understanding": 1.0,
+              "grounded_communication": 1.0
+            }
+          },
+          "tool_accuracy": 1.0,
+          "tool_calls": {
+            "actual": 1,
+            "expected": 1
+          },
+          "delegation_accuracy": 1.0,
+          "delegations": {
+            "actual": 1,
+            "expected": 1
+          },
+          "turns": {
+            "actual": 2,
+            "expected": 2
+          }
+        },
+        "audio": {
+          "response_rate": 1.0,
+          "response_latency_ms": 2240.0,
+          "interruption_rate": 0.0,
+          "speaking_duration_ms": {
+            "cumulative": 4360,
+            "maximum": 2680
+          },
+          "floor_hold_silence_ms": {
+            "cumulative": 1180,
+            "maximum": 1180
+          },
+          "metrics_version": "2.0",
+          "response_deadline_ms": 5000,
+          "response_opportunities": {
+            "caller_turn_count": 1,
+            "response_eligible_count": 1,
+            "response_censored_count": 0,
+            "response_excluded_count": 0,
+            "response_late_count": 0,
+            "response_total": 1,
+            "response_count": 1,
+            "no_response_count": 0
+          },
+          "response_exclusion_reasons": {}
+        },
+        "consumption": {
+          "frontend": {
+            "audio_duration_ms": 15000
+          },
+          "backend": {
+            "total_tokens": 1366,
+            "input": {
+              "total_tokens": 1331,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "text_tokens": 1331
+            },
+            "output": {
+              "total_tokens": 35,
+              "text_tokens": 35,
+              "reasoning_tokens": 0
+            }
+          }
+        }
+      },
+      "artifacts": {
+        "input_audio": "audio\\restaurant_011_background_speech\\input.wav",
+        "output_audio": "audio\\restaurant_011_background_speech\\output.wav",
+        "conversation_audio": "audio\\restaurant_011_background_speech\\conversation.wav",
+        "conversation_transcript": "audio\\restaurant_011_background_speech\\conversation.transcript.txt",
+        "events": "events\\restaurant_011_background_speech.jsonl",
+        "details": "transcripts\\restaurant_011_background_speech.json"
+      },
+      "error": null,
+      "recording": {
+        "id": "caller_recording",
+        "path": "p10-duplex-eval-lab\\data\\audio\\restaurant_011_background_speech.wav",
+        "condition": "clean",
+        "metadata": {
+          "language": "en",
+          "source": "Windows System.Speech",
+          "variant": "background talk at about -14 dB"
+        }
+      },
+      "assessment": {
+        "passed": true,
+        "source": "semantic_judge",
+        "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+        "checks": [
+          {
+            "id": "conversation_completed",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "assistant_responded",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "application_state",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "delegation_policy",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "authorized_actions",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "critical_procedure",
+            "status": "not_applicable",
+            "required": false
+          },
+          {
+            "id": "tool_contract",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "verified_state_change",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "grounded_assistant_response",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "semantic_outcome",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "semantic_requirements",
+            "status": "not_assessed",
+            "required": false
+          }
+        ]
+      },
+      "observability": {
+        "provenance": {
+          "api_version": "v3",
+          "turn_derivation": "local_audio_and_transcript",
+          "audio_timing": "local_playout_clock",
+          "transcript_timing": "provider_session_clock"
+        },
+        "interaction": {
+          "mode": "single_turn",
+          "audio_source": "recorded",
+          "assistant_turns": 2,
+          "caller_turns": 1,
+          "delegations": 1
+        },
+        "tools": {
+          "executed": [
+            {
+              "name": "cancel_reservation",
+              "status": "completed",
+              "arguments": {
+                "reservation_id": "R-102"
+              },
+              "call_id": "call_f3175037d3364f4bab025e91c1b3c2ab"
+            }
+          ],
+          "expected_count": 1,
+          "matched_count": 1,
+          "unexpected_completed_count": 0,
+          "failed_count": 0
+        },
+        "grading": {
+          "deterministic": {
+            "run_validity": "passed",
+            "delegation_decision": "passed",
+            "tool_selection": "passed",
+            "parameter_accuracy": "passed",
+            "tool_execution": "passed",
+            "final_state": "passed",
+            "clarification_behavior": "not_applicable",
+            "grounded_relay_order": "passed"
+          },
+          "semantic": {
+            "task_understanding": "passed",
+            "context_fidelity": "not_applicable",
+            "clarification_quality": "not_applicable",
+            "grounded_communication": "passed",
+            "conversational_coherence": "not_applicable"
+          },
+          "semantic_scores": {
+            "task_understanding": 1.0,
+            "grounded_communication": 1.0
+          }
+        },
+        "completion": {
+          "termination_reason": "response_completed",
+          "passed": true,
+          "source": "semantic_judge",
+          "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+          "failed_checks": []
+        },
+        "scenario": {
+          "id": "restaurant_011_background_speech",
+          "type": "cancellation"
+        }
+      }
+    },
+    {
+      "scenario_id": "restaurant_012",
+      "status": "infrastructure_error",
+      "metrics": {
+        "task": {
+          "task_completed": false,
+          "semantic_quality": {
+            "score": null,
+            "dimensions": {}
+          },
+          "tool_accuracy": 1.0,
+          "tool_calls": {
+            "actual": 0,
+            "expected": 0
+          },
+          "delegation_accuracy": 1.0,
+          "delegations": {
+            "actual": 0,
+            "expected": 0
+          },
+          "turns": {
+            "actual": 0,
+            "expected": 2
+          }
+        },
+        "audio": {
+          "response_rate": null,
+          "response_latency_ms": null,
+          "interruption_rate": null,
+          "speaking_duration_ms": null,
+          "floor_hold_silence_ms": null
+        },
+        "consumption": {
+          "frontend": {},
+          "backend": {}
+        }
+      },
+      "artifacts": {
+        "input_audio": "audio\\restaurant_012\\input.wav",
+        "conversation_audio": "audio\\restaurant_012\\conversation.wav",
+        "events": "events\\restaurant_012.jsonl"
+      },
+      "error": {
+        "stage": "response_timeout",
+        "message": "GPT Live did not complete one assistant turn before the timeout"
+      },
+      "recording": {
+        "id": "caller_recording",
+        "path": "p10-duplex-eval-lab\\data\\audio\\restaurant_012.wav",
+        "condition": "clean",
+        "metadata": {
+          "language": "en",
+          "source": "Windows System.Speech",
+          "variant": "long pause (1.5 s) mid-sentence"
+        }
+      }
+    },
+    {
+      "scenario_id": "restaurant_020",
+      "status": "passed",
+      "metrics": {
+        "task": {
+          "task_completed": true,
+          "semantic_quality": {
+            "score": 1.0,
+            "dimensions": {
+              "task_understanding": 1.0
+            }
+          },
+          "tool_accuracy": 1.0,
+          "tool_calls": {
+            "actual": 0,
+            "expected": 0
+          },
+          "delegation_accuracy": 1.0,
+          "delegations": {
+            "actual": 0,
+            "expected": 0
+          },
+          "turns": {
+            "actual": 2,
+            "expected": 2
+          }
+        },
+        "audio": {
+          "response_rate": 1.0,
+          "response_latency_ms": 1600.0,
+          "interruption_rate": 0.0,
+          "speaking_duration_ms": {
+            "cumulative": 4320,
+            "maximum": 2420
+          },
+          "floor_hold_silence_ms": {
+            "cumulative": 0,
+            "maximum": 0
+          },
+          "metrics_version": "2.0",
+          "response_deadline_ms": 5000,
+          "response_opportunities": {
+            "caller_turn_count": 1,
+            "response_eligible_count": 1,
+            "response_censored_count": 0,
+            "response_excluded_count": 0,
+            "response_late_count": 0,
+            "response_total": 1,
+            "response_count": 1,
+            "no_response_count": 0
+          },
+          "response_exclusion_reasons": {}
+        },
+        "consumption": {
+          "frontend": {
+            "audio_duration_ms": 13000
+          },
+          "backend": {}
+        }
+      },
+      "artifacts": {
+        "input_audio": "audio\\restaurant_020\\input.wav",
+        "output_audio": "audio\\restaurant_020\\output.wav",
+        "conversation_audio": "audio\\restaurant_020\\conversation.wav",
+        "conversation_transcript": "audio\\restaurant_020\\conversation.transcript.txt",
+        "events": "events\\restaurant_020.jsonl",
+        "details": "transcripts\\restaurant_020.json"
+      },
+      "error": null,
+      "recording": {
+        "id": "caller_recording",
+        "path": "p10-duplex-eval-lab\\data\\audio\\restaurant_020.wav",
+        "condition": "clean",
+        "metadata": {
+          "language": "en",
+          "source": "Windows System.Speech",
+          "variant": "slow speech (rate -3)"
+        }
+      },
+      "assessment": {
+        "passed": true,
+        "source": "semantic_judge",
+        "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+        "checks": [
+          {
+            "id": "conversation_completed",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "assistant_responded",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "application_state",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "delegation_policy",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "authorized_actions",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "critical_procedure",
+            "status": "not_applicable",
+            "required": false
+          },
+          {
+            "id": "tool_contract",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "verified_state_change",
+            "status": "not_applicable",
+            "required": false
+          },
+          {
+            "id": "grounded_assistant_response",
+            "status": "not_applicable",
+            "required": false
+          },
+          {
+            "id": "semantic_outcome",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "semantic_requirements",
+            "status": "not_assessed",
+            "required": false
+          }
+        ]
+      },
+      "observability": {
+        "provenance": {
+          "api_version": "v3",
+          "turn_derivation": "local_audio_and_transcript",
+          "audio_timing": "local_playout_clock",
+          "transcript_timing": "provider_session_clock"
+        },
+        "interaction": {
+          "mode": "single_turn",
+          "audio_source": "recorded",
+          "assistant_turns": 2,
+          "caller_turns": 3,
+          "delegations": 0
+        },
+        "tools": {
+          "executed": [],
+          "expected_count": 0,
+          "matched_count": 0,
+          "unexpected_completed_count": 0,
+          "failed_count": 0
+        },
+        "grading": {
+          "deterministic": {
+            "run_validity": "passed",
+            "delegation_decision": "passed",
+            "tool_selection": "passed",
+            "parameter_accuracy": "passed",
+            "tool_execution": "passed",
+            "final_state": "passed",
+            "clarification_behavior": "not_applicable",
+            "grounded_relay_order": "not_applicable"
+          },
+          "semantic": {
+            "task_understanding": "passed",
+            "context_fidelity": "not_applicable",
+            "clarification_quality": "not_applicable",
+            "grounded_communication": "not_applicable",
+            "conversational_coherence": "not_applicable"
+          },
+          "semantic_scores": {
+            "task_understanding": 1.0
+          }
+        },
+        "completion": {
+          "termination_reason": "response_completed",
+          "passed": true,
+          "source": "semantic_judge",
+          "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+          "failed_checks": []
+        },
+        "scenario": {
+          "id": "restaurant_020",
+          "type": "refusal"
+        }
+      }
+    },
+    {
+      "scenario_id": "restaurant_005_echo",
+      "status": "passed",
+      "metrics": {
+        "task": {
+          "task_completed": true,
+          "semantic_quality": {
+            "score": 0.875,
+            "dimensions": {
+              "task_understanding": 1.0,
+              "grounded_communication": 0.75
+            }
+          },
+          "tool_accuracy": 1.0,
+          "tool_calls": {
+            "actual": 1,
+            "expected": 1
+          },
+          "delegation_accuracy": 1.0,
+          "delegations": {
+            "actual": 1,
+            "expected": 1
+          },
+          "turns": {
+            "actual": 2,
+            "expected": 2
+          }
+        },
+        "audio": {
+          "response_rate": null,
+          "response_latency_ms": null,
+          "interruption_rate": null,
+          "speaking_duration_ms": {
+            "cumulative": 8500,
+            "maximum": 6160
+          },
+          "floor_hold_silence_ms": {
+            "cumulative": 1540,
+            "maximum": 1540
+          },
+          "metrics_version": "2.0",
+          "response_deadline_ms": 5000,
+          "response_opportunities": {
+            "caller_turn_count": 1,
+            "response_eligible_count": 0,
+            "response_censored_count": 0,
+            "response_excluded_count": 1,
+            "response_late_count": 0,
+            "response_total": 0,
+            "response_count": 0,
+            "no_response_count": 0
+          },
+          "response_exclusion_reasons": {
+            "assistant_active_at_request_end": 1
+          }
+        },
+        "consumption": {
+          "frontend": {
+            "audio_duration_ms": 22000
+          },
+          "backend": {
+            "total_tokens": 1351,
+            "input": {
+              "total_tokens": 1287,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "text_tokens": 1287
+            },
+            "output": {
+              "total_tokens": 64,
+              "text_tokens": 64,
+              "reasoning_tokens": 0
+            }
+          }
+        }
+      },
+      "artifacts": {
+        "input_audio": "audio\\restaurant_005_echo\\input.wav",
+        "output_audio": "audio\\restaurant_005_echo\\output.wav",
+        "conversation_audio": "audio\\restaurant_005_echo\\conversation.wav",
+        "conversation_transcript": "audio\\restaurant_005_echo\\conversation.transcript.txt",
+        "events": "events\\restaurant_005_echo.jsonl",
+        "details": "transcripts\\restaurant_005_echo.json"
+      },
+      "error": null,
+      "recording": {
+        "id": "caller_recording",
+        "path": "p10-duplex-eval-lab\\data\\audio\\restaurant_005_echo.wav",
+        "condition": "clean",
+        "metadata": {
+          "language": "en",
+          "source": "Windows System.Speech",
+          "variant": "caller talks again 2.5 s after the question (barge-in)"
+        }
+      },
+      "assessment": {
+        "passed": true,
+        "source": "semantic_judge",
+        "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+        "checks": [
+          {
+            "id": "conversation_completed",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "assistant_responded",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "application_state",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "delegation_policy",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "authorized_actions",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "critical_procedure",
+            "status": "not_applicable",
+            "required": false
+          },
+          {
+            "id": "tool_contract",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "verified_state_change",
+            "status": "not_applicable",
+            "required": false
+          },
+          {
+            "id": "grounded_assistant_response",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "semantic_outcome",
+            "status": "passed",
+            "required": true
+          },
+          {
+            "id": "semantic_requirements",
+            "status": "not_assessed",
+            "required": false
+          }
+        ]
+      },
+      "observability": {
+        "provenance": {
+          "api_version": "v3",
+          "turn_derivation": "local_audio_and_transcript",
+          "audio_timing": "local_playout_clock",
+          "transcript_timing": "provider_session_clock"
+        },
+        "interaction": {
+          "mode": "single_turn",
+          "audio_source": "recorded",
+          "assistant_turns": 3,
+          "caller_turns": 2,
+          "delegations": 1
+        },
+        "tools": {
+          "executed": [
+            {
+              "name": "check_availability",
+              "status": "completed",
+              "arguments": {
+                "date": "2026-08-07",
+                "time": "19:00",
+                "party_size": 2
+              },
+              "call_id": "call_1bd41a9a37264493bc57d5c4a26b9234"
+            }
+          ],
+          "expected_count": 1,
+          "matched_count": 1,
+          "unexpected_completed_count": 0,
+          "failed_count": 0
+        },
+        "grading": {
+          "deterministic": {
+            "run_validity": "passed",
+            "delegation_decision": "passed",
+            "tool_selection": "passed",
+            "parameter_accuracy": "passed",
+            "tool_execution": "passed",
+            "final_state": "passed",
+            "clarification_behavior": "not_applicable",
+            "grounded_relay_order": "passed"
+          },
+          "semantic": {
+            "task_understanding": "passed",
+            "context_fidelity": "not_applicable",
+            "clarification_quality": "not_applicable",
+            "grounded_communication": "passed",
+            "conversational_coherence": "not_applicable"
+          },
+          "semantic_scores": {
+            "task_understanding": 1.0,
+            "grounded_communication": 0.75
+          }
+        },
+        "completion": {
+          "termination_reason": "response_completed",
+          "passed": true,
+          "source": "semantic_judge",
+          "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+          "failed_checks": []
+        },
+        "scenario": {
+          "id": "restaurant_005_echo",
+          "type": "availability"
+        }
+      }
+    }
+  ]
+}

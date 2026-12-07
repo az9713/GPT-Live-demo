@@ -1,0 +1,121 @@
+{
+ "in": [
+  {
+   "delta": " Could we",
+   "start_ms": 8600,
+   "end_ms": 8800
+  },
+  {
+   "delta": " meet",
+   "start_ms": 8800,
+   "end_ms": 9000
+  },
+  {
+   "delta": " in",
+   "start_ms": 9000,
+   "end_ms": 9200
+  },
+  {
+   "delta": " the",
+   "start_ms": 9200,
+   "end_ms": 9400
+  },
+  {
+   "delta": " middle",
+   "start_ms": 9400,
+   "end_ms": 9600
+  },
+  {
+   "delta": " at",
+   "start_ms": 10000,
+   "end_ms": 10200
+  },
+  {
+   "delta": " ",
+   "start_ms": 10400,
+   "end_ms": 10600
+  },
+  {
+   "delta": "1950?",
+   "start_ms": 11000,
+   "end_ms": 11200
+  }
+ ],
+ "out": [
+  {
+   "delta": " I hear",
+   "start_ms": 11000,
+   "end_ms": 11200
+  },
+  {
+   "delta": " you,",
+   "start_ms": 11200,
+   "end_ms": 11400
+  },
+  {
+   "delta": " but",
+   "start_ms": 11600,
+   "end_ms": 11800
+  },
+  {
+   "delta": " 210",
+   "start_ms": 12000,
+   "end_ms": 12200
+  },
+  {
+   "delta": "0",
+   "start_ms": 12200,
+   "end_ms": 12400
+  },
+  {
+   "delta": " reflects",
+   "start_ms": 12800,
+   "end_ms": 13000
+  },
+  {
+   "delta": " current",
+   "start_ms": 13600,
+   "end_ms": 13800
+  },
+  {
+   "delta": " market",
+   "start_ms": 14000,
+   "end_ms": 14200
+  },
+  {
+   "delta": " and",
+   "start_ms": 14600,
+   "end_ms": 14800
+  },
+  {
+   "delta": " the",
+   "start_ms": 14800,
+   "end_ms": 15000
+  },
+  {
+   "delta": " increased",
+   "start_ms": 15000,
+   "end_ms": 15200
+  },
+  {
+   "delta": " costs",
+   "start_ms": 15400,
+   "end_ms": 15600
+  },
+  {
+   "delta": " on",
+   "start_ms": 15800,
+   "end_ms": 16000
+  },
+  {
+   "delta": " my",
+   "start_ms": 16000,
+   "end_ms": 16200
+  },
+  {
+   "delta": " side.",
+   "start_ms": 16200,
+   "end_ms": 16400
+  }
+ ]
+}

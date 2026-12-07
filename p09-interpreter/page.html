@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<title>#9 Interpreter for a family call</title>
+<style>
+body{margin:0;background:#0f172a;color:#e2e8f0;font:17px/1.5 system-ui,sans-serif;padding:20px;max-width:860px}
+h1{color:#fb923c;font-size:1.4rem;margin:0 0 6px}p,li{color:#cbd5e1}
+button{font-size:1.1rem;padding:12px 20px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;margin:6px 8px 6px 0}
+button:disabled{opacity:.4}#start{border-color:#2dd4bf}#end{border-color:#fb923c}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.box{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px 12px;font-size:15px;min-height:8em}
+.box b{color:#2dd4bf}
+</style></head><body>
+<h1>#9 Interpreter for a family call (English ⇄ Spanish)</h1>
+<p>Two people share this device with the speaker on. Each person speaks their own language; the AI interpreter says it in the other language, and can start before the sentence ends. Ask it "what does that word mean?" or "slower, please" if needed. Test in a quiet room: with the speaker on, echo can confuse it.</p>
+<p><button id="start">Start the call</button><button id="end" disabled>End</button> <span id="status">Ready.</span></p>
+<div class="cols"><div class="box"><b>Heard</b><div id="heard"></div></div><div class="box"><b>Interpreter said</b><div id="said"></div></div></div>
+<script src="/live-client.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+let cur = null;
+$('start').onclick = async () => {
+  $('start').disabled = true; $('status').textContent = 'Connecting…';
+  try {
+    cur = await connectLive({ onEvent: (e) => {
+      if (e.type === 'session.input_transcript.delta') $('heard').textContent += e.delta;
+      if (e.type === 'session.output_transcript.delta') $('said').textContent += e.delta;
+      if (e.type === 'session.closed') $('status').textContent = 'Closed. Receipt and lag numbers saved on the server.';
+    } });
+    $('status').textContent = 'Live. Start talking.'; $('end').disabled = false;
+  } catch (err) { $('status').textContent = 'Error: ' + err.message; $('start').disabled = false; }
+};
+$('end').onclick = async () => { $('end').disabled = true; await cur.end(); };
+</script></body></html>

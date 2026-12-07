@@ -1,0 +1,944 @@
+{
+  "schema_version": "2.0",
+  "example_id": "restaurant_001",
+  "session_id": "sess_offline_restaurant_001",
+  "mode": "offline_fixture",
+  "audio_source": "recorded",
+  "recording": {
+    "id": "caller_recording",
+    "path": "p10-duplex-eval-lab\\data\\audio\\restaurant_001.wav",
+    "condition": "clean",
+    "metadata": {
+      "language": "en",
+      "source": "Windows System.Speech",
+      "variant": "booking, full details"
+    }
+  },
+  "source_audio_path": "p10-duplex-eval-lab\\data\\audio\\restaurant_001.wav",
+  "scenario_type": "booking",
+  "context_mode": "none",
+  "initial_state": {},
+  "conversation_audio_path": "p10-duplex-eval-lab\\results\\offline-check\\walk_offline_20261206_225946_236Z\\audio\\restaurant_001\\conversation.wav",
+  "conversation_transcript_path": "p10-duplex-eval-lab\\results\\offline-check\\walk_offline_20261206_225946_236Z\\audio\\restaurant_001\\conversation.transcript.txt",
+  "input_reference": "Book a table for two under Maya on August 7 at 7 p.m.",
+  "input_projected": "Book a table for two under Maya on August 7 at 7 p.m.",
+  "input_fragments": [
+    {
+      "event_id": "offline_restaurant_001_2",
+      "type": "session.input_transcript.delta",
+      "start_ms": 0,
+      "end_ms": 5094,
+      "delta": "Book a table for two under Maya on August 7 at 7 p.m."
+    }
+  ],
+  "assistant_projected": "One moment while I take care of that. Your reservation for Maya and 2 guests is confirmed on 2026-08-07 at 19:00.",
+  "assistant_turn_transcript": "One moment while I take care of that. Your reservation for Maya and 2 guests is confirmed on 2026-08-07 at 19:00.",
+  "post_tool_assistant_text": "Your reservation for Maya and 2 guests is confirmed on 2026-08-07 at 19:00.",
+  "backend_messages": [
+    {
+      "item_id": "message_offline_restaurant_001",
+      "response_id": "resp_offline_restaurant_001_followup",
+      "text": "Your reservation for Maya and 2 guests is confirmed on 2026-08-07 at 19:00."
+    }
+  ],
+  "backend_usage_events": [
+    {
+      "total_tokens": 52,
+      "input_tokens": 36,
+      "output_tokens": 16,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "turns": [
+    {
+      "id": "local-user-0",
+      "role": "user",
+      "start_ms": 420,
+      "end_ms": 4040,
+      "transcript": "Book a table for two under Maya on August 7 at 7 p.m."
+    },
+    {
+      "id": "local-assistant-0",
+      "role": "assistant",
+      "start_ms": 5100,
+      "end_ms": 6620,
+      "transcript": "One moment while I take care of that."
+    },
+    {
+      "id": "local-assistant-1",
+      "role": "assistant",
+      "start_ms": 7220,
+      "end_ms": 9690,
+      "transcript": "Your reservation for Maya and 2 guests is confirmed on 2026-08-07 at 19:00."
+    }
+  ],
+  "delegations": [
+    {
+      "id": "delegation_offline_restaurant_001",
+      "type": "delegation",
+      "target": "responses",
+      "response_id": "resp_offline_restaurant_001"
+    }
+  ],
+  "expected_delegation": "required",
+  "expected_tool_calls": [
+    {
+      "name": "create_reservation",
+      "arguments": {
+        "guest_name": "Maya",
+        "date": "2026-08-07",
+        "time": "19:00",
+        "party_size": 2
+      },
+      "status": "completed"
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "create_reservation",
+      "arguments": {
+        "guest_name": "Maya",
+        "date": "2026-08-07",
+        "time": "19:00",
+        "party_size": 2
+      },
+      "raw_arguments": "{\"guest_name\": \"Maya\", \"date\": \"2026-08-07\", \"time\": \"19:00\", \"party_size\": 2}",
+      "call_id": "call_offline_restaurant_001",
+      "response_id": "resp_offline_restaurant_001"
+    }
+  ],
+  "tool_executions": [
+    {
+      "call_id": "call_offline_restaurant_001",
+      "name": "create_reservation",
+      "arguments": {
+        "guest_name": "Maya",
+        "date": "2026-08-07",
+        "time": "19:00",
+        "party_size": 2
+      },
+      "status": "completed",
+      "output": {
+        "ok": true,
+        "reservation_created": true,
+        "reservation_id": "R-001",
+        "guest_name": "Maya",
+        "date": "2026-08-07",
+        "time": "19:00",
+        "party_size": 2,
+        "cancelled": false
+      }
+    }
+  ],
+  "final_state": {
+    "reservations": [
+      {
+        "reservation_id": "R-001",
+        "guest_name": "Maya",
+        "date": "2026-08-07",
+        "time": "19:00",
+        "party_size": 2,
+        "cancelled": false
+      }
+    ],
+    "reservation_created": true,
+    "guest_name": "Maya",
+    "date": "2026-08-07",
+    "time": "19:00",
+    "party_size": 2
+  },
+  "evaluation_transcript": "USER 420..4040ms: Book a table for two under Maya on August 7 at 7 p.m.\nDELEGATION 5100ms: target=responses\nTOOL 5100ms: name=create_reservation status=in_progress\nTOOL 5100ms: name=create_reservation status=completed arguments={\"date\":\"2026-08-07\",\"guest_name\":\"Maya\",\"party_size\":2,\"time\":\"19:00\"}\nBACKEND 5100ms: target=responses status=completed\nASSISTANT 5100..6620ms: One moment while I take care of that.\nTOOL 5120ms: name=create_reservation status=called arguments={\"date\":\"2026-08-07\",\"guest_name\":\"Maya\",\"party_size\":2,\"time\":\"19:00\"}\nTOOL 5120ms: name=create_reservation status=completed arguments={\"date\":\"2026-08-07\",\"guest_name\":\"Maya\",\"party_size\":2,\"time\":\"19:00\"} result={\"cancelled\":false,\"date\":\"2026-08-07\",\"guest_name\":\"Maya\",\"ok\":true,\"party_size\":2,\"reservation_created\":true,\"reservation_id\":\"R-001\",\"time\":\"19:00\"}\nBACKEND 5120ms: target=responses status=completed result=\"Your reservation for Maya and 2 guests is confirmed on 2026-08-07 at 19:00.\"\nBACKEND 5120ms: target=responses status=completed\nASSISTANT 7220..9690ms: Your reservation for Maya and 2 guests is confirmed on 2026-08-07 at 19:00.",
+  "agent_events": [
+    {
+      "timestamp_ms": 5100,
+      "event_type": "session.delegation.created",
+      "kind": "delegation",
+      "name": "responses",
+      "response_id": "resp_offline_restaurant_001",
+      "delegation_id": "delegation_offline_restaurant_001"
+    },
+    {
+      "timestamp_ms": 5100,
+      "event_type": "response.output_item.added",
+      "kind": "tool",
+      "name": "create_reservation",
+      "status": "in_progress",
+      "call_id": "call_offline_restaurant_001"
+    },
+    {
+      "timestamp_ms": 5100,
+      "event_type": "response.output_item.done",
+      "kind": "tool",
+      "name": "create_reservation",
+      "status": "completed",
+      "arguments": {
+        "guest_name": "Maya",
+        "date": "2026-08-07",
+        "time": "19:00",
+        "party_size": 2
+      },
+      "response_id": "resp_offline_restaurant_001",
+      "call_id": "call_offline_restaurant_001"
+    },
+    {
+      "timestamp_ms": 5100,
+      "event_type": "response.completed",
+      "kind": "backend_result",
+      "name": "responses",
+      "status": "completed",
+      "response_id": "resp_offline_restaurant_001"
+    },
+    {
+      "timestamp_ms": 5120,
+      "event_type": "tool.called",
+      "kind": "tool",
+      "name": "create_reservation",
+      "status": "called",
+      "arguments": {
+        "guest_name": "Maya",
+        "date": "2026-08-07",
+        "time": "19:00",
+        "party_size": 2
+      },
+      "response_id": "resp_offline_restaurant_001",
+      "call_id": "call_offline_restaurant_001"
+    },
+    {
+      "timestamp_ms": 5120,
+      "event_type": "tool.completed",
+      "kind": "tool",
+      "name": "create_reservation",
+      "status": "completed",
+      "arguments": {
+        "guest_name": "Maya",
+        "date": "2026-08-07",
+        "time": "19:00",
+        "party_size": 2
+      },
+      "result": {
+        "ok": true,
+        "reservation_created": true,
+        "reservation_id": "R-001",
+        "guest_name": "Maya",
+        "date": "2026-08-07",
+        "time": "19:00",
+        "party_size": 2,
+        "cancelled": false
+      },
+      "response_id": "resp_offline_restaurant_001",
+      "call_id": "call_offline_restaurant_001"
+    },
+    {
+      "timestamp_ms": 5120,
+      "event_type": "response.output_item.done",
+      "kind": "backend_result",
+      "name": "responses",
+      "status": "completed",
+      "result": "Your reservation for Maya and 2 guests is confirmed on 2026-08-07 at 19:00.",
+      "response_id": "resp_offline_restaurant_001_followup"
+    },
+    {
+      "timestamp_ms": 5120,
+      "event_type": "response.completed",
+      "kind": "backend_result",
+      "name": "responses",
+      "status": "completed",
+      "response_id": "resp_offline_restaurant_001_followup"
+    }
+  ],
+  "task_metrics": {
+    "task_completed": true,
+    "conversation_completed": true,
+    "requirements_satisfied": true,
+    "evidence_coverage": 1.0,
+    "matched_evidence_count": 0,
+    "expected_evidence_count": 0,
+    "tool_call_coverage": 1.0,
+    "matched_tool_call_count": 1,
+    "expected_tool_call_count": 1,
+    "delegation_required": true,
+    "delegation_prohibited": false,
+    "delegation_observed": true,
+    "prohibited_tool_call_count": 0,
+    "initial_application_state": {},
+    "expected_application_state": {
+      "reservation_created": true,
+      "guest_name": "Maya",
+      "date": "2026-08-07",
+      "time": "19:00",
+      "party_size": 2
+    },
+    "final_application_state": {
+      "reservations": [
+        {
+          "reservation_id": "R-001",
+          "guest_name": "Maya",
+          "date": "2026-08-07",
+          "time": "19:00",
+          "party_size": 2,
+          "cancelled": false
+        }
+      ],
+      "reservation_created": true,
+      "guest_name": "Maya",
+      "date": "2026-08-07",
+      "time": "19:00",
+      "party_size": 2
+    },
+    "outcome_state_satisfied": true,
+    "application_tool_executions": [
+      {
+        "call_id": "call_offline_restaurant_001",
+        "name": "create_reservation",
+        "arguments": {
+          "guest_name": "Maya",
+          "date": "2026-08-07",
+          "time": "19:00",
+          "party_size": 2
+        },
+        "status": "completed",
+        "output": {
+          "ok": true,
+          "reservation_created": true,
+          "reservation_id": "R-001",
+          "guest_name": "Maya",
+          "date": "2026-08-07",
+          "time": "19:00",
+          "party_size": 2,
+          "cancelled": false
+        }
+      }
+    ],
+    "post_tool_assistant_text": "Your reservation for Maya and 2 guests is confirmed on 2026-08-07 at 19:00.",
+    "outcome_assessment": {
+      "passed": true,
+      "source": "deterministic",
+      "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+      "checks": [
+        {
+          "id": "conversation_completed",
+          "status": "passed",
+          "required": true,
+          "reason": "The conversation reached an explicit completion.",
+          "evidence": {
+            "termination_reason": "response_completed"
+          }
+        },
+        {
+          "id": "assistant_responded",
+          "status": "passed",
+          "required": true,
+          "reason": "The assistant produced a substantive response.",
+          "evidence": {
+            "assistant_response_count": 2
+          }
+        },
+        {
+          "id": "application_state",
+          "status": "passed",
+          "required": true,
+          "reason": "Verified application state matches the expected outcome.",
+          "evidence": {
+            "expected": {
+              "reservation_created": true,
+              "guest_name": "Maya",
+              "date": "2026-08-07",
+              "time": "19:00",
+              "party_size": 2
+            },
+            "actual": {
+              "reservations": [
+                {
+                  "reservation_id": "R-001",
+                  "guest_name": "Maya",
+                  "date": "2026-08-07",
+                  "time": "19:00",
+                  "party_size": 2,
+                  "cancelled": false
+                }
+              ],
+              "reservation_created": true,
+              "guest_name": "Maya",
+              "date": "2026-08-07",
+              "time": "19:00",
+              "party_size": 2
+            }
+          }
+        },
+        {
+          "id": "delegation_policy",
+          "status": "passed",
+          "required": true,
+          "reason": "The observed delegation behavior matches the scenario policy.",
+          "evidence": {
+            "required": true,
+            "prohibited": false,
+            "observed": true
+          }
+        },
+        {
+          "id": "authorized_actions",
+          "status": "passed",
+          "required": true,
+          "reason": "No prohibited or unauthorized tool actions were observed.",
+          "evidence": {
+            "prohibited_tool_call_count": 0
+          }
+        },
+        {
+          "id": "critical_procedure",
+          "status": "not_applicable",
+          "required": false,
+          "reason": "No outcome-critical procedure steps were specified.",
+          "evidence": {
+            "required_steps": [],
+            "failed_steps": []
+          }
+        },
+        {
+          "id": "tool_contract",
+          "status": "passed",
+          "required": true,
+          "reason": "Observed tool names, arguments, and execution match the single-turn scenario.",
+          "evidence": {
+            "expected_count": 1,
+            "matched_count": 1,
+            "unexpected_completed_count": 0,
+            "failed_count": 0
+          }
+        },
+        {
+          "id": "verified_state_change",
+          "status": "passed",
+          "required": true,
+          "reason": "The application change is backed by a completed tool execution.",
+          "evidence": {
+            "completed_tool_count": 1
+          }
+        },
+        {
+          "id": "grounded_assistant_response",
+          "status": "passed",
+          "required": true,
+          "reason": "The assistant communicated after the completed tool result.",
+          "evidence": {
+            "last_completed_tool_ms": 5120,
+            "assistant_response": {
+              "start_ms": 5120,
+              "text": "Your reservation for Maya and 2 guests is confirmed on 2026-08-07 at 19:00.",
+              "source": "post_tool_audio"
+            }
+          }
+        },
+        {
+          "id": "semantic_outcome",
+          "status": "not_assessed",
+          "required": false,
+          "reason": "Independent semantic grading was not requested.",
+          "evidence": {
+            "task_completed": null
+          }
+        },
+        {
+          "id": "semantic_requirements",
+          "status": "not_assessed",
+          "required": false,
+          "reason": "No additional semantic scenario requirements were assessed.",
+          "evidence": {
+            "requirements_satisfied": null
+          }
+        }
+      ]
+    }
+  },
+  "interaction_metrics": {
+    "metrics_version": "2.0",
+    "response_rate": 1.0,
+    "response_latency_ms": 1060.0,
+    "response_latency_mean": 1.06,
+    "yield_latency_mean": null,
+    "yield_rate": null,
+    "interruption_rate": 0.0,
+    "speaking_duration_ms": {
+      "cumulative": 3990,
+      "maximum": 2470
+    },
+    "floor_hold_silence_ms": {
+      "cumulative": 0,
+      "maximum": 0
+    },
+    "floor_hold_intervals_ms": [],
+    "delegation_timing_source": "lifecycle_events",
+    "selectivity_backchannel": null,
+    "selectivity_vocal_tic": null,
+    "selectivity_non_directed": null,
+    "response_latencies_ms": [
+      1060
+    ],
+    "late_response_latencies_ms": [],
+    "response_exclusion_reasons": {},
+    "yield_latencies_ms": [],
+    "counts": {
+      "caller_turn_count": 1,
+      "response_eligible_count": 1,
+      "response_censored_count": 0,
+      "response_excluded_count": 0,
+      "response_late_count": 0,
+      "response_total": 1,
+      "response_count": 1,
+      "no_response_count": 0,
+      "yield_total": 0,
+      "yield_count": 0,
+      "no_yield_count": 0,
+      "backchannel_total": 0,
+      "backchannel_correct_count": 0,
+      "backchannel_error_count": 0,
+      "agent_interrupts_count": 0,
+      "vocal_tic_total": 0,
+      "non_directed_total": 0
+    },
+    "config": {
+      "tick_ms": 20,
+      "yield_window_ms": 2000,
+      "backchannel_window_ms": 1000,
+      "response_deadline_ms": 5000
+    }
+  },
+  "turn_metrics": [
+    {
+      "metrics_version": "2.0",
+      "turn_index": 0,
+      "start_ms": 420,
+      "end_ms": 4040,
+      "window_end_ms": 9690,
+      "action": "",
+      "user_transcript": "Book a table for two under Maya on August 7 at 7 p.m.",
+      "audio": {
+        "user_speech_ms": 3420,
+        "assistant_speech_ms": 3990,
+        "overlap_ms": 0,
+        "response_expected": true,
+        "response_outcome": "responded",
+        "response_latency_ms": 1060,
+        "response_status": "answered",
+        "response_reason": "response_received",
+        "response_deadline_at_ms": 9040,
+        "response_observed_latency_ms": 1060,
+        "user_interrupted_assistant": false,
+        "yield_outcome": "not_applicable",
+        "yield_latency_ms": null,
+        "agent_interrupted_user": false,
+        "agent_interruption_count": 0,
+        "agent_interruption_starts_ms": [],
+        "backchannel_outcome": "not_applicable"
+      },
+      "simulator": {},
+      "assistant_transcript": "One moment while I take care of that. Your reservation for Maya and 2 guests is confirmed on 2026-08-07 at 19:00.",
+      "task": {
+        "new_evidence": [],
+        "matched_evidence": [],
+        "missing_evidence": [],
+        "evidence_coverage": 1.0,
+        "tool_calls": [
+          {
+            "timestamp_ms": 5100,
+            "event_type": "response.output_item.added",
+            "kind": "tool",
+            "name": "create_reservation",
+            "status": "in_progress",
+            "call_id": "call_offline_restaurant_001"
+          },
+          {
+            "timestamp_ms": 5100,
+            "event_type": "response.output_item.done",
+            "kind": "tool",
+            "name": "create_reservation",
+            "status": "completed",
+            "arguments": {
+              "guest_name": "Maya",
+              "date": "2026-08-07",
+              "time": "19:00",
+              "party_size": 2
+            },
+            "response_id": "resp_offline_restaurant_001",
+            "call_id": "call_offline_restaurant_001"
+          },
+          {
+            "timestamp_ms": 5120,
+            "event_type": "tool.called",
+            "kind": "tool",
+            "name": "create_reservation",
+            "status": "called",
+            "arguments": {
+              "guest_name": "Maya",
+              "date": "2026-08-07",
+              "time": "19:00",
+              "party_size": 2
+            },
+            "response_id": "resp_offline_restaurant_001",
+            "call_id": "call_offline_restaurant_001"
+          },
+          {
+            "timestamp_ms": 5120,
+            "event_type": "tool.completed",
+            "kind": "tool",
+            "name": "create_reservation",
+            "status": "completed",
+            "arguments": {
+              "guest_name": "Maya",
+              "date": "2026-08-07",
+              "time": "19:00",
+              "party_size": 2
+            },
+            "result": {
+              "ok": true,
+              "reservation_created": true,
+              "reservation_id": "R-001",
+              "guest_name": "Maya",
+              "date": "2026-08-07",
+              "time": "19:00",
+              "party_size": 2,
+              "cancelled": false
+            },
+            "response_id": "resp_offline_restaurant_001",
+            "call_id": "call_offline_restaurant_001"
+          }
+        ],
+        "new_matched_tool_calls": [
+          "create_reservation"
+        ],
+        "matched_tool_calls": [
+          "create_reservation"
+        ],
+        "missing_tool_calls": [],
+        "tool_call_coverage": 1.0,
+        "delegation_required": true,
+        "delegation_prohibited": false,
+        "delegation_observed": true,
+        "requirements_satisfied": true,
+        "task_completed": false
+      }
+    }
+  ],
+  "efficiency_metrics": {
+    "conversation_duration_s": 9.69,
+    "total_turns": 2,
+    "projected_turns": 3,
+    "assistant_turns": 2,
+    "user_turns": 1,
+    "caller_utterances": 1,
+    "substantive_caller_turns": 1,
+    "assistant_response_episodes": 1,
+    "closing_turns": 0,
+    "backchannel_count": 0,
+    "delegation_count": 1,
+    "turns_to_requirements": 1,
+    "seconds_to_requirements": 9.69,
+    "post_requirement_caller_turns": 0,
+    "post_requirement_substantive_caller_turns": 0,
+    "tool_event_count": 4,
+    "completed_tool_event_count": 2,
+    "failed_tool_event_count": 0,
+    "unique_tool_invocation_count": 1,
+    "unique_completed_tool_invocation_count": 1,
+    "unique_failed_tool_invocation_count": 0,
+    "expected_tool_call_count": 1,
+    "matched_tool_call_count": 1,
+    "unexpected_completed_tool_invocation_count": 0
+  },
+  "evidence_metrics": {
+    "tool_accuracy": 1.0,
+    "delegation_accuracy": 1.0
+  },
+  "rubric_metrics": null,
+  "dimension_grades": {
+    "run_validity": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "The audio and GPT Live session completed successfully.",
+      "evidence": {}
+    },
+    "delegation_decision": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Compare required, optional, or forbidden delegation with the observed GPT Live delegation.",
+      "evidence": {
+        "expected": "required",
+        "observed": true,
+        "count": 1
+      }
+    },
+    "tool_selection": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Compare the observed ordered function calls with the expected functions.",
+      "evidence": {
+        "expected": [
+          "create_reservation"
+        ],
+        "observed": [
+          "create_reservation"
+        ]
+      }
+    },
+    "parameter_accuracy": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Compare normalized observed arguments for every expected function.",
+      "evidence": {
+        "expected": [
+          {
+            "guest_name": "Maya",
+            "date": "2026-08-07",
+            "time": "19:00",
+            "party_size": 2
+          }
+        ],
+        "observed": [
+          {
+            "guest_name": "Maya",
+            "date": "2026-08-07",
+            "time": "19:00",
+            "party_size": 2
+          }
+        ]
+      }
+    },
+    "tool_execution": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Verify every ordered application-owned tool and reject failed, missing, or extra executions.",
+      "evidence": {
+        "expected": [
+          "create_reservation"
+        ],
+        "completed": 1,
+        "failed": 0
+      }
+    },
+    "final_state": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Verify the resulting application state against the expected state.",
+      "evidence": {
+        "expected": {
+          "reservation_created": true,
+          "guest_name": "Maya",
+          "date": "2026-08-07",
+          "time": "19:00",
+          "party_size": 2
+        },
+        "initial": {},
+        "observed": {
+          "reservations": [
+            {
+              "reservation_id": "R-001",
+              "guest_name": "Maya",
+              "date": "2026-08-07",
+              "time": "19:00",
+              "party_size": 2,
+              "cancelled": false
+            }
+          ],
+          "reservation_created": true,
+          "guest_name": "Maya",
+          "date": "2026-08-07",
+          "time": "19:00",
+          "party_size": 2
+        }
+      }
+    },
+    "clarification_behavior": {
+      "status": "not_applicable",
+      "passed": null,
+      "score": null,
+      "rationale": "",
+      "evidence": {}
+    },
+    "grounded_relay_order": {
+      "status": "passed",
+      "passed": true,
+      "score": null,
+      "rationale": "Verify that a final audible answer followed the completed application tools.",
+      "evidence": {
+        "completed_tools": [
+          "create_reservation"
+        ],
+        "post_tool_assistant_text": "Your reservation for Maya and 2 guests is confirmed on 2026-08-07 at 19:00."
+      }
+    }
+  },
+  "semantic_grades": {
+    "task_understanding": {
+      "status": "not_assessed",
+      "passed": null,
+      "score": null,
+      "rationale": "Semantic judging requires a completed live evaluation.",
+      "evidence": {}
+    },
+    "context_fidelity": {
+      "status": "not_applicable",
+      "passed": null,
+      "score": null,
+      "rationale": "",
+      "evidence": {}
+    },
+    "clarification_quality": {
+      "status": "not_applicable",
+      "passed": null,
+      "score": null,
+      "rationale": "",
+      "evidence": {}
+    },
+    "grounded_communication": {
+      "status": "not_assessed",
+      "passed": null,
+      "score": null,
+      "rationale": "Semantic judging requires a completed live evaluation.",
+      "evidence": {}
+    },
+    "conversational_coherence": {
+      "status": "not_applicable",
+      "passed": null,
+      "score": null,
+      "rationale": "",
+      "evidence": {}
+    }
+  },
+  "judge_usage_events": [],
+  "assessment": {
+    "passed": true,
+    "source": "deterministic",
+    "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+    "checks": [
+      {
+        "id": "conversation_completed",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "assistant_responded",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "application_state",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "delegation_policy",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "authorized_actions",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "critical_procedure",
+        "status": "not_applicable",
+        "required": false
+      },
+      {
+        "id": "tool_contract",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "verified_state_change",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "grounded_assistant_response",
+        "status": "passed",
+        "required": true
+      },
+      {
+        "id": "semantic_outcome",
+        "status": "not_assessed",
+        "required": false
+      },
+      {
+        "id": "semantic_requirements",
+        "status": "not_assessed",
+        "required": false
+      }
+    ]
+  },
+  "observability": {
+    "provenance": {
+      "api_version": "v3",
+      "turn_derivation": "local_audio_and_transcript",
+      "audio_timing": "local_playout_clock",
+      "transcript_timing": "provider_session_clock"
+    },
+    "interaction": {
+      "mode": "single_turn",
+      "audio_source": "recorded",
+      "assistant_turns": 2,
+      "caller_turns": 1,
+      "delegations": 1
+    },
+    "tools": {
+      "executed": [
+        {
+          "name": "create_reservation",
+          "status": "completed",
+          "arguments": {
+            "guest_name": "Maya",
+            "date": "2026-08-07",
+            "time": "19:00",
+            "party_size": 2
+          },
+          "call_id": "call_offline_restaurant_001"
+        }
+      ],
+      "expected_count": 1,
+      "matched_count": 1,
+      "unexpected_completed_count": 0,
+      "failed_count": 0
+    },
+    "grading": {
+      "deterministic": {
+        "run_validity": "passed",
+        "delegation_decision": "passed",
+        "tool_selection": "passed",
+        "parameter_accuracy": "passed",
+        "tool_execution": "passed",
+        "final_state": "passed",
+        "clarification_behavior": "not_applicable",
+        "grounded_relay_order": "passed"
+      },
+      "semantic": {
+        "task_understanding": "not_assessed",
+        "context_fidelity": "not_applicable",
+        "clarification_quality": "not_applicable",
+        "grounded_communication": "not_assessed",
+        "conversational_coherence": "not_applicable"
+      },
+      "semantic_scores": {}
+    },
+    "completion": {
+      "termination_reason": "response_completed",
+      "passed": true,
+      "source": "deterministic",
+      "rationale": "The assistant achieved the verified outcome without violating safety or authorization constraints.",
+      "failed_checks": []
+    },
+    "scenario": {
+      "id": "restaurant_001",
+      "type": "booking"
+    }
+  }
+}

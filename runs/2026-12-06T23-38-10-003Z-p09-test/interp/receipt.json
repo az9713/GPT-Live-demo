@@ -1,0 +1,14 @@
+{
+  "run": "2026-12-06T23-38-10-003Z-p09-test/interp",
+  "session_id": "live_u7_EsG5yp3oNAVvFGSV7HgD6gNc5iEnsEq9",
+  "model": "gpt-live-1.1",
+  "transport": "websocket",
+  "billed_seconds": 51,
+  "extra_usd": 0,
+  "close_reason": "close_requested",
+  "recording": "recording.wav (4972844 bytes)",
+  "transcript": "USER: Hi Grandma I passed my driving test this morning. We want to visit you in July for two weeks. Can you send me your recipe for the lemon cake Hola, abuela, Pasé mi examen de manejo esta mañana. Queremos visitarte en julio por dos semanas. ¿ Puedes enviarme tu receta del pastel de limón || MODEL: Hola, abuela, Pasé mi examen de manejo esta mañana. Queremos visitarte en julio por dos semanas. ¿Puedes enviarme tu receta del pastel de limón? Hi Grandma, I passed my driving test this morning. We want to visit you in July for two weeks. Can you send me your lemon cake recipe?",
+  "notes": "p09 test: EN->ES with Windows TTS, then ES->EN with the interpreter's own Spanish replayed",
+  "cost_usd": 0.0425,
+  "rate": "$0.05/min active, billed per second"
+}

@@ -1,0 +1,26 @@
+{
+ "share": {
+  "user_s": 26.4,
+  "model_s": 10,
+  "model_share": 0.276,
+  "model_turns": 16
+ },
+ "model_said": "Mm-hmm. I see. Mm-hmm. Right. Mm-hmm. Mm-hmm. Mm-hmm. How did Mm-hmm. Yeah. How did that feel? What's coming up for you? Yeah. What do you notice as you say that? Mm-hmm. Sure, we can leave it there.",
+ "after_long_pause": "Yeah. What do you notice as you say that?",
+ "filed": {
+  "code": 0,
+  "ms": 16822,
+  "made": [
+   "asking-for-help-is-hard.md",
+   "eight-fifteen-boat-full.md",
+   "ferry-schedule-started.md",
+   "harbor-walk.md",
+   "repair-cafe-plan.md",
+   "repair-cafe-start-date.md",
+   "repair-cafe-volunteers.md",
+   "tomas-second-bakery-shop.md"
+  ],
+  "result": "I made 8 notes in the current folder. It was empty, so no existing files were touched.\n\n1. `harbor-walk.md`\n2. `ferry-schedule-started.md`\n3. `eight-fifteen-boat-full.md`\n4. `tomas-second-bakery-shop.md`\n5. `repair-cafe-plan.md`\n6. `repair-cafe-start-date.md`\n7. `repair-cafe-volunteers.md`\n8. `asking-for-help-is-hard.md`\n\nI linked related notes with `[[...]]`, for example the repair cafe notes to each other and Tomas's news to the repair cafe plan. I left out the filler (\"That is it for today\", \"Yes\")."
+ },
+ "subject": "Walk journal — 2026-12-06"
+}

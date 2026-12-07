@@ -1,0 +1,14 @@
+{
+  "run": "2026-12-06T22-50-28-479Z-p01-recheck-fork/forkA2",
+  "session_id": "live_u7_EsFLop3oMeSYBxv5WpUuS1KMY5ccIYwS",
+  "model": "gpt-live-1.1",
+  "transport": "websocket",
+  "billed_seconds": 22,
+  "extra_usd": 0,
+  "close_reason": "close_requested",
+  "recording": "recording.wav (2150444 bytes)",
+  "transcript": "USER: Here is my offer. Nineteen fifty a month and I sign for two years. Does that work || MODEL: Let me think that through. It's closer, but I can't do nineteen fifty. I could offer two thousand fifty a month with a two-year lease.",
+  "notes": "p01 recheck: fork with no-backend fallback",
+  "cost_usd": 0.0183,
+  "rate": "$0.05/min active, billed per second"
+}

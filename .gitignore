@@ -1,0 +1,20 @@
+# secrets
+.env
+twilio_sid.txt
+# real voice recordings: never commit. Test-run audio is published as MP3 (synthetic voices only).
+runs/**/*.wav
+p10-duplex-eval-lab/results/**/*.wav
+# runs with a real human voice, and the private cost ledger (a scrubbed copy is runs/ledger-public.csv)
+runs/*step1*/
+runs/*step2*/
+runs/*.log
+runs/ledger.csv
+# regenerable or third-party
+node_modules/
+access-test/tts-cache/
+p10-duplex-eval-lab/cookbook/
+# private notes and tool caches
+HANDOFF.md
+README.txt
+.ignore/
+.impeccable/

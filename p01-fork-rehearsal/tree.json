@@ -1,0 +1,110 @@
+[
+ {
+  "id": "live_u7_EsFIWp3oNMIiha8izDyxJlpoiaMiztg8",
+  "parent": null,
+  "label": "auto-test: base: complaint about heating",
+  "wav": "../runs/2026-12-06T22-47-03-770Z-p01-test/base/recording.wav",
+  "transcript": "USER: Hi Dana. I got your letter. Twenty-one hundred is a big jump for me Well, the heating broke twice this winter || MODEL: Hey. I hear you. Costs are up, so that's why the increase. Mm-hmm. I understand that was frustrating, and we did get it repaired. The rent change reflects higher overall expenses, not just that.",
+  "billed_seconds": 51,
+  "cost_usd": 0.0425,
+  "created": "2026-12-06T22:47:57.446Z",
+  "metrics": {
+   "you_s": 5.7,
+   "model_s": 9.3,
+   "your_talk_share": 0.38,
+   "cut_offs": 0,
+   "longest_silence_s": 19.2,
+   "duration_s": 51.2
+  }
+ },
+ {
+  "id": "live_u7_EsFJPp3oMpt9i9h5bw6yPfscxDmMfUs8",
+  "parent": "live_u7_EsFIWp3oNMIiha8izDyxJlpoiaMiztg8",
+  "label": "auto-test: fork A: offer a longer lease",
+  "wav": "../runs/2026-12-06T22-47-03-770Z-p01-test/forkA/recording.wav",
+  "transcript": "USER: Here is my offer. Nineteen fifty a month and I sign for two years. Does that work And what was the problem I mentioned a moment ago || MODEL: Hmm. Let me think about that for a second. You said the heating broke twice this winter.",
+  "billed_seconds": 52,
+  "cost_usd": 0.0433,
+  "created": "2026-12-06T22:48:53.863Z",
+  "metrics": {
+   "you_s": 6.7,
+   "model_s": 4.2,
+   "your_talk_share": 0.61,
+   "cut_offs": 0,
+   "longest_silence_s": 18.7,
+   "duration_s": 52
+  }
+ },
+ {
+  "id": "live_u7_EsFKJp3oMeFwmQ7WzuXjBewmvDA5jf0b",
+  "parent": "live_u7_EsFIWp3oNMIiha8izDyxJlpoiaMiztg8",
+  "label": "auto-test: fork B: ask for repairs first",
+  "wav": "../runs/2026-12-06T22-47-03-770Z-p01-test/forkB/recording.wav",
+  "transcript": "USER: Before we talk about money, can you fix the heating this month? Then I accept the new rent And what was the problem I mentioned a moment ago || MODEL: Yes. I can Let me think about that for a sec. You mentioned the heating breaking twice this winter.",
+  "billed_seconds": 49,
+  "cost_usd": 0.0408,
+  "created": "2026-12-06T22:49:49.585Z",
+  "metrics": {
+   "you_s": 6.6,
+   "model_s": 4.4,
+   "your_talk_share": 0.6,
+   "cut_offs": 0,
+   "longest_silence_s": 18.5,
+   "duration_s": 49.6
+  }
+ },
+ {
+  "id": "live_u7_EsFLop3oMeSYBxv5WpUuS1KMY5ccIYwS",
+  "parent": "live_u7_EsFIWp3oNMIiha8izDyxJlpoiaMiztg8",
+  "label": "auto-test: fork A again, with no-backend fallback",
+  "wav": "../runs/2026-12-06T22-50-28-479Z-p01-recheck-fork/forkA2/recording.wav",
+  "transcript": "USER: Here is my offer. Nineteen fifty a month and I sign for two years. Does that work || MODEL: Let me think that through. It's closer, but I can't do nineteen fifty. I could offer two thousand fifty a month with a two-year lease.",
+  "billed_seconds": 22,
+  "cost_usd": 0.0183,
+  "created": "2026-12-06T22:50:54.468Z",
+  "metrics": {
+   "you_s": 4.3,
+   "model_s": 7.9,
+   "your_talk_share": 0.35,
+   "cut_offs": 0,
+   "longest_silence_s": 2.3,
+   "duration_s": 22.4
+  }
+ },
+ {
+  "id": "live_u7_EsFprp3oM9FMcBTlvnwzSHXAgx1j6c89",
+  "parent": null,
+  "label": "browser-test: base",
+  "wav": "../runs/2026-12-06T23-21-31-091Z-p01-rehearsal/main/recording.wav",
+  "transcript": "USER: Could we meet in the middle at 1950? || MODEL: I hear you, but 2100 reflects current market and the increased costs on my side.",
+  "billed_seconds": 16,
+  "cost_usd": 0.0133,
+  "created": "2026-12-06T23:21:51.139Z",
+  "metrics": {
+   "you_s": 2.2,
+   "model_s": 5.4,
+   "your_talk_share": 0.29,
+   "cut_offs": 0,
+   "longest_silence_s": 0.5,
+   "duration_s": 16.6
+  }
+ },
+ {
+  "id": "live_u7_EsFqCp3oN7Gl8qvOGDphSZPaEYJfj37S",
+  "parent": "live_u7_EsFprp3oM9FMcBTlvnwzSHXAgx1j6c89",
+  "label": "browser-test: fork",
+  "wav": "../runs/2026-12-06T23-21-52-303Z-p01-rehearsal/main/recording.wav",
+  "transcript": "USER:  || MODEL: I can't do 1950.",
+  "billed_seconds": 16,
+  "cost_usd": 0.0133,
+  "created": "2026-12-06T23:22:12.328Z",
+  "metrics": {
+   "you_s": 0,
+   "model_s": 1.3,
+   "your_talk_share": 0,
+   "cut_offs": 0,
+   "longest_silence_s": 0.7,
+   "duration_s": 16.6
+  }
+ }
+]

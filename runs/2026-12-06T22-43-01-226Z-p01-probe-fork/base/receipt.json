@@ -1,0 +1,14 @@
+{
+  "run": "2026-12-06T22-43-01-226Z-p01-probe-fork/base",
+  "session_id": "live_u7_EsFEdp3oNH52i3FOxafMjGtk4xkDr8Fl",
+  "model": "gpt-live-1.1",
+  "transport": "websocket",
+  "billed_seconds": 46,
+  "extra_usd": 0,
+  "close_reason": "close_requested",
+  "recording": "recording.wav (4454444 bytes)",
+  "transcript": "USER: Hi Dana. I got your letter about the rent going up to twenty-one hundred. I can offer nineteen fifty, and I will sign a two-year lease || MODEL: Hi. Mm-hmm. Yeah, that's tied to higher insurance and maintenance costs. I'm happy to walk through the numbers with you. I can't do nineteen fifty, but if you're open to a two-year lease, I could come down slightly from twenty-one hundred. Say twenty-fifty.",
+  "notes": "p01 probe base session",
+  "cost_usd": 0.0383,
+  "rate": "$0.05/min active, billed per second"
+}

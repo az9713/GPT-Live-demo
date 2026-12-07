@@ -1,0 +1,14 @@
+{
+  "run": "2026-12-06T23-56-39-818Z-p07-test/walk",
+  "session_id": "live_u7_EsGNrp3oMHYzHu2NJMORQTHG7neO7CvO",
+  "model": "gpt-live-1.1",
+  "transport": "websocket",
+  "billed_seconds": 57,
+  "extra_usd": 0,
+  "close_reason": "close_requested",
+  "recording": "recording.wav (5510444 bytes)",
+  "transcript": "USER: So, today I walked down to the harbor again. The new ferry schedule started this week and the eight fifteen boat was full. I met Tomas from the bakery. And he said they will open a second shop on Hill Street in March That made me think about my own plan, the small repair cafe. I keep saying I will start it, but I never pick a date. Okay. I will pick a date. The first Saturday of February. And I need three volunteers who can fix lamps and bikes. Yes. I think the hard part is asking people for help. That is it for today. || MODEL: Mm-hm. Yeah. Mm-hm. Yeah. Mm-hm. Mm. Right. Mm-hm. Yeah. What feels exciting about that date? Mm-hm.",
+  "notes": "p07 test: listener journal (Claude filing usage not counted)",
+  "cost_usd": 0.0475,
+  "rate": "$0.05/min active, billed per second"
+}

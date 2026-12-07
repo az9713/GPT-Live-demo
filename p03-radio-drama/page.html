@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<title>#3 Radio drama with a custom voice cast</title>
+<style>
+body{margin:0;background:#0f172a;color:#e2e8f0;font:16px/1.5 system-ui,sans-serif;padding:20px;max-width:900px}
+h1{color:#fb923c;font-size:1.4rem;margin:0 0 6px}p,li{color:#cbd5e1}
+button{font-size:1rem;padding:10px 16px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;margin:4px 6px 4px 0;cursor:pointer}
+button:disabled{opacity:.4}#start{border-color:#2dd4bf}#end{border-color:#fb923c}
+.box{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.ray{color:#fb923c}.lena{color:#2dd4bf}.note{color:#94a3b8;font-size:13px}
+</style></head><body>
+<h1 id="title">#3 Radio drama</h1>
+<p id="setting"></p>
+<p>Two characters, two GPT-Live sessions, two original voices made from text prompts. Each one hears the other, and both hear you: you are a caller on the line. The orchestrator gives each character only its own private facts. <b>All voices are AI-generated.</b></p>
+<p class="note">Wear a headset: the characters must not hear themselves through your speakers. Both characters are active the whole time (no standby: the page keeps both sessions live).</p>
+<p><button id="start">Start episode</button><button id="close" disabled>Ask Ray to close the show</button><button id="end" disabled>End</button> <span id="status">Ready.</span></p>
+<div class="box" id="script"></div>
+<audio id="aRay" autoplay playsinline></audio><audio id="aLena" autoplay playsinline></audio>
+<script src="/live-client.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const episode = Math.random().toString(36).slice(2, 10);
+let ctx, sessions = [];
+fetch('/api/bible').then((r) => r.json()).then((b) => { $('title').textContent = '#3 ' + b.title; $('setting').textContent = b.setting; });
+const line = (who, text) => { const last = $('script').lastElementChild; if (last && last.dataset.who === who) last.lastChild.textContent += text; else { const d = document.createElement('div'); d.dataset.who = who; d.innerHTML = `<b class="${who}">${who === 'ray' ? 'Ray' : 'Lena'}:</b> <span></span>`; d.lastChild.textContent = text; $('script').appendChild(d); } };
+const remote = (el) => new Promise((ok) => { const t = setInterval(() => { if (el.srcObject) { clearInterval(t); ok(el.srcObject); } }, 100); });
+$('start').onclick = async () => {
+  $('start').disabled = true; $('status').textContent = 'Connecting 2 sessions…';
+  try {
+    ctx = new AudioContext();
+    const mic = ctx.createMediaStreamSource(await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }));
+    const toRay = ctx.createMediaStreamDestination(), toLena = ctx.createMediaStreamDestination();
+    mic.connect(toRay); mic.connect(toLena);
+    const onEvent = (who) => (e) => { if (e.type === 'session.output_transcript.delta') line(who, e.delta); if (e.type === 'session.closed') $('status').textContent = 'Closed. Receipts saved on the server.'; };
+    const ray = await connectLive({ body: { character: 'ray', episode }, stream: toRay.stream, audioEl: $('aRay'), onEvent: onEvent('ray') });
+    const lena = await connectLive({ body: { character: 'lena', episode }, stream: toLena.stream, audioEl: $('aLena'), onEvent: onEvent('lena') });
+    sessions = [ray, lena];
+    ctx.createMediaStreamSource(await remote($('aRay'))).connect(toLena);   // Lena hears Ray
+    ctx.createMediaStreamSource(await remote($('aLena'))).connect(toRay);   // Ray hears Lena
+    $('status').textContent = 'On air. Listen, then call in: just speak.'; $('end').disabled = false; $('close').disabled = false;
+  } catch (err) { $('status').textContent = 'Error: ' + err.message; $('start').disabled = false; }
+};
+$('close').onclick = () => api('/api/close-show', { episode });
+$('end').onclick = async () => { $('end').disabled = true; $('close').disabled = true; await Promise.all(sessions.map((s) => s.end())); };
+</script></body></html>

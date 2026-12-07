@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>How the phone voice test works, end to end</title>
+<style>
+  body { background:#0f172a; color:#e2e8f0; font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; margin:0; }
+  main { max-width:960px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:30px; line-height:1.25; margin:0 0 8px; }
+  h2 { font-size:22px; margin:40px 0 12px; color:#fb923c; }
+  h3 { font-size:17px; margin:24px 0 6px; color:#2dd4bf; }
+  p, li { color:#cbd5e1; }
+  .muted { color:#94a3b8; font-size:14px; }
+  code { background:#1e293b; border:1px solid #334155; border-radius:4px; padding:1px 5px; font-size:14px; color:#e2e8f0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid #334155; }
+  th { color:#94a3b8; font-weight:600; }
+  .card { background:#1e293b; border:1px solid #334155; border-radius:10px; padding:16px 20px; margin:16px 0; }
+  .note { background:#1e293b; border:1px solid #fb923c66; border-radius:10px; padding:12px 16px; margin:16px 0; }
+  .fig { background:#1e293b; border:1px solid #334155; border-radius:10px; padding:12px; margin:16px 0; overflow-x:auto; }
+  .fig svg { display:block; min-width:860px; width:100%; height:auto; }
+  ol.steps > li { margin-bottom:14px; }
+  audio { width:100%; margin-top:8px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>How the phone voice test works, end to end</h1>
+<p class="muted">GPT-Live access test, step 2. Run on 6 December 2026. Model <code>gpt-live-1.1</code>, WebRTC transport.</p>
+
+<p>In this test, a person opens a web page on a phone and talks to the GPT-Live voice model. A small server on a laptop starts the session, records what happens, and saves a receipt. This page explains every part and every message, from the instant the person taps <b>Start</b> to the instant the call recording is a file on the laptop.</p>
+
+<h2>What the person sees on the phone</h2>
+<div class="card" style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+  <img src="samples/step2-phone-page.png" width="300" alt="The test page on a phone: title 'Step 2: screen-lock test', four numbered instructions, a Start button, an End button, and the status 'Ready.'" style="border:1px solid #334155;border-radius:14px;max-width:100%;height:auto">
+  <div style="flex:1;min-width:260px">
+    <p style="margin-top:0">The test is one web page with 4 instructions and 2 buttons. The test checks one question: <b>does the voice session keep working when the phone screen is locked?</b> A voice app that people use while they walk, cook or drive must keep working with the screen locked.</p>
+    <p>The status line under the buttons changes during the test:</p>
+    <ul>
+      <li><b>Ready.</b> The page has loaded. Nothing is billed.</li>
+      <li><b>Connecting…</b> The person tapped Start. The browser asks for the microphone, and the session is being created.</li>
+      <li><b>Live. Talk now.</b> The model hears the person and answers. Billing runs.</li>
+      <li><b>Closed. Receipt saved on the server.</b> The session ended, and the laptop wrote the receipt.</li>
+    </ul>
+    <p>The box at the bottom shows each session event with its time in seconds.</p>
+    <p class="muted">This image is the page rendered at a phone width of 390 pixels in Chrome on the laptop. It is not a photo of the real phone, so the phone's address bar is not in it.</p>
+  </div>
+</div>
+
+<h2>The result of one run</h2>
+<table>
+  <tr><th>Item</th><th>Value</th></tr>
+  <tr><td>Billed time</td><td>21 seconds</td></tr>
+  <tr><td>Cost</td><td>21 s × $0.05 / 60 s = <b>$0.0175</b></td></tr>
+  <tr><td>Why it ended</td><td><code>close_requested</code> (the person tapped End)</td></tr>
+  <tr><td>Files written on the laptop</td><td><code>recording.wav</code> (2,054,444 bytes), <code>events.jsonl</code>, <code>receipt.json</code>, one line in <code>runs/ledger.csv</code></td></tr>
+  <tr><td>Recording format</td><td>WAV, stereo, 24,000 samples per second, 16-bit. <b>Left channel = the person's microphone. Right channel = the model's voice.</b> 44-byte header + 2,054,400 bytes of audio = 21.4 s.</td></tr>
+</table>
+
+<div class="card">
+  <b>Listen to a sample.</b> The real recording holds a real person's voice, so it is not published. This sample has the same format. Windows text-to-speech made it: a caller voice on the left channel, and a model voice on the right channel that answers 0.6 s later. Use headphones to hear the two sides separately.
+  <audio controls preload="none" src="samples/step2-demo-recording.wav"></audio>
+  <div class="muted">File: <code>samples/step2-demo-recording.wav</code>, 1,531,628 bytes, 16 s.</div>
+</div>
+
+<h2>The five parts</h2>
+<table>
+  <tr><th>Part</th><th>Where it runs</th><th>What it does</th></tr>
+  <tr><td>Web page<br><code>access-test/step2-page.html</code></td><td>The phone's browser</td><td>Gets the microphone, plays the model's voice, has the Start and End buttons. The phone needs no installed app.</td></tr>
+  <tr><td>Node server<br><code>access-test/step2-server.mjs</code></td><td>The laptop, address <code>127.0.0.1:3000</code></td><td>Holds the OpenAI API key, creates the session, watches it, downloads the recording, writes the receipts.</td></tr>
+  <tr><td><code>cloudflared</code></td><td>The laptop</td><td>Gives the local server a public HTTPS address, so that the phone can reach it.</td></tr>
+  <tr><td>Cloudflare network</td><td>The internet (this tunnel connected at Los Angeles, <code>lax07</code>)</td><td>Forwards the phone's web requests to the laptop.</td></tr>
+  <tr><td>OpenAI Live API</td><td><code>api.openai.com</code></td><td>Runs the voice model, records the call, reports the billed seconds.</td></tr>
+</table>
+
+<h2>Why Cloudflare is in the path</h2>
+<p>A phone browser lets a web page use the microphone only when the page loads over <b>HTTPS</b>. The one exception is <code>localhost</code>, which means the same device. The server runs on the laptop at <code>127.0.0.1:3000</code>. Only the laptop can reach that address, and it has no HTTPS.</p>
+<p><code>cloudflared</code> solves both problems:</p>
+<ol>
+  <li>It opens an <b>outgoing</b> connection from the laptop to Cloudflare, with the QUIC protocol, so the home router needs no open port.</li>
+  <li>Cloudflare gives this connection a random public name, for example <code>ball-chamber-pcs-south.trycloudflare.com</code>, with a valid HTTPS certificate. A "quick tunnel" like this needs no Cloudflare account. The name changes each time the tunnel starts.</li>
+  <li>When the phone requests that name, Cloudflare sends the request back down the open connection, and <code>cloudflared</code> gives it to <code>127.0.0.1:3000</code>.</li>
+</ol>
+<p>The phone's address bar shows this <code>trycloudflare.com</code> name. That is why "Cloudflare" shows at the bottom of the phone screen in mobile browsers that put the address bar at the bottom.</p>
+<div class="note"><b>The tunnel address is public.</b> Anyone who knows it can open the page. For that reason, the server creates a session only when the request carries a random 24-character token (<code>?t=…</code>). The server makes a new token each time it starts. A request with a wrong token gets HTTP 403, and no session starts, so no money is spent.</div>
+
+<h2>The flow, message by message</h2>
+<p>Read the diagram from top to bottom. Each arrow is one message. <span style="color:#fb923c">Orange</span> arrows go through the Cloudflare tunnel. <span style="color:#2dd4bf">Teal</span> arrows go directly between the phone and OpenAI. Grey arrows go between the laptop and OpenAI over normal HTTPS. Step ② is a white box, not an arrow, because it happens inside the phone and sends no message.</p>
+
+<div class="fig">
+<svg viewBox="0 0 900 760" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif" font-size="12.5">
+  <defs>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fb923c"/></marker>
+    <marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2dd4bf"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+  </defs>
+  <!-- lane heads -->
+  <g text-anchor="middle" font-size="14" font-weight="600">
+    <rect x="40" y="14" width="140" height="44" rx="8" fill="#0f172a" stroke="#e2e8f0"/><text x="110" y="34" fill="#e2e8f0">Phone</text><text x="110" y="50" fill="#94a3b8" font-size="11" font-weight="400">browser + earbuds</text>
+    <rect x="260" y="14" width="140" height="44" rx="8" fill="#0f172a" stroke="#fb923c"/><text x="330" y="34" fill="#e2e8f0">Cloudflare</text><text x="330" y="50" fill="#94a3b8" font-size="11" font-weight="400">public HTTPS name</text>
+    <rect x="480" y="14" width="140" height="44" rx="8" fill="#0f172a" stroke="#cbd5e1"/><text x="550" y="34" fill="#e2e8f0">Laptop server</text><text x="550" y="50" fill="#94a3b8" font-size="11" font-weight="400">Node + API key</text>
+    <rect x="720" y="14" width="140" height="44" rx="8" fill="#0f172a" stroke="#2dd4bf"/><text x="790" y="34" fill="#e2e8f0">OpenAI</text><text x="790" y="50" fill="#94a3b8" font-size="11" font-weight="400">gpt-live-1.1</text>
+  </g>
+  <g stroke="#334155" stroke-dasharray="4 4"><line x1="110" y1="58" x2="110" y2="750"/><line x1="330" y1="58" x2="330" y2="750"/><line x1="550" y1="58" x2="550" y2="750"/><line x1="790" y1="58" x2="790" y2="750"/></g>
+
+  <g fill="#e2e8f0" text-anchor="middle">
+  <!-- 1 -->
+  <line x1="112" y1="96" x2="546" y2="96" stroke="#fb923c" stroke-width="2" marker-end="url(#ao)"/><text x="440" y="89">① GET the page</text>
+  <!-- 2 -->
+  <rect x="24" y="108" width="214" height="44" rx="6" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.5"/><text x="131" y="126" font-weight="600">② Start tapped (inside the phone):</text><text x="131" y="143">mic permission + WebRTC offer (SDP)</text>
+  <!-- 3 -->
+  <line x1="112" y1="178" x2="546" y2="178" stroke="#fb923c" stroke-width="2" marker-end="url(#ao)"/><text x="440" y="171">③ POST /api/session: offer + token</text>
+  <!-- 4 -->
+  <line x1="552" y1="218" x2="786" y2="218" stroke="#94a3b8" stroke-width="2" marker-end="url(#ag)"/><text x="670" y="211">④ live.create (API key)</text>
+  <!-- 5 -->
+  <line x1="788" y1="252" x2="554" y2="252" stroke="#94a3b8" stroke-width="2" marker-end="url(#ag)"/><text x="670" y="245">session ID + answer (SDP)</text>
+  <!-- 6 -->
+  <line x1="548" y1="286" x2="114" y2="286" stroke="#fb923c" stroke-width="2" marker-end="url(#ao)"/><text x="440" y="279">answer (SDP) only, no key</text>
+  <!-- 7 -->
+  <line x1="114" y1="334" x2="786" y2="334" stroke="#2dd4bf" stroke-width="5" marker-start="url(#at)" marker-end="url(#at)"/><text x="450" y="324" font-weight="600">⑤ audio both ways, encrypted (DTLS-SRTP), direct</text>
+  <line x1="114" y1="372" x2="786" y2="372" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="6 4" marker-start="url(#at)" marker-end="url(#at)"/><text x="450" y="364">data channel "oai-events": JSON events (session.started …)</text>
+  <!-- 8 sideband -->
+  <line x1="554" y1="414" x2="786" y2="414" stroke="#94a3b8" stroke-width="2" marker-start="url(#ag)" marker-end="url(#ag)"/><text x="670" y="406">⑥ sideband WebSocket</text>
+  <text x="670" y="432" fill="#94a3b8" font-size="11.5">transcripts, usage → events.jsonl</text>
+  <!-- 9 page events -->
+  <line x1="112" y1="466" x2="546" y2="466" stroke="#fb923c" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#ao)"/><text x="440" y="459">page events: connection, screen lock</text>
+  <!-- 10 end -->
+  <line x1="114" y1="512" x2="786" y2="512" stroke="#2dd4bf" stroke-width="2" marker-end="url(#at)"/><text x="450" y="504">⑦ End tapped: session.close (data channel)</text>
+  <line x1="788" y1="548" x2="554" y2="548" stroke="#94a3b8" stroke-width="2" marker-end="url(#ag)"/><text x="670" y="541">session.closed: 21 s</text>
+  <!-- 11 download -->
+  <line x1="552" y1="596" x2="786" y2="596" stroke="#94a3b8" stroke-width="2" marker-end="url(#ag)"/><text x="670" y="589">⑧ GET …/content</text>
+  <line x1="788" y1="630" x2="554" y2="630" stroke="#94a3b8" stroke-width="2" marker-end="url(#ag)"/><text x="670" y="623">stereo WAV (stored call)</text>
+  <!-- 12 receipts -->
+  <rect x="470" y="652" width="160" height="50" rx="6" fill="#0f172a" stroke="#475569"/><text x="550" y="670" font-size="11.5">write recording.wav,</text><text x="550" y="684" font-size="11.5">receipt.json,</text><text x="550" y="698" font-size="11.5">ledger.csv line</text>
+  </g>
+  <g fill="#fb923c"><circle cx="330" cy="96" r="4"/><circle cx="330" cy="178" r="4"/><circle cx="330" cy="286" r="4"/><circle cx="330" cy="466" r="3"/></g>
+</svg>
+</div>
+<p class="muted">The circled numbers match the numbered steps below.</p>
+
+<h2>Step by step</h2>
+<ol class="steps">
+  <li><b>The page loads.</b> The phone asks Cloudflare for the page. Cloudflare forwards the request to the laptop, and the server sends back <code>step2-page.html</code>.</li>
+  <li><b>The person taps Start.</b> The page calls <code>getUserMedia</code>, and the browser asks for permission to use the microphone. The page then makes an <code>RTCPeerConnection</code>. This is the browser's built-in engine for real-time audio (WebRTC). The page adds the microphone track to it, and opens a text side channel named <code>oai-events</code>.<br>
+  The browser then writes an <b>offer</b> in SDP format (Session Description Protocol). The offer is a short text that lists:
+    <ul>
+      <li>the audio formats that the phone can send and receive;</li>
+      <li>the network addresses where OpenAI can reach the phone ("ICE candidates");</li>
+      <li>a fingerprint of the phone's encryption key.</li>
+    </ul>
+  The page waits up to 10 s to collect the network addresses.</li>
+  <li><b>The offer goes to the laptop.</b> The phone sends <code>POST /api/session?t=&lt;token&gt;</code> through Cloudflare. The server:
+    <ol type="a">
+      <li>checks the token, and refuses a wrong token with HTTP 403;</li>
+      <li>refuses the request with HTTP 409 if a session is already running, so that only one session can bill at a time;</li>
+      <li>makes a run folder, for example <code>runs/2026-12-06T20-43-17-005Z-step2-webrtc-phone/</code>.</li>
+    </ol></li>
+  <li><b>The laptop asks OpenAI for a session.</b> The server calls <code>client.live.create</code> over HTTPS and signs the request with <code>OPENAI_API_KEY</code>. The request has the model <code>gpt-live-1.1</code>, <code>store: true</code> (keep a recording), short instructions ("a friendly test partner, one or two short sentences"), and the phone's offer.<br>
+  OpenAI sends back a session ID (for example <code>live_u7_EsDMjp3oMeSYu4rDHYkCaFB9Ed3IRnok</code>) and its own <b>answer</b> in SDP format. The answer has OpenAI's media addresses and encryption fingerprint. The server gives only the answer to the phone. <b>The API key never leaves the laptop.</b></li>
+  <li><b>The phone connects directly to OpenAI.</b> The browser tests pairs of addresses until one pair works. It then makes an encrypted connection (DTLS-SRTP) and starts to stream audio in both directions:
+    <ul>
+      <li>the microphone audio goes up to the model;</li>
+      <li>the model's voice comes down to an <code>&lt;audio&gt;</code> element on the page, and plays in the earbuds.</li>
+    </ul>
+  <b>The audio does not go through Cloudflare, and it does not go through the laptop.</b> Cloudflare carries only the page, the offer and answer, and small status messages. The <code>oai-events</code> data channel also goes directly to OpenAI. It carries JSON events to the page. For example, <code>session.started</code> changes the status text to "Live. Talk now."</li>
+  <li><b>The laptop watches the call.</b> Right after it creates the session, the server opens a second connection to OpenAI: a <b>sideband</b> WebSocket at <code>wss://api.openai.com/v1/live/sessions/{id}/attach</code>.
+    <ul>
+      <li>It gets every event of the session: the person's speech as text, the model's speech as text, and usage updates.</li>
+      <li>It writes these events to <code>events.jsonl</code>. It does not write the audio chunks there, because the full audio comes later in the recording.</li>
+      <li>It has a 180-second limit. At 180 s it sends <code>session.close</code>, so a forgotten phone cannot bill for a long time.</li>
+    </ul>
+  The page also sends its own events to the laptop through Cloudflare, with <code>navigator.sendBeacon</code>. These are "connection: connected" and, when the screen locks or unlocks, "visibility: hidden" or "visibility: visible". With these events, the run shows when the screen was locked.</li>
+  <li><b>The person taps End.</b> The page sends <code>session.close</code> on the data channel, and OpenAI ends the session. The sideband gets the <code>session.closed</code> event, with <code>usage.seconds: 21</code> and <code>reason: close_requested</code>. The phone closes its connection 3 s later.</li>
+  <li><b>The recording comes to the laptop.</b> Because of <code>store: true</code>, OpenAI recorded both sides of the call. The server downloads the recording with <code>GET /v1/live/sessions/{id}/content</code>. If the file is not ready yet, the server tries again every 5 s, up to 6 times. It saves the file as <code>recording.wav</code>.<br>
+  Last, the server writes <code>receipt.json</code> and adds one line to <code>runs/ledger.csv</code>. The line has the run name, session ID, model, transport, billed seconds, cost, recording size and transcript.</li>
+</ol>
+
+<h2>The software stack</h2>
+<table>
+  <tr><th>Where</th><th>Software</th></tr>
+  <tr><td>Phone</td><td>A browser only. It uses the browser's built-in WebRTC, <code>getUserMedia</code>, <code>fetch</code> and <code>sendBeacon</code>, so the phone needs no installed app.</td></tr>
+  <tr><td>Laptop</td><td>Node v22.22.0; <code>express@5.2.1</code> (web server); <code>openai@7.52.0</code> (create the session, sideband, download the recording); <code>cloudflared</code> (tunnel).</td></tr>
+  <tr><td>OpenAI</td><td>The <code>gpt-live-1.1</code> model, and storage of session recordings for 30 days.</td></tr>
+</table>
+
+<h2>Who sees what</h2>
+<table>
+  <tr><th>Party</th><th>Sees</th><th>Does not see</th></tr>
+  <tr><td>Cloudflare</td><td>The page, the offer and answer text, the token, the page events. The tunnel's HTTPS ends at Cloudflare, so Cloudflare can read these.</td><td>The audio, and the API key.</td></tr>
+  <tr><td>Laptop server</td><td>The API key, all session events and transcripts, the recording after the call.</td><td>The live audio during the call.</td></tr>
+  <tr><td>OpenAI</td><td>The audio, the transcripts, the recording. It keeps the recording for 30 days because of <code>store: true</code>.</td><td>—</td></tr>
+</table>
+
+<h2>Privacy rules for the files</h2>
+<ul>
+  <li>A real <code>recording.wav</code> contains the voice of the person who made the test. Do not publish it. The project's <code>.gitignore</code> excludes <code>runs/**/*.wav</code>, so git does not add it.</li>
+  <li>The text files <code>receipt.json</code>, <code>events.jsonl</code> and <code>runs/ledger.csv</code> contain a transcript of the person's words. Ask the person before you publish them.</li>
+  <li>To show what a run produces, use the synthesized sample <code>samples/step2-demo-recording.wav</code>.</li>
+</ul>
+
+<h2>What this run proved, and what it did not</h2>
+<ul>
+  <li><b>Proved:</b> the phone, the tunnel, the microphone, the model's voice, the sideband, the recording download and the receipts all work.</li>
+  <li><b>Not proved yet:</b> whether the microphone keeps working while the phone screen is locked. In this run the screen was not locked, and no "visibility: hidden" event arrived. A second run with the screen locked for about 60 seconds tests this.</li>
+</ul>
+
+</main>
+</body>
+</html>

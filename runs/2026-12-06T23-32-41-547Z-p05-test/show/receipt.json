@@ -1,0 +1,14 @@
+{
+  "run": "2026-12-06T23-32-41-547Z-p05-test/show",
+  "session_id": "live_u7_EsG0fp3oNEDA27BdxrNGokKdbj2NVEYr",
+  "model": "gpt-live-1.1",
+  "transport": "websocket",
+  "billed_seconds": 96,
+  "extra_usd": 0,
+  "close_reason": "close_requested",
+  "recording": "recording.wav (9292844 bytes)",
+  "transcript": "USER: Sorry, what was the number of buses How many volunteers run the seed exchange I will ask the council to add charging bays at the pier depot. || MODEL: Good morning! Quick note: all stories today are synthesized samples, not real news, and here's story one: Route 9 Goes Electric. The city council voted to turn Route 9 fully electric, replacing 42 diesel buses, largely funded Mhm. Sure, the exact line is, \"The plan covers 42 buses and costs 18.4 million dollars, of which 11 million comes from a regional climate grant.\" And here's a little more. The transit office says a two-year trial on another route cut maintenance about a third. First buses come in March 2027, Sure, hang on. The exact line is, \"The project runs on 86 volunteers, most of them retired gardeners from the neighborhood.\" And I'll continue with that bus story in just a sec. First buses come in March 2027, full fleet by end of 2028. The catch is the pier depot can't charge them all yet, and we're a little short on time. So, what will you do with this? Hello? Thank you! That's our show. Have a great walk.",
+  "notes": "p05 test: briefing radio on 3 synthesized sample articles",
+  "cost_usd": 0.08,
+  "rate": "$0.05/min active, billed per second"
+}

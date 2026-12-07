@@ -1,0 +1,2 @@
+USER 400..1700ms: Is there parking available?
+ASSISTANT 3100..6820ms: Yes, complimentary parking is available in the adjacent restaurant lot.

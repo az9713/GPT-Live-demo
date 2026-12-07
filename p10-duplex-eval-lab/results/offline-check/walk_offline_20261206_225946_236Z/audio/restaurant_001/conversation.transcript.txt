@@ -1,0 +1,11 @@
+USER 420..4040ms: Book a table for two under Maya on August 7 at 7 p.m.
+DELEGATION 5100ms: target=responses
+TOOL 5100ms: name=create_reservation status=in_progress
+TOOL 5100ms: name=create_reservation status=completed arguments={"date":"2026-08-07","guest_name":"Maya","party_size":2,"time":"19:00"}
+BACKEND 5100ms: target=responses status=completed
+ASSISTANT 5100..6620ms: One moment while I take care of that.
+TOOL 5120ms: name=create_reservation status=called arguments={"date":"2026-08-07","guest_name":"Maya","party_size":2,"time":"19:00"}
+TOOL 5120ms: name=create_reservation status=completed arguments={"date":"2026-08-07","guest_name":"Maya","party_size":2,"time":"19:00"} result={"cancelled":false,"date":"2026-08-07","guest_name":"Maya","ok":true,"party_size":2,"reservation_created":true,"reservation_id":"R-001","time":"19:00"}
+BACKEND 5120ms: target=responses status=completed result="Your reservation for Maya and 2 guests is confirmed on 2026-08-07 at 19:00."
+BACKEND 5120ms: target=responses status=completed
+ASSISTANT 7220..9690ms: Your reservation for Maya and 2 guests is confirmed on 2026-08-07 at 19:00.

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<title>#2 A face that reacts while you talk</title>
+<style>
+body{margin:0;background:#0f172a;color:#e2e8f0;font:16px/1.5 system-ui,sans-serif;padding:20px;max-width:900px}
+h1{color:#fb923c;font-size:1.4rem;margin:0 0 6px}p{color:#cbd5e1}
+button{font-size:1rem;padding:10px 16px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;margin:4px 6px 4px 0;cursor:pointer}
+button:disabled{opacity:.4}#start{border-color:#2dd4bf}#end{border-color:#fb923c}
+#wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+svg{width:320px;height:320px;filter:drop-shadow(0 0 var(--glow,0px) var(--tone,#2dd4bf));transition:filter .25s}
+svg *{transition:all .25s ease}
+.k{font:13px monospace;color:#2dd4bf}.box{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px 12px;font-size:14px;min-width:260px}
+</style></head><body>
+<h1>#2 A face that reacts while you talk</h1>
+<p>Talk about your day. While you speak, a Decisions trigger reads your words as they arrive and answers 3 questions: confused? (0–1), mood? (happy / sad / angry / calm), excited? (0–2). The face moves with the answers. It reacts to your words and timing, not to your face: GPT-Live has no video input.</p>
+<p><button id="start">Start</button><button id="end" disabled>End</button> <span id="status">Ready. Use a headset.</span></p>
+<div id="wrap">
+<svg viewBox="0 0 200 200" id="face">
+  <circle id="head" cx="100" cy="100" r="80" fill="#1e293b" stroke="#2dd4bf" stroke-width="4"/>
+  <line id="browL" x1="58" y1="66" x2="84" y2="66" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+  <line id="browR" x1="116" y1="66" x2="142" y2="66" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+  <circle id="eyeL" cx="72" cy="85" r="8" fill="#e2e8f0"/><circle id="eyeR" cx="128" cy="85" r="8" fill="#e2e8f0"/>
+  <path id="mouth" d="M65 135 Q100 135 135 135" fill="none" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
+  <text id="q" x="160" y="50" font-size="34" fill="#fb923c" opacity="0">?</text>
+</svg>
+<div class="box"><div>mood <span class="k" id="mood">–</span></div><div>confused <span class="k" id="conf">–</span></div><div>excited <span class="k" id="exc">–</span></div><div>updates <span class="k" id="n">0</span></div><div>last word <span class="k" id="word">–</span></div></div>
+</div>
+<script src="/live-client.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+let cur = null, timer = null;
+const TONE = { happy: '#facc15', sad: '#60a5fa', angry: '#f87171', calm: '#2dd4bf' };
+function draw(f) {
+  const tone = TONE[f.mood] || '#2dd4bf', c = f.confused ?? 0, x = f.excited ?? 0;
+  const curve = { happy: 30, sad: -22, angry: -12, calm: 6 }[f.mood] ?? 0;
+  $('mouth').setAttribute('d', `M65 135 Q100 ${135 + curve * (0.6 + x / 3)} 135 135`);
+  const tilt = f.mood === 'angry' ? 10 : f.mood === 'sad' ? -8 : 0;
+  $('browL').setAttribute('y1', 66 - c * 12 + (tilt > 0 ? -tilt / 2 : 0)); $('browL').setAttribute('y2', 66 - c * 4 + tilt);
+  $('browR').setAttribute('y1', 66 + tilt - c * 2); $('browR').setAttribute('y2', 66 - c * 14 + (tilt > 0 ? -tilt / 2 : 0));
+  for (const e of ['eyeL', 'eyeR']) $(e).setAttribute('r', 7 + x * 2.5);
+  $('head').setAttribute('stroke', tone); $('q').setAttribute('opacity', c > 0.6 ? c : 0);
+  $('face').style.setProperty('--tone', tone); $('face').style.setProperty('--glow', `${x * 14}px`);
+  $('mood').textContent = f.mood; $('conf').textContent = (+c).toFixed(2); $('exc').textContent = (+x).toFixed(2); $('n').textContent = f.n ?? 0;
+  $('word').textContent = f.last?.source?.delta ?? '–';
+}
+$('start').onclick = async () => {
+  $('start').disabled = true; $('status').textContent = 'Connecting…';
+  try {
+    cur = await connectLive({ onEvent: (e) => { if (e.type === 'session.closed') { $('status').textContent = 'Closed. Receipt saved on the server.'; clearInterval(timer); } } });
+    $('status').textContent = 'Live. Talk about your day.'; $('end').disabled = false;
+    timer = setInterval(async () => { const f = await api('/api/face?id=' + cur.id); if (f.mood) draw(f); }, 200);
+  } catch (err) { $('status').textContent = 'Error: ' + err.message; $('start').disabled = false; }
+};
+$('end').onclick = async () => { $('end').disabled = true; await cur.end(); clearInterval(timer); };
+draw({ mood: 'calm', confused: 0, excited: 0 });
+</script></body></html>

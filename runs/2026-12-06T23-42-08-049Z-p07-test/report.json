@@ -1,0 +1,26 @@
+{
+ "share": {
+  "user_s": 26.6,
+  "model_s": 6.6,
+  "model_share": 0.2,
+  "model_turns": 11
+ },
+ "model_said": "Mm-hm. Yeah. Mm-hm. Right. Mm-hm. Mm-hm. Mm-hm. Yeah. What part of choosing that first Saturday feels real to you? Mm-hm. Mm-hm.",
+ "after_long_pause": "What part of choosing that first Saturday feels real to you?",
+ "filed": {
+  "code": 0,
+  "ms": 14339,
+  "made": [
+   "asking-for-help-is-hard.md",
+   "ferry-815-full.md",
+   "harbor-walk.md",
+   "new-ferry-schedule.md",
+   "repair-cafe-plan.md",
+   "repair-cafe-start-date.md",
+   "repair-cafe-volunteers.md",
+   "tomas-second-shop.md"
+  ],
+  "result": "I made 8 notes in `p07-listener\\scratch-mms`. The folder was empty beforehand, so no existing files were touched.\n\n- `harbor-walk.md`\n- `new-ferry-schedule.md`\n- `ferry-815-full.md`\n- `tomas-second-shop.md`\n- `repair-cafe-plan.md`\n- `repair-cafe-start-date.md`\n- `repair-cafe-volunteers.md`\n- `asking-for-help-is-hard.md`\n\nEach note holds one fact and links to related notes with `[[...]]`."
+ },
+ "subject": "Walk journal — 2026-12-06"
+}

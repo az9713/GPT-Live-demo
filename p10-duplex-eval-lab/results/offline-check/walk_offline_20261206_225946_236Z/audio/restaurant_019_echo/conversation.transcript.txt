@@ -1,0 +1,2 @@
+USER 400..1700ms: Is there parking available?
+ASSISTANT 2780..4490ms: Complimentary parking is available in the adjacent restaurant lot.

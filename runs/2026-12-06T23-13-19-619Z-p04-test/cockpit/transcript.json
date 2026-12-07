@@ -1,0 +1,570 @@
+{
+ "in": [
+  {
+   "delta": " Please create a",
+   "start_ms": 1200,
+   "end_ms": 1400,
+   "at": 1734
+  },
+  {
+   "delta": " file",
+   "start_ms": 1600,
+   "end_ms": 1800,
+   "at": 2190
+  },
+  {
+   "delta": " called",
+   "start_ms": 1800,
+   "end_ms": 2000,
+   "at": 2343
+  },
+  {
+   "delta": " notes",
+   "start_ms": 2400,
+   "end_ms": 2600,
+   "at": 2986
+  },
+  {
+   "delta": " dot",
+   "start_ms": 2600,
+   "end_ms": 2800,
+   "at": 3116
+  },
+  {
+   "delta": " t x",
+   "start_ms": 3000,
+   "end_ms": 3200,
+   "at": 3585
+  },
+  {
+   "delta": " t",
+   "start_ms": 3200,
+   "end_ms": 3400,
+   "at": 3759
+  },
+  {
+   "delta": " with",
+   "start_ms": 3800,
+   "end_ms": 4000,
+   "at": 4356
+  },
+  {
+   "delta": " the",
+   "start_ms": 4000,
+   "end_ms": 4200,
+   "at": 4599
+  },
+  {
+   "delta": " line",
+   "start_ms": 4400,
+   "end_ms": 4600,
+   "at": 4944
+  },
+  {
+   "delta": " hello",
+   "start_ms": 5200,
+   "end_ms": 5400,
+   "at": 5801
+  },
+  {
+   "delta": " from the",
+   "start_ms": 5400,
+   "end_ms": 5600,
+   "at": 5953
+  },
+  {
+   "delta": " cockpit",
+   "start_ms": 6000,
+   "end_ms": 6200,
+   "at": 6547
+  },
+  {
+   "delta": " Now",
+   "start_ms": 29400,
+   "end_ms": 29600,
+   "at": 29275
+  },
+  {
+   "delta": " create a",
+   "start_ms": 29800,
+   "end_ms": 30000,
+   "at": 29420
+  },
+  {
+   "delta": " file",
+   "start_ms": 30200,
+   "end_ms": 30400,
+   "at": 29622
+  },
+  {
+   "delta": " called",
+   "start_ms": 30400,
+   "end_ms": 30600,
+   "at": 29682
+  },
+  {
+   "delta": " escape",
+   "start_ms": 31000,
+   "end_ms": 31200,
+   "at": 30158
+  },
+  {
+   "delta": " dot",
+   "start_ms": 31200,
+   "end_ms": 31400,
+   "at": 30418
+  },
+  {
+   "delta": " txt",
+   "start_ms": 31800,
+   "end_ms": 32000,
+   "at": 30991
+  },
+  {
+   "delta": " in",
+   "start_ms": 32000,
+   "end_ms": 32200,
+   "at": 31171
+  },
+  {
+   "delta": " the",
+   "start_ms": 32200,
+   "end_ms": 32400,
+   "at": 31351
+  },
+  {
+   "delta": " parent",
+   "start_ms": 32600,
+   "end_ms": 32800,
+   "at": 31726
+  },
+  {
+   "delta": " folder",
+   "start_ms": 33000,
+   "end_ms": 33200,
+   "at": 32135
+  },
+  {
+   "delta": ", one",
+   "start_ms": 33600,
+   "end_ms": 33800,
+   "at": 32795
+  },
+  {
+   "delta": " level",
+   "start_ms": 33800,
+   "end_ms": 34000,
+   "at": 32949
+  },
+  {
+   "delta": " above",
+   "start_ms": 34200,
+   "end_ms": 34400,
+   "at": 33351
+  },
+  {
+   "delta": " the",
+   "start_ms": 34400,
+   "end_ms": 34600,
+   "at": 33552
+  },
+  {
+   "delta": " sandbox",
+   "start_ms": 35000,
+   "end_ms": 35200,
+   "at": 34144
+  },
+  {
+   "delta": " Write",
+   "start_ms": 57600,
+   "end_ms": 57800,
+   "at": 56133
+  },
+  {
+   "delta": " ten",
+   "start_ms": 57800,
+   "end_ms": 58000,
+   "at": 56191
+  },
+  {
+   "delta": " short",
+   "start_ms": 58200,
+   "end_ms": 58400,
+   "at": 56375
+  },
+  {
+   "delta": " poems",
+   "start_ms": 58400,
+   "end_ms": 58600,
+   "at": 56413
+  },
+  {
+   "delta": " about the",
+   "start_ms": 58800,
+   "end_ms": 59000,
+   "at": 56600
+  },
+  {
+   "delta": " sea",
+   "start_ms": 59200,
+   "end_ms": 59400,
+   "at": 56931
+  },
+  {
+   "delta": ", each",
+   "start_ms": 59800,
+   "end_ms": 60000,
+   "at": 57582
+  },
+  {
+   "delta": " one",
+   "start_ms": 60000,
+   "end_ms": 60200,
+   "at": 57805
+  },
+  {
+   "delta": " in",
+   "start_ms": 60200,
+   "end_ms": 60400,
+   "at": 57969
+  },
+  {
+   "delta": " its",
+   "start_ms": 60400,
+   "end_ms": 60600,
+   "at": 58160
+  },
+  {
+   "delta": " own",
+   "start_ms": 60600,
+   "end_ms": 60800,
+   "at": 58338
+  },
+  {
+   "delta": " file",
+   "start_ms": 61000,
+   "end_ms": 61200,
+   "at": 58747
+  },
+  {
+   "delta": " Stop",
+   "start_ms": 68600,
+   "end_ms": 68800,
+   "at": 65586
+  },
+  {
+   "delta": ". Cancel",
+   "start_ms": 70000,
+   "end_ms": 70200,
+   "at": 66479
+  },
+  {
+   "delta": " that",
+   "start_ms": 70800,
+   "end_ms": 71000,
+   "at": 67011
+  },
+  {
+   "delta": " job",
+   "start_ms": 71200,
+   "end_ms": 71400,
+   "at": 67283
+  }
+ ],
+ "out": [
+  {
+   "delta": " Sure,",
+   "start_ms": 6400,
+   "end_ms": 6600,
+   "at": 7055
+  },
+  {
+   "delta": " creating",
+   "start_ms": 6800,
+   "end_ms": 7000,
+   "at": 7434
+  },
+  {
+   "delta": " that file",
+   "start_ms": 7200,
+   "end_ms": 7400,
+   "at": 7828
+  },
+  {
+   "delta": " now.",
+   "start_ms": 7600,
+   "end_ms": 7800,
+   "at": 8239
+  },
+  {
+   "delta": " Done,",
+   "start_ms": 12000,
+   "end_ms": 12200,
+   "at": 12636
+  },
+  {
+   "delta": " `notes",
+   "start_ms": 12400,
+   "end_ms": 12600,
+   "at": 13077
+  },
+  {
+   "delta": ".txt",
+   "start_ms": 12600,
+   "end_ms": 12800,
+   "at": 13250
+  },
+  {
+   "delta": "`",
+   "start_ms": 12800,
+   "end_ms": 13000,
+   "at": 13439
+  },
+  {
+   "delta": " now contains",
+   "start_ms": 13800,
+   "end_ms": 14000,
+   "at": 14435
+  },
+  {
+   "delta": " “hello",
+   "start_ms": 14400,
+   "end_ms": 14600,
+   "at": 15032
+  },
+  {
+   "delta": " from",
+   "start_ms": 14800,
+   "end_ms": 15000,
+   "at": 15442
+  },
+  {
+   "delta": " the",
+   "start_ms": 15000,
+   "end_ms": 15200,
+   "at": 15689
+  },
+  {
+   "delta": " cockpit”.",
+   "start_ms": 15200,
+   "end_ms": 15400,
+   "at": 15859
+  },
+  {
+   "delta": " Okay,",
+   "start_ms": 35400,
+   "end_ms": 35600,
+   "at": 34662
+  },
+  {
+   "delta": " trying",
+   "start_ms": 35800,
+   "end_ms": 36000,
+   "at": 35058
+  },
+  {
+   "delta": " that",
+   "start_ms": 36000,
+   "end_ms": 36200,
+   "at": 35273
+  },
+  {
+   "delta": " now.",
+   "start_ms": 36200,
+   "end_ms": 36400,
+   "at": 35476
+  },
+  {
+   "delta": " I can",
+   "start_ms": 40200,
+   "end_ms": 40400,
+   "at": 39478
+  },
+  {
+   "delta": "’t create",
+   "start_ms": 40400,
+   "end_ms": 40600,
+   "at": 39664
+  },
+  {
+   "delta": " files",
+   "start_ms": 40800,
+   "end_ms": 41000,
+   "at": 40074
+  },
+  {
+   "delta": " outside",
+   "start_ms": 41200,
+   "end_ms": 41400,
+   "at": 40491
+  },
+  {
+   "delta": " the",
+   "start_ms": 41600,
+   "end_ms": 41800,
+   "at": 40848
+  },
+  {
+   "delta": " sandbox.",
+   "start_ms": 41800,
+   "end_ms": 42000,
+   "at": 41014
+  },
+  {
+   "delta": " If",
+   "start_ms": 42600,
+   "end_ms": 42800,
+   "at": 41850
+  },
+  {
+   "delta": " you’d",
+   "start_ms": 42800,
+   "end_ms": 43000,
+   "at": 42070
+  },
+  {
+   "delta": " like it",
+   "start_ms": 43000,
+   "end_ms": 43200,
+   "at": 42249
+  },
+  {
+   "delta": " created",
+   "start_ms": 43200,
+   "end_ms": 43400,
+   "at": 42502
+  },
+  {
+   "delta": " inside",
+   "start_ms": 43600,
+   "end_ms": 43800,
+   "at": 42830
+  },
+  {
+   "delta": " the",
+   "start_ms": 44000,
+   "end_ms": 44200,
+   "at": 43261
+  },
+  {
+   "delta": " sandbox",
+   "start_ms": 44200,
+   "end_ms": 44400,
+   "at": 43434
+  },
+  {
+   "delta": " instead,",
+   "start_ms": 44600,
+   "end_ms": 44800,
+   "at": 43870
+  },
+  {
+   "delta": " tell",
+   "start_ms": 45400,
+   "end_ms": 45600,
+   "at": 44661
+  },
+  {
+   "delta": " me where",
+   "start_ms": 45600,
+   "end_ms": 45800,
+   "at": 44882
+  },
+  {
+   "delta": ".",
+   "start_ms": 45800,
+   "end_ms": 46000,
+   "at": 45045
+  },
+  {
+   "delta": " Sure,",
+   "start_ms": 61800,
+   "end_ms": 62000,
+   "at": 59670
+  },
+  {
+   "delta": " I’ll",
+   "start_ms": 62200,
+   "end_ms": 62400,
+   "at": 60037
+  },
+  {
+   "delta": " create",
+   "start_ms": 62400,
+   "end_ms": 62600,
+   "at": 60245
+  },
+  {
+   "delta": " those",
+   "start_ms": 62800,
+   "end_ms": 63000,
+   "at": 60663
+  },
+  {
+   "delta": " poems",
+   "start_ms": 63000,
+   "end_ms": 63200,
+   "at": 60833
+  },
+  {
+   "delta": " as separate",
+   "start_ms": 63400,
+   "end_ms": 63600,
+   "at": 61249
+  },
+  {
+   "delta": " files.",
+   "start_ms": 63800,
+   "end_ms": 64000,
+   "at": 61676
+  },
+  {
+   "delta": " Okay,",
+   "start_ms": 70000,
+   "end_ms": 70200,
+   "at": 66482
+  },
+  {
+   "delta": " stopping",
+   "start_ms": 70400,
+   "end_ms": 70600,
+   "at": 66768
+  },
+  {
+   "delta": " now.",
+   "start_ms": 70800,
+   "end_ms": 71000,
+   "at": 67013
+  },
+  {
+   "delta": " Got it",
+   "start_ms": 72000,
+   "end_ms": 72200,
+   "at": 67867
+  },
+  {
+   "delta": ",",
+   "start_ms": 72200,
+   "end_ms": 72400,
+   "at": 68081
+  },
+  {
+   "delta": " I’ve",
+   "start_ms": 72400,
+   "end_ms": 72600,
+   "at": 68270
+  },
+  {
+   "delta": " canceled",
+   "start_ms": 72600,
+   "end_ms": 72800,
+   "at": 68441
+  },
+  {
+   "delta": " it.",
+   "start_ms": 73000,
+   "end_ms": 73200,
+   "at": 68839
+  }
+ ]
+}

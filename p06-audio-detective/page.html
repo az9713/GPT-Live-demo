@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<title>#6 Audio detective</title>
+<style>
+body{margin:0;background:#0f172a;color:#e2e8f0;font:16px/1.5 system-ui,sans-serif;padding:20px;max-width:900px}
+h1{color:#fb923c;font-size:1.4rem;margin:0 0 6px}p,li{color:#cbd5e1}
+button{font-size:1rem;padding:10px 16px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;margin:4px 6px 4px 0;cursor:pointer}
+button:disabled{opacity:.4}#start{border-color:#2dd4bf}#end{border-color:#fb923c}
+.box{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+#engine div{border-bottom:1px solid #334155;padding:4px 0}.k{color:#2dd4bf;font:12px monospace}
+#verdict{font-size:1.2rem;color:#fb923c}
+</style></head><body>
+<h1 id="title">#6 Audio detective</h1>
+<p id="intro"></p><ul id="suspects"></ul>
+<p>Close your eyes if you like. Ask questions by voice. Say "I want to talk to Priya now" to switch. Say "I accuse …" when you are sure. The engine on the server holds the truth and decides the verdict; the voice only performs. All voices are AI-generated.</p>
+<p><button id="start">Start the game</button><button id="end" disabled>End</button> <span id="status">Ready. Use a headset.</span></p>
+<div id="verdict"></div>
+<div class="box"><b>Engine log</b> (what the engine heard, and what it decided)<div id="engine"></div></div>
+<div class="box"><b>Voice</b><div id="said"></div></div>
+<script src="/live-client.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+let cur = null, timer = null;
+fetch('/api/case').then((r) => r.json()).then((c) => { $('title').textContent = '#6 ' + c.title; $('intro').textContent = c.intro; $('suspects').innerHTML = c.suspects.map((s) => `<li>${s}</li>`).join(''); });
+$('start').onclick = async () => {
+  $('start').disabled = true; $('status').textContent = 'Connecting…';
+  try {
+    cur = await connectLive({ onEvent: (e) => {
+      if (e.type === 'session.output_transcript.delta') $('said').textContent += e.delta;
+      if (e.type === 'session.closed') { $('status').textContent = 'Closed. Receipt saved on the server.'; clearInterval(timer); }
+    } });
+    $('status').textContent = 'Live. Start with: "Where were you tonight?"'; $('end').disabled = false;
+    timer = setInterval(poll, 1500);
+  } catch (err) { $('status').textContent = 'Error: ' + err.message; $('start').disabled = false; }
+};
+$('end').onclick = async () => { $('end').disabled = true; await cur.end(); clearInterval(timer); poll(); };
+async function poll() {
+  const g = await api('/api/game?id=' + cur.id);
+  if (!g.log) return;
+  $('engine').innerHTML = g.log.map((x) => `<div><span class="k">${x.engine}</span> ← "${(x.heard || '').replace(/</g, '&lt;')}"</div>`).join('');
+  if (g.verdict) $('verdict').textContent = g.verdict === 'right' ? 'The engine says: solved.' : 'The engine says: wrong person.';
+}
+</script></body></html>

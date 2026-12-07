@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<title>#5 Briefing radio</title>
+<style>
+body{margin:0;background:#0f172a;color:#e2e8f0;font:17px/1.5 system-ui,sans-serif;padding:18px;max-width:760px}
+h1{color:#fb923c;font-size:1.35rem;margin:0 0 6px}p,li{color:#cbd5e1}
+button{font-size:1.15rem;padding:14px 22px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;margin:6px 8px 6px 0}
+button:disabled{opacity:.4}#start{border-color:#2dd4bf}#end{border-color:#fb923c}
+.box{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.q{border-bottom:1px solid #334155;padding:6px 0}.k{color:#2dd4bf;font:12px monospace}
+</style></head><body>
+<h1>#5 Briefing radio</h1>
+<p>Put in earbuds and walk. The host reads today's stories (3 synthesized samples). Cut in any time: "What was that number?" The backend finds the exact line in the source file, and the host quotes it. At the end, answer "What will you do with this?": your answer is saved in <code>sources.txt</code> as a <code>note:</code> line.</p>
+<ol id="show"></ol>
+<p><button id="start">Start the show</button><button id="end" disabled>End</button></p><p id="status">Ready.</p>
+<div class="box"><b>Exact quotes from the sources</b><div id="quotes">None yet.</div></div>
+<div class="box"><b>Note saved</b><div id="notes">None yet.</div></div>
+<script src="/live-client.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+let cur = null, timer = null;
+fetch('/api/show').then((r) => r.json()).then((s) => ($('show').innerHTML = s.map((a) => `<li>${a.title}</li>`).join('')));
+const esc = (s) => String(s ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+$('start').onclick = async () => {
+  $('start').disabled = true; $('status').textContent = 'Connecting…';
+  try {
+    cur = await connectLive({ onEvent: (e) => { if (e.type === 'session.closed') { $('status').textContent = 'Closed. Receipt saved on the server.'; clearInterval(timer); } } });
+    $('status').textContent = 'On air.'; $('end').disabled = false;
+    timer = setInterval(async () => {
+      const s = await api('/api/state?id=' + cur.id);
+      if (s.quotes?.length) $('quotes').innerHTML = s.quotes.map((q) => `<div class="q">"${esc(q.asked)}"<br><span class="k">${esc(q.file)} line ${q.line}</span><br>${esc(q.text)}</div>`).join('');
+      if (s.notes?.length) $('notes').textContent = s.notes.join(' / ');
+    }, 2000);
+  } catch (err) { $('status').textContent = 'Error: ' + err.message; $('start').disabled = false; }
+};
+$('end').onclick = async () => { $('end').disabled = true; await cur.end(); };
+</script></body></html>

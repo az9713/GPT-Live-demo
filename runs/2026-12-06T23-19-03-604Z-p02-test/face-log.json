@@ -1,0 +1,691 @@
+{
+ "results": [
+  {
+   "label": "happy",
+   "got": "happy",
+   "ok": true,
+   "confused": 0.05,
+   "excited": 1.95,
+   "updates": 14,
+   "lag_ms_median": 145
+  },
+  {
+   "label": "angry",
+   "got": "angry",
+   "ok": true,
+   "confused": 0.05,
+   "excited": 0.74,
+   "updates": 17,
+   "lag_ms_median": 193
+  },
+  {
+   "label": "confused",
+   "got": "confused",
+   "ok": true,
+   "confused": 1,
+   "excited": 0.42,
+   "updates": 16,
+   "lag_ms_median": 191
+  },
+  {
+   "label": "calm",
+   "got": "calm",
+   "ok": true,
+   "confused": 0.17,
+   "excited": 0.38,
+   "updates": 12,
+   "lag_ms_median": 190
+  }
+ ],
+ "updates": [
+  {
+   "at": 1484,
+   "source": {
+    "at": 1350,
+    "end_ms": 1000,
+    "delta": " We won the"
+   },
+   "confused": 0,
+   "mood": "happy",
+   "excited": 0.94
+  },
+  {
+   "at": 2096,
+   "source": {
+    "at": 1860,
+    "end_ms": 1400,
+    "delta": " final"
+   },
+   "confused": 0.08,
+   "mood": "happy",
+   "excited": 1.2
+  },
+  {
+   "at": 2166,
+   "source": {
+    "at": 2058,
+    "end_ms": 1600,
+    "delta": "."
+   },
+   "confused": 0.01,
+   "mood": "happy",
+   "excited": 1.16
+  },
+  {
+   "at": 3192,
+   "source": {
+    "at": 3047,
+    "end_ms": 2600,
+    "delta": " I am"
+   },
+   "confused": 0.3,
+   "mood": "calm",
+   "excited": 1.11
+  },
+  {
+   "at": 3332,
+   "source": {
+    "at": 3188,
+    "end_ms": 2800,
+    "delta": " so"
+   },
+   "confused": 0.36,
+   "mood": "happy",
+   "excited": 1.66
+  },
+  {
+   "at": 3801,
+   "source": {
+    "at": 3651,
+    "end_ms": 3200,
+    "delta": " happy"
+   },
+   "confused": 0.04,
+   "mood": "happy",
+   "excited": 1.67
+  },
+  {
+   "at": 3963,
+   "source": {
+    "at": 3850,
+    "end_ms": 3400,
+    "delta": "."
+   },
+   "confused": 0.04,
+   "mood": "happy",
+   "excited": 1.6
+  },
+  {
+   "at": 4421,
+   "source": {
+    "at": 4270,
+    "end_ms": 3800,
+    "delta": " This"
+   },
+   "confused": 0.04,
+   "mood": "happy",
+   "excited": 1.75
+  },
+  {
+   "at": 4573,
+   "source": {
+    "at": 4455,
+    "end_ms": 4000,
+    "delta": " is"
+   },
+   "confused": 0.01,
+   "mood": "happy",
+   "excited": 1.85
+  },
+  {
+   "at": 4790,
+   "source": {
+    "at": 4594,
+    "end_ms": 4200,
+    "delta": " the"
+   },
+   "confused": 0.02,
+   "mood": "happy",
+   "excited": 1.79
+  },
+  {
+   "at": 5018,
+   "source": {
+    "at": 4787,
+    "end_ms": 4400,
+    "delta": " best"
+   },
+   "confused": 0.03,
+   "mood": "happy",
+   "excited": 1.87
+  },
+  {
+   "at": 5221,
+   "source": {
+    "at": 4944,
+    "end_ms": 4600,
+    "delta": " day"
+   },
+   "confused": 0.05,
+   "mood": "happy",
+   "excited": 1.9
+  },
+  {
+   "at": 5593,
+   "source": {
+    "at": 5497,
+    "end_ms": 5000,
+    "delta": " ever"
+   },
+   "confused": 0,
+   "mood": "happy",
+   "excited": 1.84
+  },
+  {
+   "at": 5811,
+   "source": {
+    "at": 5675,
+    "end_ms": 5200,
+    "delta": "."
+   },
+   "confused": 0.05,
+   "mood": "happy",
+   "excited": 1.95
+  },
+  {
+   "at": 15717,
+   "source": {
+    "at": 15615,
+    "end_ms": 15800,
+    "delta": " The"
+   },
+   "confused": 0.01,
+   "mood": "happy",
+   "excited": 1.82
+  },
+  {
+   "at": 15872,
+   "source": {
+    "at": 15704,
+    "end_ms": 16000,
+    "delta": " bus"
+   },
+   "confused": 0.25,
+   "mood": "calm",
+   "excited": 1.16
+  },
+  {
+   "at": 15921,
+   "source": {
+    "at": 15763,
+    "end_ms": 16200,
+    "delta": " left"
+   },
+   "confused": 0.14,
+   "mood": "calm",
+   "excited": 0.6
+  },
+  {
+   "at": 16100,
+   "source": {
+    "at": 15963,
+    "end_ms": 16600,
+    "delta": " without"
+   },
+   "confused": 0.33,
+   "mood": "sad",
+   "excited": 1.15
+  },
+  {
+   "at": 16344,
+   "source": {
+    "at": 16144,
+    "end_ms": 16800,
+    "delta": " me"
+   },
+   "confused": 0.19,
+   "mood": "sad",
+   "excited": 0.76
+  },
+  {
+   "at": 16587,
+   "source": {
+    "at": 16420,
+    "end_ms": 17200,
+    "delta": " again"
+   },
+   "confused": 0.08,
+   "mood": "angry",
+   "excited": 0.53
+  },
+  {
+   "at": 17383,
+   "source": {
+    "at": 17158,
+    "end_ms": 18200,
+    "delta": " I"
+   },
+   "confused": 0.22,
+   "mood": "angry",
+   "excited": 0.6
+  },
+  {
+   "at": 17516,
+   "source": {
+    "at": 17297,
+    "end_ms": 18400,
+    "delta": " am"
+   },
+   "confused": 0.22,
+   "mood": "angry",
+   "excited": 0.88
+  },
+  {
+   "at": 17687,
+   "source": {
+    "at": 17346,
+    "end_ms": 18600,
+    "delta": " really"
+   },
+   "confused": 0.27,
+   "mood": "sad",
+   "excited": 1.12
+  },
+  {
+   "at": 18221,
+   "source": {
+    "at": 18045,
+    "end_ms": 19400,
+    "delta": "."
+   },
+   "confused": 0.06,
+   "mood": "angry",
+   "excited": 0.98
+  },
+  {
+   "at": 18588,
+   "source": {
+    "at": 17884,
+    "end_ms": 19200,
+    "delta": " angry"
+   },
+   "confused": 0.05,
+   "mood": "angry",
+   "excited": 1.12
+  },
+  {
+   "at": 18697,
+   "source": {
+    "at": 18504,
+    "end_ms": 19800,
+    "delta": " This"
+   },
+   "confused": 0.05,
+   "mood": "angry",
+   "excited": 1
+  },
+  {
+   "at": 18831,
+   "source": {
+    "at": 18676,
+    "end_ms": 20000,
+    "delta": " is the"
+   },
+   "confused": 0.08,
+   "mood": "angry",
+   "excited": 1.13
+  },
+  {
+   "at": 19072,
+   "source": {
+    "at": 18825,
+    "end_ms": 20200,
+    "delta": " third"
+   },
+   "confused": 0.08,
+   "mood": "angry",
+   "excited": 0.89
+  },
+  {
+   "at": 19624,
+   "source": {
+    "at": 19398,
+    "end_ms": 20600,
+    "delta": " time"
+   },
+   "confused": 0.05,
+   "mood": "angry",
+   "excited": 0.98
+  },
+  {
+   "at": 19829,
+   "source": {
+    "at": 19593,
+    "end_ms": 20800,
+    "delta": " this"
+   },
+   "confused": 0.05,
+   "mood": "angry",
+   "excited": 1.01
+  },
+  {
+   "at": 20148,
+   "source": {
+    "at": 19964,
+    "end_ms": 21200,
+    "delta": " week."
+   },
+   "confused": 0.05,
+   "mood": "angry",
+   "excited": 0.74
+  },
+  {
+   "at": 29741,
+   "source": {
+    "at": 29549,
+    "end_ms": 31600,
+    "delta": " Hmm."
+   },
+   "confused": 0.33,
+   "mood": "angry",
+   "excited": 0.48
+  },
+  {
+   "at": 29880,
+   "source": {
+    "at": 29742,
+    "end_ms": 32000,
+    "delta": " I"
+   },
+   "confused": 0.56,
+   "mood": "calm",
+   "excited": 0.52
+  },
+  {
+   "at": 30290,
+   "source": {
+    "at": 30099,
+    "end_ms": 32400,
+    "delta": " not"
+   },
+   "confused": 0.66,
+   "mood": "calm",
+   "excited": 0.46
+  },
+  {
+   "at": 30292,
+   "source": {
+    "at": 30079,
+    "end_ms": 32200,
+    "delta": " do"
+   },
+   "confused": 0.42,
+   "mood": "calm",
+   "excited": 0.78
+  },
+  {
+   "at": 30415,
+   "source": {
+    "at": 30129,
+    "end_ms": 32600,
+    "delta": " get"
+   },
+   "confused": 0.86,
+   "mood": "calm",
+   "excited": 0.4
+  },
+  {
+   "at": 30717,
+   "source": {
+    "at": 30553,
+    "end_ms": 33000,
+    "delta": "."
+   },
+   "confused": 0.94,
+   "mood": "calm",
+   "excited": 0.32
+  },
+  {
+   "at": 30858,
+   "source": {
+    "at": 30374,
+    "end_ms": 32800,
+    "delta": " it"
+   },
+   "confused": 0.95,
+   "mood": "calm",
+   "excited": 0.41
+  },
+  {
+   "at": 31419,
+   "source": {
+    "at": 31281,
+    "end_ms": 33800,
+    "delta": " Which"
+   },
+   "confused": 0.92,
+   "mood": "calm",
+   "excited": 0.62
+  },
+  {
+   "at": 31905,
+   "source": {
+    "at": 31703,
+    "end_ms": 34200,
+    "delta": " form"
+   },
+   "confused": 0.94,
+   "mood": "calm",
+   "excited": 0.65
+  },
+  {
+   "at": 31998,
+   "source": {
+    "at": 31857,
+    "end_ms": 34400,
+    "delta": " am I"
+   },
+   "confused": 0.94,
+   "mood": "calm",
+   "excited": 0.57
+  },
+  {
+   "at": 32553,
+   "source": {
+    "at": 32440,
+    "end_ms": 35000,
+    "delta": " supposed to"
+   },
+   "confused": 0.94,
+   "mood": "calm",
+   "excited": 0.57
+  },
+  {
+   "at": 33208,
+   "source": {
+    "at": 32968,
+    "end_ms": 35400,
+    "delta": " fill"
+   },
+   "confused": 0.95,
+   "mood": "calm",
+   "excited": 0.67
+  },
+  {
+   "at": 33337,
+   "source": {
+    "at": 33150,
+    "end_ms": 35600,
+    "delta": " in"
+   },
+   "confused": 0.96,
+   "mood": "calm",
+   "excited": 0.48
+  },
+  {
+   "at": 33676,
+   "source": {
+    "at": 33357,
+    "end_ms": 35800,
+    "delta": "?"
+   },
+   "confused": 0.96,
+   "mood": "calm",
+   "excited": 0.31
+  },
+  {
+   "at": 34173,
+   "source": {
+    "at": 34051,
+    "end_ms": 36600,
+    "delta": " I am"
+   },
+   "confused": 0.95,
+   "mood": "calm",
+   "excited": 0.43
+  },
+  {
+   "at": 34859,
+   "source": {
+    "at": 34739,
+    "end_ms": 37200,
+    "delta": " lost."
+   },
+   "confused": 1,
+   "mood": "calm",
+   "excited": 0.42
+  },
+  {
+   "at": 44637,
+   "source": {
+    "at": 44530,
+    "end_ms": 47600,
+    "delta": " Then"
+   },
+   "confused": 0.5,
+   "mood": "calm",
+   "excited": 0.44
+  },
+  {
+   "at": 44795,
+   "source": {
+    "at": 44630,
+    "end_ms": 47800,
+    "delta": " I"
+   },
+   "confused": 0.83,
+   "mood": "calm",
+   "excited": 0.61
+  },
+  {
+   "at": 44922,
+   "source": {
+    "at": 44732,
+    "end_ms": 48000,
+    "delta": " made"
+   },
+   "confused": 0.46,
+   "mood": "calm",
+   "excited": 0.65
+  },
+  {
+   "at": 45055,
+   "source": {
+    "at": 44928,
+    "end_ms": 48400,
+    "delta": " tea"
+   },
+   "confused": 0.16,
+   "mood": "calm",
+   "excited": 0.43
+  },
+  {
+   "at": 45122,
+   "source": {
+    "at": 44831,
+    "end_ms": 48200,
+    "delta": " some"
+   },
+   "confused": 0.5,
+   "mood": "calm",
+   "excited": 0.81
+  },
+  {
+   "at": 45198,
+   "source": {
+    "at": 45030,
+    "end_ms": 48600,
+    "delta": " and"
+   },
+   "confused": 0.32,
+   "mood": "calm",
+   "excited": 0.84
+  },
+  {
+   "at": 45379,
+   "source": {
+    "at": 45128,
+    "end_ms": 48800,
+    "delta": " read"
+   },
+   "confused": 0.19,
+   "mood": "calm",
+   "excited": 0.41
+  },
+  {
+   "at": 45495,
+   "source": {
+    "at": 45248,
+    "end_ms": 49000,
+    "delta": " the"
+   },
+   "confused": 0.45,
+   "mood": "calm",
+   "excited": 0.87
+  },
+  {
+   "at": 45978,
+   "source": {
+    "at": 45766,
+    "end_ms": 49400,
+    "delta": " news"
+   },
+   "confused": 0.04,
+   "mood": "calm",
+   "excited": 0.41
+  },
+  {
+   "at": 46095,
+   "source": {
+    "at": 45953,
+    "end_ms": 49600,
+    "delta": "."
+   },
+   "confused": 0.06,
+   "mood": "calm",
+   "excited": 0.29
+  },
+  {
+   "at": 47108,
+   "source": {
+    "at": 46836,
+    "end_ms": 50600,
+    "delta": " Nothing"
+   },
+   "confused": 0.43,
+   "mood": "calm",
+   "excited": 0.15
+  },
+  {
+   "at": 47697,
+   "source": {
+    "at": 47581,
+    "end_ms": 51200,
+    "delta": " special."
+   },
+   "confused": 0.17,
+   "mood": "calm",
+   "excited": 0.38
+  }
+ ]
+}

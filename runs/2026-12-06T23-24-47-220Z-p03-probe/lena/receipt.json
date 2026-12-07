@@ -1,0 +1,14 @@
+{
+  "run": "2026-12-06T23-24-47-220Z-p03-probe/lena",
+  "session_id": "live_u7_EsFt1p3oMeSYvA5du5duEL51mXW9Uj9A",
+  "model": "gpt-live-1.1",
+  "transport": "websocket",
+  "billed_seconds": 11,
+  "extra_usd": 0,
+  "close_reason": "close_requested",
+  "recording": "recording.wav (1132844 bytes)",
+  "transcript": "USER:  || MODEL: Hi Ray, it is Lena, I drive the night bus.",
+  "notes": "p03 probe custom voice",
+  "cost_usd": 0.0092,
+  "rate": "$0.05/min active, billed per second"
+}

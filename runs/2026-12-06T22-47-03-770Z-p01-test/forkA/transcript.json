@@ -1,0 +1,240 @@
+{
+ "in": [
+  {
+   "delta": " Here",
+   "start_ms": 600,
+   "end_ms": 800,
+   "at": 2358
+  },
+  {
+   "delta": " is",
+   "start_ms": 800,
+   "end_ms": 1000,
+   "at": 2454
+  },
+  {
+   "delta": " my",
+   "start_ms": 1000,
+   "end_ms": 1200,
+   "at": 2510
+  },
+  {
+   "delta": " offer",
+   "start_ms": 1400,
+   "end_ms": 1600,
+   "at": 2663
+  },
+  {
+   "delta": ". Ninete",
+   "start_ms": 2800,
+   "end_ms": 3000,
+   "at": 3378
+  },
+  {
+   "delta": "en",
+   "start_ms": 3000,
+   "end_ms": 3200,
+   "at": 3584
+  },
+  {
+   "delta": " fifty a",
+   "start_ms": 3200,
+   "end_ms": 3400,
+   "at": 3715
+  },
+  {
+   "delta": " month",
+   "start_ms": 3600,
+   "end_ms": 3800,
+   "at": 4133
+  },
+  {
+   "delta": " and I",
+   "start_ms": 4200,
+   "end_ms": 4400,
+   "at": 4729
+  },
+  {
+   "delta": " sign",
+   "start_ms": 4600,
+   "end_ms": 4800,
+   "at": 5171
+  },
+  {
+   "delta": " for",
+   "start_ms": 4800,
+   "end_ms": 5000,
+   "at": 5377
+  },
+  {
+   "delta": " two",
+   "start_ms": 5000,
+   "end_ms": 5200,
+   "at": 5523
+  },
+  {
+   "delta": " years",
+   "start_ms": 5600,
+   "end_ms": 5800,
+   "at": 6131
+  },
+  {
+   "delta": ". Does",
+   "start_ms": 6600,
+   "end_ms": 6800,
+   "at": 7186
+  },
+  {
+   "delta": " that",
+   "start_ms": 6800,
+   "end_ms": 7000,
+   "at": 7354
+  },
+  {
+   "delta": " work",
+   "start_ms": 7200,
+   "end_ms": 7400,
+   "at": 7639
+  },
+  {
+   "delta": " And",
+   "start_ms": 29600,
+   "end_ms": 29800,
+   "at": 29506
+  },
+  {
+   "delta": " what was",
+   "start_ms": 29800,
+   "end_ms": 30000,
+   "at": 29581
+  },
+  {
+   "delta": " the",
+   "start_ms": 30000,
+   "end_ms": 30200,
+   "at": 29617
+  },
+  {
+   "delta": " problem",
+   "start_ms": 30400,
+   "end_ms": 30600,
+   "at": 29784
+  },
+  {
+   "delta": " I",
+   "start_ms": 30600,
+   "end_ms": 30800,
+   "at": 29819
+  },
+  {
+   "delta": " mentioned a",
+   "start_ms": 31000,
+   "end_ms": 31200,
+   "at": 30220
+  },
+  {
+   "delta": " moment",
+   "start_ms": 31400,
+   "end_ms": 31600,
+   "at": 30740
+  },
+  {
+   "delta": " ago",
+   "start_ms": 31800,
+   "end_ms": 32000,
+   "at": 31138
+  }
+ ],
+ "out": [
+  {
+   "delta": " Hmm.",
+   "start_ms": 8000,
+   "end_ms": 8200,
+   "at": 8523
+  },
+  {
+   "delta": " Let",
+   "start_ms": 8800,
+   "end_ms": 9000,
+   "at": 9366
+  },
+  {
+   "delta": " me think",
+   "start_ms": 9000,
+   "end_ms": 9200,
+   "at": 9575
+  },
+  {
+   "delta": " about",
+   "start_ms": 9200,
+   "end_ms": 9400,
+   "at": 9748
+  },
+  {
+   "delta": " that",
+   "start_ms": 9400,
+   "end_ms": 9600,
+   "at": 9929
+  },
+  {
+   "delta": " for",
+   "start_ms": 9600,
+   "end_ms": 9800,
+   "at": 10147
+  },
+  {
+   "delta": " a second",
+   "start_ms": 9800,
+   "end_ms": 10000,
+   "at": 10332
+  },
+  {
+   "delta": ".",
+   "start_ms": 10000,
+   "end_ms": 10200,
+   "at": 10517
+  },
+  {
+   "delta": " You said",
+   "start_ms": 31600,
+   "end_ms": 31800,
+   "at": 30921
+  },
+  {
+   "delta": " the",
+   "start_ms": 32000,
+   "end_ms": 32200,
+   "at": 31339
+  },
+  {
+   "delta": " heating",
+   "start_ms": 32400,
+   "end_ms": 32600,
+   "at": 31720
+  },
+  {
+   "delta": " broke",
+   "start_ms": 32800,
+   "end_ms": 33000,
+   "at": 32131
+  },
+  {
+   "delta": " twice",
+   "start_ms": 33200,
+   "end_ms": 33400,
+   "at": 32556
+  },
+  {
+   "delta": " this",
+   "start_ms": 33400,
+   "end_ms": 33600,
+   "at": 32747
+  },
+  {
+   "delta": " winter.",
+   "start_ms": 33600,
+   "end_ms": 33800,
+   "at": 32931
+  }
+ ]
+}

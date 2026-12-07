@@ -1,0 +1,588 @@
+{
+ "in": [
+  {
+   "delta": " Hi",
+   "start_ms": 600,
+   "end_ms": 800,
+   "at": 1193
+  },
+  {
+   "delta": " Grandma",
+   "start_ms": 1000,
+   "end_ms": 1200,
+   "at": 1676
+  },
+  {
+   "delta": " I",
+   "start_ms": 1600,
+   "end_ms": 1800,
+   "at": 2308
+  },
+  {
+   "delta": " passed",
+   "start_ms": 2000,
+   "end_ms": 2200,
+   "at": 2709
+  },
+  {
+   "delta": " my",
+   "start_ms": 2200,
+   "end_ms": 2400,
+   "at": 2936
+  },
+  {
+   "delta": " driving",
+   "start_ms": 2600,
+   "end_ms": 2800,
+   "at": 3339
+  },
+  {
+   "delta": " test",
+   "start_ms": 3000,
+   "end_ms": 3200,
+   "at": 3690
+  },
+  {
+   "delta": " this",
+   "start_ms": 3200,
+   "end_ms": 3400,
+   "at": 3968
+  },
+  {
+   "delta": " morning.",
+   "start_ms": 3600,
+   "end_ms": 3800,
+   "at": 4289
+  },
+  {
+   "delta": " We want",
+   "start_ms": 8000,
+   "end_ms": 8200,
+   "at": 8628
+  },
+  {
+   "delta": " to",
+   "start_ms": 8200,
+   "end_ms": 8400,
+   "at": 8807
+  },
+  {
+   "delta": " visit",
+   "start_ms": 8400,
+   "end_ms": 8600,
+   "at": 9011
+  },
+  {
+   "delta": " you",
+   "start_ms": 8600,
+   "end_ms": 8800,
+   "at": 9218
+  },
+  {
+   "delta": " in",
+   "start_ms": 8800,
+   "end_ms": 9000,
+   "at": 9378
+  },
+  {
+   "delta": " July",
+   "start_ms": 9200,
+   "end_ms": 9400,
+   "at": 9927
+  },
+  {
+   "delta": " for",
+   "start_ms": 9800,
+   "end_ms": 10000,
+   "at": 10483
+  },
+  {
+   "delta": " two",
+   "start_ms": 10000,
+   "end_ms": 10200,
+   "at": 10687
+  },
+  {
+   "delta": " weeks.",
+   "start_ms": 10600,
+   "end_ms": 10800,
+   "at": 11296
+  },
+  {
+   "delta": " Can",
+   "start_ms": 14400,
+   "end_ms": 14600,
+   "at": 15030
+  },
+  {
+   "delta": " you",
+   "start_ms": 14600,
+   "end_ms": 14800,
+   "at": 15175
+  },
+  {
+   "delta": " send me",
+   "start_ms": 15000,
+   "end_ms": 15200,
+   "at": 15593
+  },
+  {
+   "delta": " your",
+   "start_ms": 15200,
+   "end_ms": 15400,
+   "at": 15777
+  },
+  {
+   "delta": " recipe",
+   "start_ms": 15800,
+   "end_ms": 16000,
+   "at": 16425
+  },
+  {
+   "delta": " for the",
+   "start_ms": 16000,
+   "end_ms": 16200,
+   "at": 16557
+  },
+  {
+   "delta": " lemon",
+   "start_ms": 16400,
+   "end_ms": 16600,
+   "at": 17120
+  },
+  {
+   "delta": " cake",
+   "start_ms": 16800,
+   "end_ms": 17000,
+   "at": 17484
+  },
+  {
+   "delta": " Hola, ab",
+   "start_ms": 24800,
+   "end_ms": 25000,
+   "at": 25418
+  },
+  {
+   "delta": "uela",
+   "start_ms": 25000,
+   "end_ms": 25200,
+   "at": 25557
+  },
+  {
+   "delta": ", Pasé",
+   "start_ms": 25800,
+   "end_ms": 26000,
+   "at": 26436
+  },
+  {
+   "delta": " mi",
+   "start_ms": 26000,
+   "end_ms": 26200,
+   "at": 26576
+  },
+  {
+   "delta": " examen de",
+   "start_ms": 26600,
+   "end_ms": 26800,
+   "at": 27286
+  },
+  {
+   "delta": " manejo",
+   "start_ms": 27000,
+   "end_ms": 27200,
+   "at": 27697
+  },
+  {
+   "delta": " esta",
+   "start_ms": 27200,
+   "end_ms": 27400,
+   "at": 27876
+  },
+  {
+   "delta": " mañana.",
+   "start_ms": 27800,
+   "end_ms": 28000,
+   "at": 28478
+  },
+  {
+   "delta": " Queremos",
+   "start_ms": 34800,
+   "end_ms": 35000,
+   "at": 35349
+  },
+  {
+   "delta": " visitarte en",
+   "start_ms": 35400,
+   "end_ms": 35600,
+   "at": 35955
+  },
+  {
+   "delta": " julio",
+   "start_ms": 36000,
+   "end_ms": 36200,
+   "at": 36603
+  },
+  {
+   "delta": " por",
+   "start_ms": 36200,
+   "end_ms": 36400,
+   "at": 36938
+  },
+  {
+   "delta": " dos",
+   "start_ms": 36400,
+   "end_ms": 36600,
+   "at": 37075
+  },
+  {
+   "delta": " semanas.",
+   "start_ms": 37000,
+   "end_ms": 37200,
+   "at": 37671
+  },
+  {
+   "delta": " ¿",
+   "start_ms": 46000,
+   "end_ms": 46200,
+   "at": 46590
+  },
+  {
+   "delta": " Puedes",
+   "start_ms": 46200,
+   "end_ms": 46400,
+   "at": 46763
+  },
+  {
+   "delta": " enviarme",
+   "start_ms": 46600,
+   "end_ms": 46800,
+   "at": 47186
+  },
+  {
+   "delta": " tu",
+   "start_ms": 46800,
+   "end_ms": 47000,
+   "at": 47365
+  },
+  {
+   "delta": " receta",
+   "start_ms": 47200,
+   "end_ms": 47400,
+   "at": 47781
+  },
+  {
+   "delta": " del",
+   "start_ms": 47400,
+   "end_ms": 47600,
+   "at": 48083
+  },
+  {
+   "delta": " pastel de",
+   "start_ms": 47800,
+   "end_ms": 48000,
+   "at": 48439
+  },
+  {
+   "delta": " limón",
+   "start_ms": 48200,
+   "end_ms": 48400,
+   "at": 48876
+  }
+ ],
+ "out": [
+  {
+   "delta": " Hola,",
+   "start_ms": 1000,
+   "end_ms": 1200,
+   "at": 1680
+  },
+  {
+   "delta": " abuela",
+   "start_ms": 1600,
+   "end_ms": 1800,
+   "at": 2311
+  },
+  {
+   "delta": ",",
+   "start_ms": 1800,
+   "end_ms": 2000,
+   "at": 2490
+  },
+  {
+   "delta": " Pasé",
+   "start_ms": 2800,
+   "end_ms": 3000,
+   "at": 3525
+  },
+  {
+   "delta": " mi",
+   "start_ms": 3400,
+   "end_ms": 3600,
+   "at": 4154
+  },
+  {
+   "delta": " examen",
+   "start_ms": 3600,
+   "end_ms": 3800,
+   "at": 4292
+  },
+  {
+   "delta": " de manejo",
+   "start_ms": 4000,
+   "end_ms": 4200,
+   "at": 4696
+  },
+  {
+   "delta": " esta",
+   "start_ms": 4400,
+   "end_ms": 4600,
+   "at": 5114
+  },
+  {
+   "delta": " mañana.",
+   "start_ms": 4600,
+   "end_ms": 4800,
+   "at": 5295
+  },
+  {
+   "delta": " Queremos",
+   "start_ms": 9400,
+   "end_ms": 9600,
+   "at": 10108
+  },
+  {
+   "delta": " visitarte",
+   "start_ms": 9600,
+   "end_ms": 9800,
+   "at": 10286
+  },
+  {
+   "delta": " en julio",
+   "start_ms": 10200,
+   "end_ms": 10400,
+   "at": 10871
+  },
+  {
+   "delta": " por",
+   "start_ms": 10800,
+   "end_ms": 11000,
+   "at": 11474
+  },
+  {
+   "delta": " dos",
+   "start_ms": 11000,
+   "end_ms": 11200,
+   "at": 11703
+  },
+  {
+   "delta": " semanas.",
+   "start_ms": 11200,
+   "end_ms": 11400,
+   "at": 11870
+  },
+  {
+   "delta": " ¿Puedes",
+   "start_ms": 16600,
+   "end_ms": 16800,
+   "at": 17278
+  },
+  {
+   "delta": " enviarme",
+   "start_ms": 16800,
+   "end_ms": 17000,
+   "at": 17491
+  },
+  {
+   "delta": " tu",
+   "start_ms": 17200,
+   "end_ms": 17400,
+   "at": 17908
+  },
+  {
+   "delta": " receta",
+   "start_ms": 17400,
+   "end_ms": 17600,
+   "at": 18080
+  },
+  {
+   "delta": " del",
+   "start_ms": 17800,
+   "end_ms": 18000,
+   "at": 18510
+  },
+  {
+   "delta": " pastel",
+   "start_ms": 18000,
+   "end_ms": 18200,
+   "at": 18680
+  },
+  {
+   "delta": " de",
+   "start_ms": 18400,
+   "end_ms": 18600,
+   "at": 19093
+  },
+  {
+   "delta": " limón?",
+   "start_ms": 18600,
+   "end_ms": 18800,
+   "at": 19297
+  },
+  {
+   "delta": " Hi",
+   "start_ms": 26400,
+   "end_ms": 26600,
+   "at": 27104
+  },
+  {
+   "delta": " Grandma,",
+   "start_ms": 26600,
+   "end_ms": 26800,
+   "at": 27288
+  },
+  {
+   "delta": " I",
+   "start_ms": 27000,
+   "end_ms": 27200,
+   "at": 27701
+  },
+  {
+   "delta": " passed",
+   "start_ms": 27200,
+   "end_ms": 27400,
+   "at": 27878
+  },
+  {
+   "delta": " my",
+   "start_ms": 27600,
+   "end_ms": 27800,
+   "at": 28303
+  },
+  {
+   "delta": " driving",
+   "start_ms": 27800,
+   "end_ms": 28000,
+   "at": 28479
+  },
+  {
+   "delta": " test",
+   "start_ms": 28200,
+   "end_ms": 28400,
+   "at": 28902
+  },
+  {
+   "delta": " this",
+   "start_ms": 28400,
+   "end_ms": 28600,
+   "at": 29109
+  },
+  {
+   "delta": " morning.",
+   "start_ms": 28600,
+   "end_ms": 28800,
+   "at": 29298
+  },
+  {
+   "delta": " We",
+   "start_ms": 36400,
+   "end_ms": 36600,
+   "at": 37076
+  },
+  {
+   "delta": " want",
+   "start_ms": 36600,
+   "end_ms": 36800,
+   "at": 37316
+  },
+  {
+   "delta": " to",
+   "start_ms": 36800,
+   "end_ms": 37000,
+   "at": 37499
+  },
+  {
+   "delta": " visit",
+   "start_ms": 37000,
+   "end_ms": 37200,
+   "at": 37672
+  },
+  {
+   "delta": " you",
+   "start_ms": 37400,
+   "end_ms": 37600,
+   "at": 38089
+  },
+  {
+   "delta": " in",
+   "start_ms": 37600,
+   "end_ms": 37800,
+   "at": 38268
+  },
+  {
+   "delta": " July",
+   "start_ms": 38200,
+   "end_ms": 38400,
+   "at": 38884
+  },
+  {
+   "delta": " for",
+   "start_ms": 38800,
+   "end_ms": 39000,
+   "at": 39491
+  },
+  {
+   "delta": " two",
+   "start_ms": 39000,
+   "end_ms": 39200,
+   "at": 39689
+  },
+  {
+   "delta": " weeks.",
+   "start_ms": 39200,
+   "end_ms": 39400,
+   "at": 39900
+  },
+  {
+   "delta": " Can you",
+   "start_ms": 47600,
+   "end_ms": 47800,
+   "at": 48294
+  },
+  {
+   "delta": " send",
+   "start_ms": 47800,
+   "end_ms": 48000,
+   "at": 48440
+  },
+  {
+   "delta": " me",
+   "start_ms": 48200,
+   "end_ms": 48400,
+   "at": 48882
+  },
+  {
+   "delta": " your",
+   "start_ms": 48400,
+   "end_ms": 48600,
+   "at": 49090
+  },
+  {
+   "delta": " lemon",
+   "start_ms": 49000,
+   "end_ms": 49200,
+   "at": 49690
+  },
+  {
+   "delta": " cake",
+   "start_ms": 49200,
+   "end_ms": 49400,
+   "at": 49908
+  },
+  {
+   "delta": " recipe?",
+   "start_ms": 49400,
+   "end_ms": 49600,
+   "at": 50057
+  }
+ ]
+}

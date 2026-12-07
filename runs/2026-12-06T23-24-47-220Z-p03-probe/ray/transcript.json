@@ -1,0 +1,59 @@
+{
+ "in": [],
+ "out": [
+  {
+   "delta": " You are",
+   "start_ms": 400,
+   "end_ms": 600,
+   "at": 1070
+  },
+  {
+   "delta": " listening",
+   "start_ms": 800,
+   "end_ms": 1000,
+   "at": 1458
+  },
+  {
+   "delta": " to",
+   "start_ms": 1200,
+   "end_ms": 1400,
+   "at": 1875
+  },
+  {
+   "delta": " the",
+   "start_ms": 1400,
+   "end_ms": 1600,
+   "at": 2070
+  },
+  {
+   "delta": " late",
+   "start_ms": 1600,
+   "end_ms": 1800,
+   "at": 2283
+  },
+  {
+   "delta": " shift.",
+   "start_ms": 1800,
+   "end_ms": 2000,
+   "at": 2456
+  },
+  {
+   "delta": " Lines",
+   "start_ms": 2800,
+   "end_ms": 3000,
+   "at": 3470
+  },
+  {
+   "delta": " are open",
+   "start_ms": 3400,
+   "end_ms": 3600,
+   "at": 4057
+  },
+  {
+   "delta": ".",
+   "start_ms": 3600,
+   "end_ms": 3800,
+   "at": 4266
+  }
+ ]
+}

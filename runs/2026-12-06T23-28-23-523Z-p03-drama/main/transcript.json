@@ -1,0 +1,246 @@
+{
+ "in": [
+  {
+   "delta": " This is",
+   "start_ms": 2400,
+   "end_ms": 2600
+  },
+  {
+   "delta": " the",
+   "start_ms": 2600,
+   "end_ms": 2800
+  },
+  {
+   "delta": " number",
+   "start_ms": 3000,
+   "end_ms": 3200
+  },
+  {
+   "delta": " nine",
+   "start_ms": 3600,
+   "end_ms": 3800
+  },
+  {
+   "delta": ",",
+   "start_ms": 3800,
+   "end_ms": 4000
+  },
+  {
+   "delta": " two",
+   "start_ms": 4000,
+   "end_ms": 4200
+  },
+  {
+   "delta": " in the",
+   "start_ms": 4200,
+   "end_ms": 4400
+  },
+  {
+   "delta": " morning",
+   "start_ms": 5000,
+   "end_ms": 5200
+  },
+  {
+   "delta": " ",
+   "start_ms": 5200,
+   "end_ms": 5400
+  },
+  {
+   "delta": ",storms",
+   "start_ms": 6000,
+   "end_ms": 6200
+  },
+  {
+   "delta": " moved",
+   "start_ms": 6400,
+   "end_ms": 6600
+  },
+  {
+   "delta": " on",
+   "start_ms": 6800,
+   "end_ms": 7000
+  },
+  {
+   "delta": ". Lines",
+   "start_ms": 7800,
+   "end_ms": 8000
+  },
+  {
+   "delta": " open",
+   "start_ms": 8400,
+   "end_ms": 8600
+  },
+  {
+   "delta": " for",
+   "start_ms": 9000,
+   "end_ms": 9200
+  },
+  {
+   "delta": " things",
+   "start_ms": 9600,
+   "end_ms": 9800
+  },
+  {
+   "delta": ", people",
+   "start_ms": 10000,
+   "end_ms": 10200
+  },
+  {
+   "delta": " lost",
+   "start_ms": 10600,
+   "end_ms": 10800
+  },
+  {
+   "delta": ". First",
+   "start_ms": 12000,
+   "end_ms": 12200
+  },
+  {
+   "delta": " caller",
+   "start_ms": 12600,
+   "end_ms": 12800
+  },
+  {
+   "delta": ",",
+   "start_ms": 12800,
+   "end_ms": 13000
+  },
+  {
+   "delta": " you're",
+   "start_ms": 13400,
+   "end_ms": 13600
+  },
+  {
+   "delta": " on",
+   "start_ms": 13600,
+   "end_ms": 13800
+  },
+  {
+   "delta": " air",
+   "start_ms": 14000,
+   "end_ms": 14200
+  }
+ ],
+ "out": [
+  {
+   "delta": " Uh,",
+   "start_ms": 14800,
+   "end_ms": 15000
+  },
+  {
+   "delta": " hi,",
+   "start_ms": 15200,
+   "end_ms": 15400
+  },
+  {
+   "delta": " uh,",
+   "start_ms": 15800,
+   "end_ms": 16000
+  },
+  {
+   "delta": " this",
+   "start_ms": 16000,
+   "end_ms": 16200
+  },
+  {
+   "delta": " is",
+   "start_ms": 16400,
+   "end_ms": 16600
+  },
+  {
+   "delta": " Lena,",
+   "start_ms": 16600,
+   "end_ms": 16800
+  },
+  {
+   "delta": " I",
+   "start_ms": 17400,
+   "end_ms": 17600
+  },
+  {
+   "delta": " drive",
+   "start_ms": 17600,
+   "end_ms": 17800
+  },
+  {
+   "delta": " the",
+   "start_ms": 18000,
+   "end_ms": 18200
+  },
+  {
+   "delta": " night",
+   "start_ms": 18200,
+   "end_ms": 18400
+  },
+  {
+   "delta": " bus,",
+   "start_ms": 18400,
+   "end_ms": 18600
+  },
+  {
+   "delta": " and",
+   "start_ms": 18800,
+   "end_ms": 19000
+  },
+  {
+   "delta": " uh",
+   "start_ms": 20000,
+   "end_ms": 20200
+  },
+  {
+   "delta": " I",
+   "start_ms": 20400,
+   "end_ms": 20600
+  },
+  {
+   "delta": " had",
+   "start_ms": 20600,
+   "end_ms": 20800
+  },
+  {
+   "delta": " an",
+   "start_ms": 21000,
+   "end_ms": 21200
+  },
+  {
+   "delta": " unusual",
+   "start_ms": 21400,
+   "end_ms": 21600
+  },
+  {
+   "delta": " passenger",
+   "start_ms": 22000,
+   "end_ms": 22200
+  },
+  {
+   "delta": " tonight.",
+   "start_ms": 22600,
+   "end_ms": 22800
+  },
+  {
+   "delta": " Small",
+   "start_ms": 23600,
+   "end_ms": 23800
+  },
+  {
+   "delta": " brown",
+   "start_ms": 24000,
+   "end_ms": 24200
+  },
+  {
+   "delta": " dog,",
+   "start_ms": 24200,
+   "end_ms": 24400
+  },
+  {
+   "delta": " red",
+   "start_ms": 24600,
+   "end_ms": 24800
+  },
+  {
+   "delta": " collar.",
+   "start_ms": 25000,
+   "end_ms": 25200
+  }
+ ]
+}

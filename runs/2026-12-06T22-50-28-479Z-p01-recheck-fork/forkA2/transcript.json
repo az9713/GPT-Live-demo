@@ -1,0 +1,246 @@
+{
+ "in": [
+  {
+   "delta": " Here",
+   "start_ms": 600,
+   "end_ms": 800,
+   "at": 1181
+  },
+  {
+   "delta": " is",
+   "start_ms": 800,
+   "end_ms": 1000,
+   "at": 1384
+  },
+  {
+   "delta": " my",
+   "start_ms": 1000,
+   "end_ms": 1200,
+   "at": 1554
+  },
+  {
+   "delta": " offer",
+   "start_ms": 1400,
+   "end_ms": 1600,
+   "at": 1941
+  },
+  {
+   "delta": ". Ninete",
+   "start_ms": 2800,
+   "end_ms": 3000,
+   "at": 3384
+  },
+  {
+   "delta": "en",
+   "start_ms": 3000,
+   "end_ms": 3200,
+   "at": 3605
+  },
+  {
+   "delta": " fifty a",
+   "start_ms": 3200,
+   "end_ms": 3400,
+   "at": 3728
+  },
+  {
+   "delta": " month",
+   "start_ms": 3600,
+   "end_ms": 3800,
+   "at": 4149
+  },
+  {
+   "delta": " and I",
+   "start_ms": 4200,
+   "end_ms": 4400,
+   "at": 4747
+  },
+  {
+   "delta": " sign",
+   "start_ms": 4600,
+   "end_ms": 4800,
+   "at": 5189
+  },
+  {
+   "delta": " for",
+   "start_ms": 4800,
+   "end_ms": 5000,
+   "at": 5405
+  },
+  {
+   "delta": " two",
+   "start_ms": 5000,
+   "end_ms": 5200,
+   "at": 5542
+  },
+  {
+   "delta": " years",
+   "start_ms": 5600,
+   "end_ms": 5800,
+   "at": 6132
+  },
+  {
+   "delta": ". Does",
+   "start_ms": 6600,
+   "end_ms": 6800,
+   "at": 7201
+  },
+  {
+   "delta": " that",
+   "start_ms": 6800,
+   "end_ms": 7000,
+   "at": 7338
+  },
+  {
+   "delta": " work",
+   "start_ms": 7200,
+   "end_ms": 7400,
+   "at": 7764
+  }
+ ],
+ "out": [
+  {
+   "delta": " Let",
+   "start_ms": 7600,
+   "end_ms": 7800,
+   "at": 8273
+  },
+  {
+   "delta": " me",
+   "start_ms": 7800,
+   "end_ms": 8000,
+   "at": 8470
+  },
+  {
+   "delta": " think",
+   "start_ms": 8000,
+   "end_ms": 8200,
+   "at": 8675
+  },
+  {
+   "delta": " that",
+   "start_ms": 8200,
+   "end_ms": 8400,
+   "at": 8910
+  },
+  {
+   "delta": " through",
+   "start_ms": 8400,
+   "end_ms": 8600,
+   "at": 9052
+  },
+  {
+   "delta": ".",
+   "start_ms": 8600,
+   "end_ms": 8800,
+   "at": 9236
+  },
+  {
+   "delta": " It's",
+   "start_ms": 11200,
+   "end_ms": 11400,
+   "at": 11861
+  },
+  {
+   "delta": " closer,",
+   "start_ms": 11400,
+   "end_ms": 11600,
+   "at": 12042
+  },
+  {
+   "delta": " but",
+   "start_ms": 12200,
+   "end_ms": 12400,
+   "at": 12842
+  },
+  {
+   "delta": " I can't",
+   "start_ms": 12600,
+   "end_ms": 12800,
+   "at": 13266
+  },
+  {
+   "delta": " do",
+   "start_ms": 12800,
+   "end_ms": 13000,
+   "at": 13488
+  },
+  {
+   "delta": " nineteen",
+   "start_ms": 13000,
+   "end_ms": 13200,
+   "at": 13625
+  },
+  {
+   "delta": " fifty.",
+   "start_ms": 13400,
+   "end_ms": 13600,
+   "at": 14047
+  },
+  {
+   "delta": " I could",
+   "start_ms": 14800,
+   "end_ms": 15000,
+   "at": 15463
+  },
+  {
+   "delta": " offer",
+   "start_ms": 15000,
+   "end_ms": 15200,
+   "at": 15666
+  },
+  {
+   "delta": " two",
+   "start_ms": 15600,
+   "end_ms": 15800,
+   "at": 16257
+  },
+  {
+   "delta": " thousand",
+   "start_ms": 15800,
+   "end_ms": 16000,
+   "at": 16458
+  },
+  {
+   "delta": " fifty",
+   "start_ms": 16200,
+   "end_ms": 16400,
+   "at": 16849
+  },
+  {
+   "delta": " a",
+   "start_ms": 16600,
+   "end_ms": 16800,
+   "at": 17270
+  },
+  {
+   "delta": " month",
+   "start_ms": 16800,
+   "end_ms": 17000,
+   "at": 17445
+  },
+  {
+   "delta": " with",
+   "start_ms": 17200,
+   "end_ms": 17400,
+   "at": 17855
+  },
+  {
+   "delta": " a",
+   "start_ms": 17400,
+   "end_ms": 17600,
+   "at": 18064
+  },
+  {
+   "delta": " two-year",
+   "start_ms": 17600,
+   "end_ms": 17800,
+   "at": 18254
+  },
+  {
+   "delta": " lease.",
+   "start_ms": 18400,
+   "end_ms": 18600,
+   "at": 19046
+  }
+ ]
+}

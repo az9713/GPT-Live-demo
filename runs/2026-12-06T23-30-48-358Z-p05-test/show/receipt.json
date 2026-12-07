@@ -1,0 +1,14 @@
+{
+  "run": "2026-12-06T23-30-48-358Z-p05-test/show",
+  "session_id": "live_u7_EsFyqp3oN7GlK10PTRq8mURwJoZDL4Si",
+  "model": "gpt-live-1.1",
+  "transport": "websocket",
+  "billed_seconds": 99,
+  "extra_usd": 0,
+  "close_reason": "close_requested",
+  "recording": "recording.wav (9561644 bytes)",
+  "transcript": "USER: Sorry ,what was the number of buses How many volunteers run the seed exchange  I will ask the council to add charging bays at the Pier Depot. || MODEL: Good morning. Quick note: all three stories today are synthesized samples, not real news. So, story 1, \"Route 9 Goes Electric.\" The city is shifting Route 9 to electric buses, swapping out 42 diesel coaches with most funding from a regional climate grant. A two-year trial elsewhere cut Mm-hmm. 42 diesel buses are being replaced. The first new buses arrive in March 2027, with the full fleet by the end of 2028. The tricky part is power. The Pier Depot can't charge everyone yet, and drivers are pressing for more charging bays. Riders keep their 20-minute night service and the transit office promises monthly reliability numbers. Mm-hmm. 86 volunteers run the seed exchange. Which brings us to the next piece: \"The Library That Lends Seeds.\" A Hill Street branch is lending seed packets like books. First season, they shared 1,250 packets with 430 households, run by 86 volunteers, mostly retired gardeners. Borrowers are asked to return seeds from their harvest. We're almost out of time, so here's the question: What will you do with this? Nice. Thanks for listening, and have a great walk.",
+  "notes": "p05 test: briefing radio on 3 synthesized sample articles",
+  "cost_usd": 0.0825,
+  "rate": "$0.05/min active, billed per second"
+}

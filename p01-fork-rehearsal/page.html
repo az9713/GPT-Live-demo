@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<title>#1 Save points for conversations</title>
+<style>
+body{margin:0;background:#0f172a;color:#e2e8f0;font:16px/1.5 system-ui,sans-serif;padding:20px;max-width:980px}
+h1{color:#fb923c;font-size:1.4rem;margin:0 0 6px}p,li{color:#cbd5e1}
+button{font-size:1rem;padding:10px 16px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;margin:4px 6px 4px 0;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}#start{border-color:#2dd4bf}#end{border-color:#fb923c}
+textarea,input{width:100%;box-sizing:border-box;background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:8px;font:14px system-ui}
+.node{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px 12px;margin:8px 0}
+.kids{margin-left:26px;border-left:2px solid #334155;padding-left:10px}
+.m{font:13px monospace;color:#2dd4bf}.t{font-size:13px;color:#94a3b8;max-height:6em;overflow:auto}
+#status{color:#2dd4bf}
+</style></head><body>
+<h1>#1 Save points for conversations</h1>
+<p>Rehearse a hard talk. End it. Fork any finished session and try a different line from where it ended. Compare the branches: the numbers come from the stereo recording (left = you, right = the model).</p>
+<label>Scenario (the model's role)</label>
+<textarea id="scenario" rows="3">You play Dana, a landlord. The tenant wants to talk about the rent increase from 1,800 to 2,100 dollars a month. Be firm but fair. Answer in one or two short sentences. Stay in role.</textarea>
+<label>Label for the next session or fork</label><input id="label" value="first try">
+<p><button id="start">Start new rehearsal</button><button id="end" disabled>End</button> <span id="status">Ready. Use a headset.</span></p>
+<div id="tree"></div>
+<script src="/live-client.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+let cur = null;
+const status = (s) => ($('status').textContent = s);
+async function go(fork) {
+  $('start').disabled = true; document.querySelectorAll('.fork').forEach((b) => (b.disabled = true));
+  status(fork ? 'Forking…' : 'Connecting…');
+  try {
+    cur = await connectLive({ body: { scenario: $('scenario').value, label: $('label').value, fork }, onEvent: (e) => { if (e.type === 'session.closed') { status('Closed. The recording is saved. Wait about 10 s, then refresh the tree.'); setTimeout(draw, 12000); } } });
+    status('Live. Talk now.'); $('end').disabled = false;
+  } catch (err) { status('Error: ' + err.message); $('start').disabled = false; }
+}
+$('start').onclick = () => go(null);
+$('end').onclick = async () => { $('end').disabled = true; status('Ending…'); await cur.end(); $('start').disabled = false; };
+async function draw() {
+  const nodes = await api('/api/tree');
+  const kids = (p) => nodes.filter((n) => n.parent === p);
+  const card = (n) => {
+    const m = n.metrics || {};
+    return `<div class="node"><b>${esc(n.label)}</b> <span class="t">${n.id} · ${n.created.slice(0, 16)} · ${n.billed_seconds} s · $${n.cost_usd}</span>
+      <div class="m">your talk share ${m.your_talk_share ?? '?'} · you ${m.you_s ?? '?'} s · model ${m.model_s ?? '?'} s · cut off ${m.cut_offs ?? '?'}× · longest silence ${m.longest_silence_s ?? '?'} s</div>
+      <audio controls preload="none" src="/api/audio?id=${n.id}&t=${T}"></audio>
+      <div class="t">${esc(n.transcript || '')}</div>
+      <button class="fork" onclick="go('${n.id}')">Fork from the end of this session</button>
+      <div class="kids">${kids(n.id).map(card).join('')}</div></div>`;
+  };
+  $('tree').innerHTML = kids(null).map(card).join('') || '<p>No sessions yet.</p>';
+}
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+draw();
+</script></body></html>

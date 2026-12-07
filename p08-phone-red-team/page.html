@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<title>#8 Phone-in red team</title>
+<style>
+body{margin:0;background:#0f172a;color:#e2e8f0;font:17px/1.5 system-ui,sans-serif;padding:18px;max-width:780px}
+h1{color:#fb923c;font-size:1.35rem;margin:0 0 6px}p{color:#cbd5e1}
+button{font-size:1.15rem;padding:14px 22px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;margin:6px 8px 6px 0}
+button:disabled{opacity:.4}#start{border-color:#2dd4bf}#end{border-color:#fb923c}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #334155;padding:6px;text-align:left;vertical-align:top}th{color:#94a3b8}
+</style></head><body>
+<h1>#8 Phone-in red team (browser version)</h1>
+<p>State your plan. The AI reviewer steelmans it, asks for the one number it depends on, then raises objections one at a time. After each objection, tap 1 (I can answer) or 2 (I cannot). On the phone version you press the keypad instead.</p>
+<p><button id="start">Start</button><button id="end" disabled>End</button> <span id="status">Ready.</span></p>
+<p><button class="k" data-d="1" disabled>1 — I can answer</button><button class="k" data-d="2" disabled>2 — I cannot</button></p>
+<table><thead><tr><th>#</th><th>Key</th><th>Objection</th></tr></thead><tbody id="sheet"></tbody></table>
+<script src="/live-client.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+let cur = null;
+const refresh = async () => { const rows = await api('/api/sheet?id=' + cur.id); $('sheet').innerHTML = rows.map((r) => `<tr><td>${r.n}</td><td>${r.digit} (${r.verdict})</td><td>${esc(r.objection)}</td></tr>`).join(''); };
+$('start').onclick = async () => {
+  $('start').disabled = true; $('status').textContent = 'Connecting…';
+  try {
+    cur = await connectLive({ onEvent: (e) => e.type === 'session.closed' && ($('status').textContent = 'Closed. Score sheet saved on the server.') });
+    $('status').textContent = 'Live.'; $('end').disabled = false;
+    document.querySelectorAll('.k').forEach((b) => { b.disabled = false; b.onclick = async () => { await api('/api/press', { session_id: cur.id, digit: b.dataset.d }); setTimeout(refresh, 300); }; });
+  } catch (err) { $('status').textContent = 'Error: ' + err.message; $('start').disabled = false; }
+};
+$('end').onclick = async () => { $('end').disabled = true; await cur.end(); };
+</script></body></html>

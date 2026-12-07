@@ -1,0 +1,65 @@
+{
+ "in": [],
+ "out": [
+  {
+   "delta": " Hi",
+   "start_ms": 400,
+   "end_ms": 600,
+   "at": 1075
+  },
+  {
+   "delta": " Ray,",
+   "start_ms": 600,
+   "end_ms": 800,
+   "at": 1274
+  },
+  {
+   "delta": " it",
+   "start_ms": 1000,
+   "end_ms": 1200,
+   "at": 1655
+  },
+  {
+   "delta": " is",
+   "start_ms": 1400,
+   "end_ms": 1600,
+   "at": 2111
+  },
+  {
+   "delta": " Lena,",
+   "start_ms": 1600,
+   "end_ms": 1800,
+   "at": 2254
+  },
+  {
+   "delta": " I",
+   "start_ms": 2000,
+   "end_ms": 2200,
+   "at": 2669
+  },
+  {
+   "delta": " drive",
+   "start_ms": 2200,
+   "end_ms": 2400,
+   "at": 2872
+  },
+  {
+   "delta": " the",
+   "start_ms": 2600,
+   "end_ms": 2800,
+   "at": 3267
+  },
+  {
+   "delta": " night",
+   "start_ms": 2800,
+   "end_ms": 3000,
+   "at": 3495
+  },
+  {
+   "delta": " bus.",
+   "start_ms": 3000,
+   "end_ms": 3200,
+   "at": 3661
+  }
+ ]
+}

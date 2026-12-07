@@ -1,0 +1,14 @@
+{
+  "run": "2026-12-06T22-52-34-355Z-p06-probe/game",
+  "session_id": "live_u7_EsFNsp3oMpt9CTVCVeztGmBhJj9gTF5t",
+  "model": "gpt-live-1.1",
+  "transport": "websocket",
+  "billed_seconds": 37,
+  "extra_usd": 0,
+  "close_reason": "close_requested",
+  "recording": "recording.wav (3628844 bytes)",
+  "transcript": "USER: Where were you between nine and ten tonight Who knows the code for the alarm panel || MODEL: Let me check that. I was on a phone call with the insurance company from 21 to 21:30. It's on my phone log. Well, okay, only staff know the code. Me and the night guard, Owen.",
+  "notes": "p06 probe; engine verdict null",
+  "cost_usd": 0.0308,
+  "rate": "$0.05/min active, billed per second"
+}

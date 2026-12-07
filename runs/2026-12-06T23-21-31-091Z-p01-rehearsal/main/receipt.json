@@ -1,0 +1,14 @@
+{
+  "run": "2026-12-06T23-21-31-091Z-p01-rehearsal/main",
+  "session_id": "live_u7_EsFprp3oM9FMcBTlvnwzSHXAgx1j6c89",
+  "model": "gpt-live-1.1",
+  "transport": "webrtc (browser) + sideband",
+  "billed_seconds": 16,
+  "extra_usd": 0,
+  "close_reason": "close_requested",
+  "recording": "recording.wav (1593644 bytes)",
+  "transcript": "USER: Could we meet in the middle at 1950? || MODEL: I hear you, but 2100 reflects current market and the increased costs on my side.",
+  "notes": "p01-rehearsal",
+  "cost_usd": 0.0133,
+  "rate": "$0.05/min active, billed per second"
+}

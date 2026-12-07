@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<title>#4 Voice cockpit for Claude Code</title>
+<style>
+body{margin:0;background:#0f172a;color:#e2e8f0;font:16px/1.5 system-ui,sans-serif;padding:20px;max-width:900px}
+h1{color:#fb923c;font-size:1.4rem;margin:0 0 6px}p,li{color:#cbd5e1}
+button{font-size:1rem;padding:10px 16px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;margin:4px 6px 4px 0;cursor:pointer}
+button:disabled{opacity:.4}#start{border-color:#2dd4bf}#end{border-color:#fb923c}
+.box{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.job{border-bottom:1px solid #334155;padding:6px 0}.k{color:#2dd4bf;font:12px monospace}
+</style></head><body>
+<h1>#4 Voice cockpit for Claude Code</h1>
+<p>Speak a request. GPT-Live hands it to Claude Code, which works only inside <code>cockpit-sandbox</code>: no shell, no web, no files outside that folder. Say "stop" to kill a running job.</p>
+<p>Try: "Create a file called ideas dot t x t with three ideas for a picnic." · "What files are in the folder?" · "Write ten short poems, each in its own file" then "Stop."</p>
+<p><button id="start">Start</button><button id="end" disabled>End</button> <span id="status">Ready. Use a headset.</span></p>
+<div class="box"><b>Job log</b> (the judge: your words, exit code, time, files changed)<div id="jobs"></div></div>
+<div class="box"><b>Voice</b><div id="said"></div></div>
+<script src="/live-client.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+let cur = null, timer = null;
+$('start').onclick = async () => {
+  $('start').disabled = true; $('status').textContent = 'Connecting…';
+  try {
+    cur = await connectLive({ onEvent: (e) => {
+      if (e.type === 'session.output_transcript.delta') $('said').textContent += e.delta;
+      if (e.type === 'session.closed') { $('status').textContent = 'Closed. Receipt saved on the server.'; clearInterval(timer); }
+    } });
+    $('status').textContent = 'Live. Speak a request.'; $('end').disabled = false;
+    timer = setInterval(poll, 1500);
+  } catch (err) { $('status').textContent = 'Error: ' + err.message; $('start').disabled = false; }
+};
+$('end').onclick = async () => { $('end').disabled = true; await cur.end(); clearInterval(timer); poll(); };
+const esc = (s) => String(s ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+async function poll() {
+  const j = await api('/api/jobs?id=' + cur.id);
+  $('jobs').innerHTML = j.jobs.map((x) => `<div class="job">"${esc(x.words)}"<br><span class="k">exit ${x.exit} · ${Math.round(x.ms / 1000)} s · ${x.stopped ? 'STOPPED · ' : ''}changed: ${esc((x.changed || []).join(', ') || 'none')}</span><br>${esc(x.result)}</div>`).join('') || 'No finished job yet.';
+}
+</script></body></html>

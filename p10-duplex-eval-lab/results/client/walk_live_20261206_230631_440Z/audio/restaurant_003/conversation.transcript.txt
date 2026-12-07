@@ -1,0 +1,11 @@
+USER 440..6680ms: Book a table for Maya on August 7—sorry, August 6—at 7 p.m. for two.
+DELEGATION 7800ms: target=client
+TOOL 8160ms: name=create_reservation status=in_progress
+TOOL 8320ms: name=create_reservation status=completed arguments={"date":"2026-08-06","guest_name":"Maya","party_size":2,"seating":"","time":"19:00"}
+BACKEND 8320ms: target=responses status=completed
+TOOL 8340ms: name=create_reservation status=called arguments={"date":"2026-08-06","guest_name":"Maya","party_size":2,"time":"19:00"}
+TOOL 8340ms: name=create_reservation status=completed arguments={"date":"2026-08-06","guest_name":"Maya","party_size":2,"time":"19:00"} result={"cancelled":false,"date":"2026-08-06","guest_name":"Maya","ok":true,"party_size":2,"reservation_created":true,"reservation_id":"R-001","time":"19:00"}
+ASSISTANT 8920..18960ms: Sure, checking August 6th. You’re all set — a table for two for Maya on August 6th at 7 p.m. Your confirmation is R dash zero zero one.
+BACKEND 9040ms: target=responses status=completed result="Your table for two is booked for Maya on August 6 at 7:00 p.m. Confirmation: R-001."
+BACKEND 9040ms: target=responses status=completed
+BACKEND 9040ms: target=client status=completed result="Your table for two is booked for Maya on August 6 at 7:00 p.m. Confirmation: R-001."

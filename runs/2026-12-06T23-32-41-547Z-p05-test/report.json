@@ -1,0 +1,31 @@
+{
+ "quotes": [
+  {
+   "asked": "Sorry, what was the number of buses",
+   "file": "transcripts/route9-buses_transcript.txt",
+   "line": 4,
+   "text": "The plan covers 42 buses and costs 18.4 million dollars, of which 11 million comes from a regional climate grant."
+  },
+  {
+   "asked": "How many volunteers run the seed exchange",
+   "file": "transcripts/seed-exchange_transcript.txt",
+   "line": 5,
+   "text": "The project runs on 86 volunteers, most of them retired gardeners from the neighborhood."
+  }
+ ],
+ "spoken": [
+  {
+   "q": "Sorry, what was the number of buses?",
+   "said": "largely funded Mhm. Sure, the exact line is, \"The plan covers 42 buses and costs 18.4 million dollars, of which 11 million comes from a regional climate grant.\" And here's a little more. The transit office says",
+   "has_number": true
+  },
+  {
+   "q": "How many volunteers run the seed exchange?",
+   "said": "Sure, hang on. The exact line is, \"The project runs on 86 volunteers, most of them retired gardeners from the neighborhood.\" And I'll continue with that bus story in just a sec. First buses come in March 2027,",
+   "has_number": true
+  }
+ ],
+ "notes": [
+  "I will ask the council to add charging bays at the pier depot."
+ ]
+}

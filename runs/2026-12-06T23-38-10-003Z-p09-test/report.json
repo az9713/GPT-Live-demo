@@ -1,0 +1,57 @@
+{
+ "rows": [
+  {
+   "en": "Hi Grandma, I passed my driving test this morning.",
+   "es": "Hola, abuela, Pasé mi examen de manejo esta mañana.",
+   "is_spanish": true,
+   "back": "Hi Grandma, I passed my driving test this morning.",
+   "round_trip_overlap": 1
+  },
+  {
+   "en": "We want to visit you in July, for two weeks.",
+   "es": "Queremos visitarte en julio por dos semanas.",
+   "is_spanish": true,
+   "back": "We want to visit you in July for two weeks.",
+   "round_trip_overlap": 1
+  },
+  {
+   "en": "Can you send me your recipe for the lemon cake?",
+   "es": "¿Puedes enviarme tu receta del pastel de limón?",
+   "is_spanish": true,
+   "back": "Can you send me your lemon cake recipe?",
+   "round_trip_overlap": 1
+  }
+ ],
+ "lag": [
+  {
+   "user_end_ms": 3280,
+   "start_lag_ms": -2200,
+   "end_lag_ms": 2060
+  },
+  {
+   "user_end_ms": 10220,
+   "start_lag_ms": -700,
+   "end_lag_ms": 1760
+  },
+  {
+   "user_end_ms": 16320,
+   "start_lag_ms": 420,
+   "end_lag_ms": 2820
+  },
+  {
+   "user_end_ms": 27340,
+   "start_lag_ms": -680,
+   "end_lag_ms": 1800
+  },
+  {
+   "user_end_ms": 36620,
+   "start_lag_ms": 80,
+   "end_lag_ms": 3320
+  },
+  {
+   "user_end_ms": 47940,
+   "start_lag_ms": -120,
+   "end_lag_ms": 2260
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "run": "2026-12-06T23-10-35-457Z-p10-client/restaurant_005_echo",
+  "session_id": "see harness events",
+  "model": "gpt-live-1.1",
+  "transport": "websocket (cookbook WALK harness)",
+  "billed_seconds": 22,
+  "extra_usd": 0.001607,
+  "recording": "walk_live_20261206_230631_440Z/audio/restaurant_005_echo",
+  "transcript": "",
+  "notes": "p10 client; status passed; billed from session.closed; judge-model tokens not counted",
+  "cost_usd": 0.0199,
+  "rate": "$0.05/min active, billed per second"
+}

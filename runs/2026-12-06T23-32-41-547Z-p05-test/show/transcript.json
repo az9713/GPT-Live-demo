@@ -1,0 +1,1164 @@
+{
+ "in": [
+  {
+   "delta": " Sorry",
+   "start_ms": 16800,
+   "end_ms": 17000,
+   "at": 17424
+  },
+  {
+   "delta": ", what was",
+   "start_ms": 17600,
+   "end_ms": 17800,
+   "at": 18261
+  },
+  {
+   "delta": " the",
+   "start_ms": 17800,
+   "end_ms": 18000,
+   "at": 18450
+  },
+  {
+   "delta": " number of",
+   "start_ms": 18200,
+   "end_ms": 18400,
+   "at": 18744
+  },
+  {
+   "delta": " buses",
+   "start_ms": 18800,
+   "end_ms": 19000,
+   "at": 19355
+  },
+  {
+   "delta": " How",
+   "start_ms": 41000,
+   "end_ms": 41200,
+   "at": 41580
+  },
+  {
+   "delta": " many",
+   "start_ms": 41200,
+   "end_ms": 41400,
+   "at": 41750
+  },
+  {
+   "delta": " volunteers",
+   "start_ms": 42000,
+   "end_ms": 42200,
+   "at": 42548
+  },
+  {
+   "delta": " run",
+   "start_ms": 42200,
+   "end_ms": 42400,
+   "at": 42760
+  },
+  {
+   "delta": " the",
+   "start_ms": 42400,
+   "end_ms": 42600,
+   "at": 42988
+  },
+  {
+   "delta": " seed",
+   "start_ms": 42600,
+   "end_ms": 42800,
+   "at": 43123
+  },
+  {
+   "delta": " exchange",
+   "start_ms": 43400,
+   "end_ms": 43600,
+   "at": 43924
+  },
+  {
+   "delta": " I will",
+   "start_ms": 80400,
+   "end_ms": 80600,
+   "at": 80917
+  },
+  {
+   "delta": " ask",
+   "start_ms": 80800,
+   "end_ms": 81000,
+   "at": 81345
+  },
+  {
+   "delta": " the",
+   "start_ms": 81000,
+   "end_ms": 81200,
+   "at": 81524
+  },
+  {
+   "delta": " council",
+   "start_ms": 81400,
+   "end_ms": 81600,
+   "at": 81911
+  },
+  {
+   "delta": " to",
+   "start_ms": 81600,
+   "end_ms": 81800,
+   "at": 82180
+  },
+  {
+   "delta": " add",
+   "start_ms": 81800,
+   "end_ms": 82000,
+   "at": 82315
+  },
+  {
+   "delta": " charging",
+   "start_ms": 82200,
+   "end_ms": 82400,
+   "at": 82649
+  },
+  {
+   "delta": " bays",
+   "start_ms": 82600,
+   "end_ms": 82800,
+   "at": 83086
+  },
+  {
+   "delta": " at the",
+   "start_ms": 82800,
+   "end_ms": 83000,
+   "at": 83281
+  },
+  {
+   "delta": " pier",
+   "start_ms": 83000,
+   "end_ms": 83200,
+   "at": 83453
+  },
+  {
+   "delta": " depot",
+   "start_ms": 83600,
+   "end_ms": 83800,
+   "at": 84189
+  },
+  {
+   "delta": ".",
+   "start_ms": 83800,
+   "end_ms": 84000,
+   "at": 84325
+  }
+ ],
+ "out": [
+  {
+   "delta": " Good morning",
+   "start_ms": 0,
+   "end_ms": 200,
+   "at": 663
+  },
+  {
+   "delta": "!",
+   "start_ms": 200,
+   "end_ms": 400,
+   "at": 835
+  },
+  {
+   "delta": " Quick",
+   "start_ms": 1000,
+   "end_ms": 1200,
+   "at": 1641
+  },
+  {
+   "delta": " note:",
+   "start_ms": 1400,
+   "end_ms": 1600,
+   "at": 2029
+  },
+  {
+   "delta": " all",
+   "start_ms": 2000,
+   "end_ms": 2200,
+   "at": 2612
+  },
+  {
+   "delta": " stories",
+   "start_ms": 2400,
+   "end_ms": 2600,
+   "at": 3082
+  },
+  {
+   "delta": " today",
+   "start_ms": 2600,
+   "end_ms": 2800,
+   "at": 3269
+  },
+  {
+   "delta": " are",
+   "start_ms": 3000,
+   "end_ms": 3200,
+   "at": 3639
+  },
+  {
+   "delta": " synthesized",
+   "start_ms": 3200,
+   "end_ms": 3400,
+   "at": 3840
+  },
+  {
+   "delta": " samples,",
+   "start_ms": 3800,
+   "end_ms": 4000,
+   "at": 4474
+  },
+  {
+   "delta": " not",
+   "start_ms": 4400,
+   "end_ms": 4600,
+   "at": 5021
+  },
+  {
+   "delta": " real",
+   "start_ms": 4800,
+   "end_ms": 5000,
+   "at": 5428
+  },
+  {
+   "delta": " news,",
+   "start_ms": 5000,
+   "end_ms": 5200,
+   "at": 5617
+  },
+  {
+   "delta": " and",
+   "start_ms": 5600,
+   "end_ms": 5800,
+   "at": 6219
+  },
+  {
+   "delta": " here's",
+   "start_ms": 6000,
+   "end_ms": 6200,
+   "at": 6674
+  },
+  {
+   "delta": " story",
+   "start_ms": 6400,
+   "end_ms": 6600,
+   "at": 7050
+  },
+  {
+   "delta": " one:",
+   "start_ms": 6600,
+   "end_ms": 6800,
+   "at": 7244
+  },
+  {
+   "delta": " Route",
+   "start_ms": 7400,
+   "end_ms": 7600,
+   "at": 8016
+  },
+  {
+   "delta": " 9",
+   "start_ms": 7800,
+   "end_ms": 8000,
+   "at": 8448
+  },
+  {
+   "delta": " Goes",
+   "start_ms": 8000,
+   "end_ms": 8200,
+   "at": 8627
+  },
+  {
+   "delta": " Electric.",
+   "start_ms": 8400,
+   "end_ms": 8600,
+   "at": 9032
+  },
+  {
+   "delta": " The city",
+   "start_ms": 9800,
+   "end_ms": 10000,
+   "at": 10432
+  },
+  {
+   "delta": " council",
+   "start_ms": 10000,
+   "end_ms": 10200,
+   "at": 10640
+  },
+  {
+   "delta": " voted",
+   "start_ms": 10400,
+   "end_ms": 10600,
+   "at": 11045
+  },
+  {
+   "delta": " to",
+   "start_ms": 10600,
+   "end_ms": 10800,
+   "at": 11249
+  },
+  {
+   "delta": " turn",
+   "start_ms": 10800,
+   "end_ms": 11000,
+   "at": 11459
+  },
+  {
+   "delta": " Route",
+   "start_ms": 11000,
+   "end_ms": 11200,
+   "at": 11631
+  },
+  {
+   "delta": " 9",
+   "start_ms": 11400,
+   "end_ms": 11600,
+   "at": 12027
+  },
+  {
+   "delta": " fully",
+   "start_ms": 11800,
+   "end_ms": 12000,
+   "at": 12425
+  },
+  {
+   "delta": " electric,",
+   "start_ms": 12200,
+   "end_ms": 12400,
+   "at": 12841
+  },
+  {
+   "delta": " replacing",
+   "start_ms": 13000,
+   "end_ms": 13200,
+   "at": 13622
+  },
+  {
+   "delta": " ",
+   "start_ms": 13400,
+   "end_ms": 13600,
+   "at": 14040
+  },
+  {
+   "delta": "42",
+   "start_ms": 13600,
+   "end_ms": 13800,
+   "at": 14245
+  },
+  {
+   "delta": " diesel",
+   "start_ms": 14400,
+   "end_ms": 14600,
+   "at": 15084
+  },
+  {
+   "delta": " buses,",
+   "start_ms": 14800,
+   "end_ms": 15000,
+   "at": 15444
+  },
+  {
+   "delta": " largely",
+   "start_ms": 15600,
+   "end_ms": 15800,
+   "at": 16260
+  },
+  {
+   "delta": " funded",
+   "start_ms": 16000,
+   "end_ms": 16200,
+   "at": 16618
+  },
+  {
+   "delta": " Mhm",
+   "start_ms": 17600,
+   "end_ms": 17800,
+   "at": 18261
+  },
+  {
+   "delta": ".",
+   "start_ms": 17800,
+   "end_ms": 18000,
+   "at": 18451
+  },
+  {
+   "delta": " Sure,",
+   "start_ms": 19200,
+   "end_ms": 19400,
+   "at": 19892
+  },
+  {
+   "delta": " the",
+   "start_ms": 19600,
+   "end_ms": 19800,
+   "at": 20255
+  },
+  {
+   "delta": " exact",
+   "start_ms": 19800,
+   "end_ms": 20000,
+   "at": 20451
+  },
+  {
+   "delta": " line",
+   "start_ms": 20400,
+   "end_ms": 20600,
+   "at": 21056
+  },
+  {
+   "delta": " is,",
+   "start_ms": 20600,
+   "end_ms": 20800,
+   "at": 21209
+  },
+  {
+   "delta": " \"The",
+   "start_ms": 21400,
+   "end_ms": 21600,
+   "at": 22033
+  },
+  {
+   "delta": " plan",
+   "start_ms": 21600,
+   "end_ms": 21800,
+   "at": 22253
+  },
+  {
+   "delta": " covers",
+   "start_ms": 21800,
+   "end_ms": 22000,
+   "at": 22441
+  },
+  {
+   "delta": " ",
+   "start_ms": 22200,
+   "end_ms": 22400,
+   "at": 22840
+  },
+  {
+   "delta": "42",
+   "start_ms": 22400,
+   "end_ms": 22600,
+   "at": 23018
+  },
+  {
+   "delta": " buses",
+   "start_ms": 23000,
+   "end_ms": 23200,
+   "at": 23612
+  },
+  {
+   "delta": " and",
+   "start_ms": 23400,
+   "end_ms": 23600,
+   "at": 24046
+  },
+  {
+   "delta": " costs",
+   "start_ms": 23600,
+   "end_ms": 23800,
+   "at": 24215
+  },
+  {
+   "delta": " 18",
+   "start_ms": 24000,
+   "end_ms": 24200,
+   "at": 24622
+  },
+  {
+   "delta": ".4",
+   "start_ms": 24200,
+   "end_ms": 24400,
+   "at": 24828
+  },
+  {
+   "delta": " million",
+   "start_ms": 25000,
+   "end_ms": 25200,
+   "at": 25634
+  },
+  {
+   "delta": " dollars,",
+   "start_ms": 25400,
+   "end_ms": 25600,
+   "at": 26028
+  },
+  {
+   "delta": " of",
+   "start_ms": 26200,
+   "end_ms": 26400,
+   "at": 26868
+  },
+  {
+   "delta": " which",
+   "start_ms": 26400,
+   "end_ms": 26600,
+   "at": 27050
+  },
+  {
+   "delta": " ",
+   "start_ms": 26600,
+   "end_ms": 26800,
+   "at": 27249
+  },
+  {
+   "delta": "11",
+   "start_ms": 26800,
+   "end_ms": 27000,
+   "at": 27411
+  },
+  {
+   "delta": " million",
+   "start_ms": 27200,
+   "end_ms": 27400,
+   "at": 27831
+  },
+  {
+   "delta": " comes",
+   "start_ms": 27600,
+   "end_ms": 27800,
+   "at": 28240
+  },
+  {
+   "delta": " from",
+   "start_ms": 28000,
+   "end_ms": 28200,
+   "at": 28659
+  },
+  {
+   "delta": " a",
+   "start_ms": 28200,
+   "end_ms": 28400,
+   "at": 28882
+  },
+  {
+   "delta": " regional",
+   "start_ms": 28400,
+   "end_ms": 28600,
+   "at": 29025
+  },
+  {
+   "delta": " climate",
+   "start_ms": 28800,
+   "end_ms": 29000,
+   "at": 29422
+  },
+  {
+   "delta": " grant.\"",
+   "start_ms": 29200,
+   "end_ms": 29400,
+   "at": 29839
+  },
+  {
+   "delta": " And",
+   "start_ms": 30600,
+   "end_ms": 30800,
+   "at": 31235
+  },
+  {
+   "delta": " here's",
+   "start_ms": 30800,
+   "end_ms": 31000,
+   "at": 31442
+  },
+  {
+   "delta": " a little",
+   "start_ms": 31200,
+   "end_ms": 31400,
+   "at": 31864
+  },
+  {
+   "delta": " more.",
+   "start_ms": 31400,
+   "end_ms": 31600,
+   "at": 32043
+  },
+  {
+   "delta": " The",
+   "start_ms": 32200,
+   "end_ms": 32400,
+   "at": 32850
+  },
+  {
+   "delta": " transit",
+   "start_ms": 32400,
+   "end_ms": 32600,
+   "at": 33047
+  },
+  {
+   "delta": " office",
+   "start_ms": 32800,
+   "end_ms": 33000,
+   "at": 33423
+  },
+  {
+   "delta": " says",
+   "start_ms": 33400,
+   "end_ms": 33600,
+   "at": 34032
+  },
+  {
+   "delta": " a",
+   "start_ms": 34000,
+   "end_ms": 34200,
+   "at": 34624
+  },
+  {
+   "delta": " two-year",
+   "start_ms": 34200,
+   "end_ms": 34400,
+   "at": 34828
+  },
+  {
+   "delta": " trial",
+   "start_ms": 34600,
+   "end_ms": 34800,
+   "at": 35228
+  },
+  {
+   "delta": " on",
+   "start_ms": 35000,
+   "end_ms": 35200,
+   "at": 35676
+  },
+  {
+   "delta": " another",
+   "start_ms": 35200,
+   "end_ms": 35400,
+   "at": 35864
+  },
+  {
+   "delta": " route",
+   "start_ms": 35600,
+   "end_ms": 35800,
+   "at": 36235
+  },
+  {
+   "delta": " cut",
+   "start_ms": 36000,
+   "end_ms": 36200,
+   "at": 36648
+  },
+  {
+   "delta": " maintenance",
+   "start_ms": 36200,
+   "end_ms": 36400,
+   "at": 36834
+  },
+  {
+   "delta": " about",
+   "start_ms": 36800,
+   "end_ms": 37000,
+   "at": 37442
+  },
+  {
+   "delta": " a",
+   "start_ms": 37000,
+   "end_ms": 37200,
+   "at": 37661
+  },
+  {
+   "delta": " third.",
+   "start_ms": 37200,
+   "end_ms": 37400,
+   "at": 37847
+  },
+  {
+   "delta": " First",
+   "start_ms": 38000,
+   "end_ms": 38200,
+   "at": 38644
+  },
+  {
+   "delta": " buses",
+   "start_ms": 38400,
+   "end_ms": 38600,
+   "at": 39066
+  },
+  {
+   "delta": " come",
+   "start_ms": 38600,
+   "end_ms": 38800,
+   "at": 39236
+  },
+  {
+   "delta": " in March",
+   "start_ms": 39000,
+   "end_ms": 39200,
+   "at": 39690
+  },
+  {
+   "delta": " ",
+   "start_ms": 39200,
+   "end_ms": 39400,
+   "at": 39929
+  },
+  {
+   "delta": "2027",
+   "start_ms": 39400,
+   "end_ms": 39600,
+   "at": 40120
+  },
+  {
+   "delta": ",",
+   "start_ms": 39600,
+   "end_ms": 39800,
+   "at": 40287
+  },
+  {
+   "delta": " Sure,",
+   "start_ms": 44000,
+   "end_ms": 44200,
+   "at": 44637
+  },
+  {
+   "delta": " hang",
+   "start_ms": 44200,
+   "end_ms": 44400,
+   "at": 44855
+  },
+  {
+   "delta": " on.",
+   "start_ms": 44400,
+   "end_ms": 44600,
+   "at": 45046
+  },
+  {
+   "delta": " The",
+   "start_ms": 44800,
+   "end_ms": 45000,
+   "at": 45466
+  },
+  {
+   "delta": " exact",
+   "start_ms": 45000,
+   "end_ms": 45200,
+   "at": 45625
+  },
+  {
+   "delta": " line",
+   "start_ms": 45400,
+   "end_ms": 45600,
+   "at": 46007
+  },
+  {
+   "delta": " is,",
+   "start_ms": 45800,
+   "end_ms": 46000,
+   "at": 46424
+  },
+  {
+   "delta": " \"The",
+   "start_ms": 46600,
+   "end_ms": 46800,
+   "at": 47235
+  },
+  {
+   "delta": " project",
+   "start_ms": 46800,
+   "end_ms": 47000,
+   "at": 47425
+  },
+  {
+   "delta": " runs",
+   "start_ms": 47200,
+   "end_ms": 47400,
+   "at": 47829
+  },
+  {
+   "delta": " on",
+   "start_ms": 47600,
+   "end_ms": 47800,
+   "at": 48249
+  },
+  {
+   "delta": " 86",
+   "start_ms": 47800,
+   "end_ms": 48000,
+   "at": 48432
+  },
+  {
+   "delta": " volunteers,",
+   "start_ms": 48600,
+   "end_ms": 48800,
+   "at": 49228
+  },
+  {
+   "delta": " most",
+   "start_ms": 49600,
+   "end_ms": 49800,
+   "at": 50259
+  },
+  {
+   "delta": " of",
+   "start_ms": 49800,
+   "end_ms": 50000,
+   "at": 50469
+  },
+  {
+   "delta": " them",
+   "start_ms": 50000,
+   "end_ms": 50200,
+   "at": 50648
+  },
+  {
+   "delta": " retired",
+   "start_ms": 50200,
+   "end_ms": 50400,
+   "at": 50855
+  },
+  {
+   "delta": " gardeners",
+   "start_ms": 50600,
+   "end_ms": 50800,
+   "at": 51278
+  },
+  {
+   "delta": " from",
+   "start_ms": 51200,
+   "end_ms": 51400,
+   "at": 51922
+  },
+  {
+   "delta": " the",
+   "start_ms": 51400,
+   "end_ms": 51600,
+   "at": 52105
+  },
+  {
+   "delta": " neighborhood.\"",
+   "start_ms": 51600,
+   "end_ms": 51800,
+   "at": 52259
+  },
+  {
+   "delta": " And",
+   "start_ms": 53000,
+   "end_ms": 53200,
+   "at": 53634
+  },
+  {
+   "delta": " I'll continue",
+   "start_ms": 53200,
+   "end_ms": 53400,
+   "at": 53833
+  },
+  {
+   "delta": " with that",
+   "start_ms": 53800,
+   "end_ms": 54000,
+   "at": 54444
+  },
+  {
+   "delta": " bus",
+   "start_ms": 54000,
+   "end_ms": 54200,
+   "at": 54651
+  },
+  {
+   "delta": " story",
+   "start_ms": 54400,
+   "end_ms": 54600,
+   "at": 55052
+  },
+  {
+   "delta": " in",
+   "start_ms": 54600,
+   "end_ms": 54800,
+   "at": 55227
+  },
+  {
+   "delta": " just",
+   "start_ms": 54800,
+   "end_ms": 55000,
+   "at": 55421
+  },
+  {
+   "delta": " a sec",
+   "start_ms": 55200,
+   "end_ms": 55400,
+   "at": 55860
+  },
+  {
+   "delta": ".",
+   "start_ms": 55400,
+   "end_ms": 55600,
+   "at": 56037
+  },
+  {
+   "delta": " First buses",
+   "start_ms": 56200,
+   "end_ms": 56400,
+   "at": 56863
+  },
+  {
+   "delta": " come",
+   "start_ms": 56600,
+   "end_ms": 56800,
+   "at": 57252
+  },
+  {
+   "delta": " in",
+   "start_ms": 56800,
+   "end_ms": 57000,
+   "at": 57489
+  },
+  {
+   "delta": " March",
+   "start_ms": 57200,
+   "end_ms": 57400,
+   "at": 57835
+  },
+  {
+   "delta": " 202",
+   "start_ms": 57600,
+   "end_ms": 57800,
+   "at": 58255
+  },
+  {
+   "delta": "7,",
+   "start_ms": 57800,
+   "end_ms": 58000,
+   "at": 58421
+  },
+  {
+   "delta": " full",
+   "start_ms": 59200,
+   "end_ms": 59400,
+   "at": 59828
+  },
+  {
+   "delta": " fleet",
+   "start_ms": 59600,
+   "end_ms": 59800,
+   "at": 60227
+  },
+  {
+   "delta": " by",
+   "start_ms": 60000,
+   "end_ms": 60200,
+   "at": 60632
+  },
+  {
+   "delta": " end",
+   "start_ms": 60400,
+   "end_ms": 60600,
+   "at": 61037
+  },
+  {
+   "delta": " of",
+   "start_ms": 60600,
+   "end_ms": 60800,
+   "at": 61256
+  },
+  {
+   "delta": " 202",
+   "start_ms": 60800,
+   "end_ms": 61000,
+   "at": 61453
+  },
+  {
+   "delta": "8.",
+   "start_ms": 61000,
+   "end_ms": 61200,
+   "at": 61620
+  },
+  {
+   "delta": " The",
+   "start_ms": 62000,
+   "end_ms": 62200,
+   "at": 62675
+  },
+  {
+   "delta": " catch",
+   "start_ms": 62200,
+   "end_ms": 62400,
+   "at": 62868
+  },
+  {
+   "delta": " is the",
+   "start_ms": 62600,
+   "end_ms": 62800,
+   "at": 63334
+  },
+  {
+   "delta": " pier",
+   "start_ms": 62800,
+   "end_ms": 63000,
+   "at": 63444
+  },
+  {
+   "delta": " depot",
+   "start_ms": 63000,
+   "end_ms": 63200,
+   "at": 63617
+  },
+  {
+   "delta": " can't",
+   "start_ms": 63400,
+   "end_ms": 63600,
+   "at": 64043
+  },
+  {
+   "delta": " charge",
+   "start_ms": 63800,
+   "end_ms": 64000,
+   "at": 64432
+  },
+  {
+   "delta": " them",
+   "start_ms": 64200,
+   "end_ms": 64400,
+   "at": 64858
+  },
+  {
+   "delta": " all",
+   "start_ms": 64400,
+   "end_ms": 64600,
+   "at": 65070
+  },
+  {
+   "delta": " yet,",
+   "start_ms": 64600,
+   "end_ms": 64800,
+   "at": 65258
+  },
+  {
+   "delta": " and",
+   "start_ms": 65000,
+   "end_ms": 65200,
+   "at": 65649
+  },
+  {
+   "delta": " we're",
+   "start_ms": 65200,
+   "end_ms": 65400,
+   "at": 65862
+  },
+  {
+   "delta": " a",
+   "start_ms": 65400,
+   "end_ms": 65600,
+   "at": 66051
+  },
+  {
+   "delta": " little",
+   "start_ms": 65600,
+   "end_ms": 65800,
+   "at": 66264
+  },
+  {
+   "delta": " short",
+   "start_ms": 65800,
+   "end_ms": 66000,
+   "at": 66466
+  },
+  {
+   "delta": " on time",
+   "start_ms": 66000,
+   "end_ms": 66200,
+   "at": 66656
+  },
+  {
+   "delta": ".",
+   "start_ms": 66200,
+   "end_ms": 66400,
+   "at": 66855
+  },
+  {
+   "delta": " So,",
+   "start_ms": 66600,
+   "end_ms": 66800,
+   "at": 67257
+  },
+  {
+   "delta": " what",
+   "start_ms": 67000,
+   "end_ms": 67200,
+   "at": 67647
+  },
+  {
+   "delta": " will",
+   "start_ms": 67400,
+   "end_ms": 67600,
+   "at": 68050
+  },
+  {
+   "delta": " you",
+   "start_ms": 67600,
+   "end_ms": 67800,
+   "at": 68246
+  },
+  {
+   "delta": " do",
+   "start_ms": 67800,
+   "end_ms": 68000,
+   "at": 68532
+  },
+  {
+   "delta": " with this",
+   "start_ms": 68000,
+   "end_ms": 68200,
+   "at": 68644
+  },
+  {
+   "delta": "?",
+   "start_ms": 68200,
+   "end_ms": 68400,
+   "at": 68821
+  },
+  {
+   "delta": " Hello?",
+   "start_ms": 71200,
+   "end_ms": 71400,
+   "at": 71824
+  },
+  {
+   "delta": " Thank",
+   "start_ms": 83600,
+   "end_ms": 83800,
+   "at": 84190
+  },
+  {
+   "delta": " you!",
+   "start_ms": 83800,
+   "end_ms": 84000,
+   "at": 84327
+  },
+  {
+   "delta": " That's",
+   "start_ms": 84400,
+   "end_ms": 84600,
+   "at": 84965
+  },
+  {
+   "delta": " our",
+   "start_ms": 84600,
+   "end_ms": 84800,
+   "at": 85188
+  },
+  {
+   "delta": " show.",
+   "start_ms": 84800,
+   "end_ms": 85000,
+   "at": 85350
+  },
+  {
+   "delta": " Have",
+   "start_ms": 85200,
+   "end_ms": 85400,
+   "at": 85760
+  },
+  {
+   "delta": " a great",
+   "start_ms": 85400,
+   "end_ms": 85600,
+   "at": 85944
+  },
+  {
+   "delta": " walk.",
+   "start_ms": 85600,
+   "end_ms": 85800,
+   "at": 86132
+  }
+ ]
+}

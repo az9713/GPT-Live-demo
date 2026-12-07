@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>GPT-Live — how it works, and 10 creative projects with costs</title>
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--soft:#cbd5e1;--muted:#94a3b8;--a1:#fb923c;--a2:#2dd4bf;--b2:#334155}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,Segoe UI,sans-serif}
+  main{max-width:980px;margin:0 auto;padding:32px 20px 80px}
+  h1{font-size:1.9rem;margin:0 0 4px}
+  h2{color:var(--a1);margin:44px 0 10px;font-size:1.35rem}
+  h3{margin:0 0 6px;font-size:1.15rem}
+  p,li{color:var(--soft)}
+  .muted{color:var(--muted);font-size:.92rem}
+  .card{background:var(--card);border:1px solid var(--b2);border-radius:10px;padding:18px 20px;margin:16px 0}
+  .tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:999px;border:1px solid var(--b2);color:var(--a2);margin:0 6px 6px 0}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.92rem}
+  th,td{border:1px solid var(--b2);padding:6px 8px;text-align:left;vertical-align:top}
+  th{color:var(--a2);font-weight:600}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  pre{background:#0b1222;border:1px solid var(--b2);border-radius:8px;padding:12px;white-space:pre-wrap;color:var(--soft);font-size:.9rem}
+  code{color:var(--a2)}
+  dl{display:grid;grid-template-columns:120px 1fr;gap:4px 12px;margin:8px 0 0}
+  dt{color:var(--a1);font-weight:600}
+  dd{margin:0;color:var(--soft)}
+  nav a{color:var(--a2);text-decoration:none;margin-right:12px;font-size:.9rem}
+  .note{border:1px solid var(--b2);border-radius:8px;padding:10px 12px;background:rgba(251,146,60,.06)}
+</style>
+</head>
+<body>
+<main>
+
+<h1>GPT-Live: how it works, and 10 creative projects</h1>
+<p class="muted">Written 2026-12-06. Sources: the 4 links in <code>README.txt</code>: the 8-lesson training course, the Live guide and its sub-guides, the pricing page, and the launch post. I also listed the YouTube playlist: its 8 videos have the same titles as the 8 course lessons. Nothing was built or run. No API call was made.</p>
+
+<nav><a href="#how">How it works</a><a href="#needs">Requirements</a><a href="#features">Features to build on</a><a href="#rates">Rates</a><a href="#table">Cost table</a><a href="#chatgpt">ChatGPT vs API</a><a href="#rec">Recommendation</a><a href="#flows">Diagrams</a><a href="#projects">Projects</a><a href="#rules">Rules</a><a href="#gaps">Gaps</a></nav>
+
+<h2 id="how">How GPT-Live works</h2>
+<div class="card">
+<p><strong>The short version.</strong> GPT-Live is a voice model that listens and speaks at the same time ("full duplex"). Older voice agents work in turns: they wait until you stop, then answer. GPT-Live decides "multiple times a second whether to speak, pause, or keep listening." So it can say "mm-hm" while you talk, and you can cut it off mid-sentence.</p>
+<p><strong>The voice is not the brain.</strong> The voice model handles the talk. Hard work goes to a backend, and this is called <em>delegation</em>. The voice keeps talking while the backend works. The backend sends results back in 3 ways:</p>
+<ul>
+<li><code>session.thinking.append</code>: silent facts. The voice knows them but does not say them.</li>
+<li><code>session.commentary.append</code>: things to say aloud. The voice can paraphrase them.</li>
+<li><code>session.instructions.append</code>: trusted rules or exact words (for example, a legal disclosure). This can interrupt speech in progress.</li>
+</ul>
+<p>Each append is up to 500 tokens.</p>
+<p><strong>Three kinds of backend.</strong> You pick one when the session starts, and you cannot change it later:</p>
+<ol>
+<li><strong>Responses</strong>: OpenAI runs the backend model (for example, <code>gpt-6-luna</code>) with hosted tools: web search, file search, Code Interpreter, hosted shell, image generation, MCP.</li>
+<li><strong>Decisions</strong>: the backend answers fixed questions about the talk as it happens. A question is a yes/no probability (0–1), a choice, or a score (0–2). In the course demo, a filter turns on when the probability is ≥ 0.85.</li>
+<li><strong>Client</strong>: your own server runs the tools. Example from lesson 7: a delivery agent with <code>calculate_order_total</code>, <code>check_delivery_availability</code>, <code>place_order</code>.</li>
+</ol>
+<p><strong>Connection.</strong> WebRTC is recommended for browser, mobile and server. WebSocket is the other option. SIP connects phone calls (the phone rings for up to 3 minutes, and a connected call lasts up to 2 hours). A <em>sideband</em> WebSocket lets your server watch and steer a session that a browser opened.</p>
+<p><strong>Memory inside a session.</strong> The context is 128,000 tokens. Past 90% full, the session compacts: it restarts with the original instructions plus up to 8,192 tokens of history. Instructions can be up to 16,384 tokens.</p>
+</div>
+
+<div class="card">
+<p><strong>The basic flow, in every project.</strong> This is lesson 3 of the course. Every project below adds parts to it.</p>
+<div class="dg" id="d0"></div>
+<ol>
+<li>The browser page asks for your microphone and makes a WebRTC "offer": a short text that describes its audio. It sends the offer to <em>your</em> server, not to OpenAI.</li>
+<li>Your server holds the API key. It calls OpenAI (<code>client.live.create</code>, model <code>gpt-live-1.1</code>) with the offer.</li>
+<li>OpenAI returns an "answer". Your server passes it back to the browser.</li>
+<li>Now audio goes directly between the browser and GPT-Live. Events (transcripts, status) go on a data channel named <code>oai-events</code>. Your server is no longer in the audio path.</li>
+</ol>
+<p>Why a server at all: the API key must never reach the browser. The course says "Keep the key on the server."</p>
+<div class="note">
+<p><b>Why are there two paths: one for the "answer", one for the audio?</b> The "answer" is not audio. It is a short text message that contains only the information that the browser needs to connect to GPT-Live. The two paths do two different jobs.</p>
+<p><b>Path 1: the setup (offer and answer). It goes through your server, one time.</b></p>
+<ul>
+<li>The browser's <b>offer</b> says: "This is how you can reach me, these are the audio formats I can use, and this is my encryption key fingerprint." OpenAI's <b>answer</b> says the same things for OpenAI's side.</li>
+<li>Each message is a few kilobytes of text. They are sent one time, at the start, in less than a second.</li>
+<li>They go through your server because <b>only your server has the API key</b>. OpenAI creates, and bills, a session only for a request that has the key. The browser must never get the key, because anyone can read what a web page holds.</li>
+</ul>
+<p><b>Path 2: the conversation (audio). It goes directly between the browser and GPT-Live, for the full call.</b></p>
+<ul>
+<li>After the exchange, both sides know where to send audio and how to encrypt it. So they connect directly.</li>
+<li><b>Speed:</b> in a voice conversation, each extra stop adds delay. With a direct path, the model can answer, or stop when you interrupt it, without that delay.</li>
+<li><b>Less work for your server:</b> it does not carry the audio stream of every user.</li>
+</ul>
+<p><b>A comparison:</b> two people who want to talk on video exchange their addresses through a friend. The friend carries a short note one time. After that, the two people talk directly, and the friend is not on the call. The note is the offer and the answer. The friend is your server. The call is the audio.</p>
+<p><b>In short:</b> path 1 is a one-time handshake at the start. After it, the call uses path 2: the two voices and the <code>oai-events</code> data channel, directly between the browser and GPT-Live.</p>
+<p><b>An optional third path: the sideband (server ↔ OpenAI).</b> Your server can keep its own connection to OpenAI open during the whole call, at <code>wss://api.openai.com/v1/live/sessions/{id}/attach</code>. It is not a path to the browser. The server uses it to:</p>
+<ul>
+<li>receive the transcripts and the usage numbers;</li>
+<li>stop the session, for example at a time limit;</li>
+<li>send instructions or tool results to the model.</li>
+</ul>
+<p>The sideband never carries the browser's live audio. The rule: the audio always goes directly on path 2. The server only sets up the call (path 1), and can watch and steer it (the sideband).</p>
+</div>
+</div>
+
+<h2 id="needs">What you need, other than the API key</h2>
+<div class="card">
+<h3>Does GPT-Live need a special CHATGPT_API_KEY?</h3>
+<p><strong>No.</strong> There is no separate ChatGPT key. GPT-Live uses a normal OpenAI <strong>project API key</strong>, set in the environment variable <code>OPENAI_API_KEY</code> and sent as <code>Authorization: Bearer $OPENAI_API_KEY</code>. You make it at platform.openai.com, not in the ChatGPT app. Your ChatGPT login and subscription do not work as an API key.</p>
+<ul>
+<li>The project must have GPT-Live access. The docs say "an OpenAI project with GPT-Live access".</li>
+<li>The project needs money on it. Lesson 3: "Running your own session uses your project's GPT-Live credits or paid balance."</li>
+<li>Only for recording-based custom voices: the key must be approved for custom voices, with the scopes <code>api.voices.read</code> and <code>api.voices.write</code>. Whether prompt-to-voice (#3) needs the same scopes: not confirmed.</li>
+<li>Org verification or a usage tier for GPT-Live: not found in the docs.</li>
+</ul>
+</div>
+<div class="card">
+<h3>Software and hardware for all projects</h3>
+<table>
+<tr><th>Need</th><th>Detail</th><th>Source</th></tr>
+<tr><td>Node.js 22.6 or later</td><td>Install: <code>npm install openai@7.52.0 express@5.2.1</code>. Run: <code>node --experimental-strip-types server.ts</code>.</td><td>Lesson 3</td></tr>
+<tr><td>A browser with a microphone</td><td>The page must be on <code>https://</code> or <code>localhost</code>, or the browser blocks the mic.</td><td>Lesson 3</td></tr>
+<tr><td>HTTPS for your phone</td><td>Your phone is not <code>localhost</code>. To use a project from your phone (#5, #7), the page needs HTTPS: a tunnel (for example Cloudflare Tunnel or ngrok) or a hosted server.</td><td>My inference from the rule above</td></tr>
+<tr><td>A headset or earbuds</td><td>The model listens while it speaks. Through a laptop speaker, it can hear itself. #9 is the exception, because two people share one speaker.</td><td>My advice</td></tr>
+<tr><td>Concurrency limit</td><td>Your org's number of parallel sessions. It matters for #3 (3–4 sessions at once). The number is in your org settings, not on a public page.</td><td>Model page</td></tr>
+<tr><td>No Zero Data Retention</td><td>Stored sessions (#1, #10) do not work under Zero Data Retention.</td><td>Live guide</td></tr>
+</table>
+</div>
+<div class="card">
+<h3>Phone numbers: can I test with my own phone number?</h3>
+<p><strong>Only project #8 uses a phone line.</strong> The other 9 projects run in a browser. A browser on your phone works too (with HTTPS, see above), and it needs no phone number.</p>
+<p>For #8, your phone can play two parts. Only one of them works with your own number:</p>
+<table>
+<tr><th>Part</th><th>Your own mobile number?</th><th>Why</th></tr>
+<tr><td>The phone that <em>calls in</em> (you, the caller)</td><td><strong>Yes</strong></td><td>You dial the provider number from your normal mobile.</td></tr>
+<tr><td>The phone that <em>gets called</em> by the model (outbound)</td><td><strong>Yes</strong></td><td>Your server asks OpenAI to call your mobile (E.164 format, for example <code>+15551234567</code>).</td></tr>
+<tr><td>The number that GPT-Live answers on, or calls from</td><td><strong>No</strong></td><td>The docs say: "Use a SIP trunking provider, such as Twilio, to connect a phone number to GPT-Live." I found no phone numbers sold by OpenAI.</td></tr>
+</table>
+<p><strong>So yes, a real phone test needs a number from a provider:</strong> Twilio, Telnyx or Bandwidth (all listed as partners). What a phone test of #8 needs:</p>
+<ol>
+<li>A provider account and a bought number. Number and minute prices: not fetched. Trial-account terms: not checked.</li>
+<li>Your OpenAI project ID (starts with <code>proj_</code>, under Settings &gt; Project &gt; General). Confirm that the project has "GPT-Live SIP support" turned on.</li>
+<li>Point the provider's SIP trunk at <code>sip:$PROJECT_ID@sip.api.openai.com;transport=tls</code>.</li>
+<li>A webhook endpoint on a public HTTPS address (a tunnel works for a test), set in project Settings &gt; Webhooks, subscribed to <code>live.transport.incoming</code>. Verify the <code>webhook-signature</code> header.</li>
+<li>When a call arrives, your server calls <code>POST /v1/live/sessions/{session_id}/accept</code> (or <code>/reject</code>).</li>
+<li>For outbound calls only: a trunk with TLS signalling and SDES-SRTP media, digest login, and a <code>caller_number</code>. A <code>200</code> reply does not mean the call was answered. Watch for <code>transport.answered</code> on the sideband.</li>
+</ol>
+<p>Limits: the phone rings for up to 3 minutes. A connected call lasts up to 2 hours.</p>
+<p class="note">The cheapest path: test #8 in the browser first, with no number and no provider. Buy a number only when the conversation itself works.</p>
+</div>
+
+<h2 id="features">Features that most people will not see at first</h2>
+<p class="muted">These are the features the projects below are built on. Each one is in the docs or the course.</p>
+<table>
+<tr><th>Feature</th><th>What the docs say</th><th>Used in</th></tr>
+<tr><td>Session forking</td><td>With <code>store: true</code>, you can fork a finished session (<code>POST /v1/live/sessions/{id}/fork</code>). The fork keeps the model, instructions and history.</td><td>#1</td></tr>
+<tr><td>Stereo recordings</td><td><code>GET /v1/live/sessions/{id}/content</code> gives a stereo WAV: your voice on the left channel, the model's voice on the right. Kept 30 days.</td><td>#1, #10</td></tr>
+<tr><td>Decisions triggers</td><td>A Decisions question can run on the live transcript. Lesson 6 uses one to change an avatar's facial expression.</td><td>#2</td></tr>
+<tr><td>Prompt-to-voice</td><td>Make a custom voice from a text description. Free to create, up to 100 per org, billed at normal session rates when used. Works only with GPT-Live.</td><td>#3</td></tr>
+<tr><td>Backchannel policy</td><td>None / Frequent / Very frequent. The docs warn that a rule against all overlapping speech can stop the "mm-hm" sounds.</td><td>#7</td></tr>
+<tr><td>Standby and wake</td><td>On WebRTC, after 5–60 s with no speech (<code>idle_timeout_s</code>), the session goes to standby at $0.02/min and wakes on speech.</td><td>#3, #4</td></tr>
+<tr><td>Mute</td><td><code>session.input_audio.mute</code> stops listening, but backend work continues.</td><td>#4</td></tr>
+<tr><td>Phone controls</td><td>SIP calls can transfer, hang up, and send or read DTMF (keypad tones).</td><td>#8</td></tr>
+<tr><td>Live translation</td><td>The launch post says GPT-Live can "perform live translation". The prompting guide has an interpreter pattern.</td><td>#9</td></tr>
+<tr><td>Evaluation harness</td><td>Lesson 8 names the metrics: response rate, response latency, interruption rate, speaking duration, silence during delegation. The code is in <code>openai-cookbook/examples/audio/duplex_voice_agent_evaluation</code>.</td><td>#10</td></tr>
+</table>
+
+<h2 id="rates">Rates used for every cost</h2>
+<table>
+<tr><th>Item</th><th class="num">Price</th><th>Note</th></tr>
+<tr><td>GPT-Live 1.1, active</td><td class="num">$0.05 / min</td><td>Billed per second. $3.00 per hour.</td></tr>
+<tr><td>GPT-Live 1.1, standby</td><td class="num">$0.02 / min</td><td>WebRTC only. $1.20 per hour.</td></tr>
+<tr><td>WebRTC session start</td><td class="num">15 s minimum</td><td>Each new session bills 15 s ($0.0125) up front. The 15 s count toward the session's total time.</td></tr>
+<tr><td><code>gpt-6-luna</code> backend</td><td class="num">$0.10 in / $0.50 out per 1M tokens</td><td>Example: 20,000 in + 2,000 out = $0.003 per call.</td></tr>
+<tr><td><code>gpt-6.1-terra</code> / <code>gpt-6-sol</code></td><td class="num">$1.00/$5.00 · $2.00/$10.00</td><td>Per 1M tokens, in/out. For harder backend work.</td></tr>
+<tr><td>Web search tool</td><td class="num">$10.00 / 1,000 calls</td><td>$0.01 per search.</td></tr>
+<tr><td><code>gpt-realtime-translate</code></td><td class="num">$0.034 / min</td><td>A separate translation model. Compared in #9.</td></tr>
+<tr><td>Prompt-to-voice custom voice</td><td class="num">$0 to create</td><td>Up to 100 per org.</td></tr>
+<tr><td>Client backend on Claude Code</td><td class="num">$0 OpenAI</td><td>Uses your Claude plan. Plan limits apply.</td></tr>
+<tr><td>Decisions backend, fork, telephony minutes</td><td class="num">not found</td><td>See Gaps.</td></tr>
+</table>
+<p class="note">Standby is not free. A session left in standby for 7 hours costs 420 × $0.02 = $8.40. That is 2.8 times the cost of 1 active hour ($3.00). The cost guide says: close the session during long backend tasks, then restore it from saved text history or a fork.</p>
+
+<h2 id="table">Cost table</h2>
+<p class="muted">"Probe" is the smallest run that shows if the idea works. These are estimates from the rates above, not measurements.</p>
+<div class="card">
+<p><strong>How to read the Month column.</strong> "Month" is the API cost of one month of normal use, after the probe works. It is a usage guess × the price. The formula is:</p>
+<pre>Month = active minutes × $0.05 + standby minutes × $0.02 + backend tool costs</pre>
+<p>The usage guess for each project is in its card, under "Month". Examples:</p>
+<ul>
+<li><strong>#4 Voice cockpit, $66.00:</strong> 60 active minutes per work day × 22 work days = 1,320 min × $0.05.</li>
+<li><strong>#5 Briefing radio, $30.00:</strong> 20 min per day × 30 days = 600 min × $0.05.</li>
+<li><strong>#3 Radio drama, $8.80:</strong> 4 episodes. Each episode: 20 active min × $0.05 + 60 standby min × $0.02 = $2.20.</li>
+<li><strong>#8 Red team, $8.80:</strong> 8 calls × 20 min = 160 min × $0.05 = $8.00, plus about 80 web searches × $0.01 = $0.80. Phone minutes are extra.</li>
+<li><strong>#10 Speed test bench, $10.00:</strong> a one-time cost, not monthly: 200 test turns × about 1 min × $0.05.</li>
+</ul>
+<p>The Month column does not include:</p>
+<ul>
+<li>the probe;</li>
+<li>Claude plan usage (for #4, #5, #7);</li>
+<li>Decisions backend cost (#2; price not found);</li>
+<li>phone-provider minutes (#8).</li>
+</ul>
+<p>Your real cost is your real minutes × the rates. Halve the minutes and you halve the cost. The $212.60 total assumes you run all 10 projects in the same month. You will probably run 1 or 2.</p>
+</div>
+<table>
+<tr><th>#</th><th>Project</th><th>Backend</th><th class="num">Probe</th><th class="num">Month</th></tr>
+<tr><td>1</td><td>Save points for conversations (fork rehearsal)</td><td>none + fork API</td><td class="num">$0.40</td><td class="num">$8.00</td></tr>
+<tr><td>2</td><td>A face that reacts while you talk</td><td>Decisions</td><td class="num">$0.50</td><td class="num">$30.00</td></tr>
+<tr><td>3</td><td>Radio drama with a custom voice cast</td><td>client (orchestrator)</td><td class="num">$0.60</td><td class="num">$8.80</td></tr>
+<tr><td>4</td><td>Voice cockpit for Claude Code</td><td>client (Claude Code)</td><td class="num">$0.75</td><td class="num">$66.00</td></tr>
+<tr><td>5</td><td>Briefing radio for your today folders</td><td>client (local files)</td><td class="num">$0.50</td><td class="num">$30.00</td></tr>
+<tr><td>6</td><td>Audio detective game with a rules engine</td><td>client (game engine)</td><td class="num">$0.25</td><td class="num">$15.00</td></tr>
+<tr><td>7</td><td>The listener: a journal that mostly says "mm-hm"</td><td>client (MMS filing)</td><td class="num">$0.50</td><td class="num">$30.00</td></tr>
+<tr><td>8</td><td>Phone-in red team with keypad scoring</td><td>Responses</td><td class="num">$0.50</td><td class="num">$8.80 + phone</td></tr>
+<tr><td>9</td><td>Interpreter for a family call</td><td>none</td><td class="num">$0.50</td><td class="num">$6.00</td></tr>
+<tr><td>10</td><td>Duplex evaluation lab</td><td>none</td><td class="num">$0.50</td><td class="num">$10.00 once</td></tr>
+<tr><th></th><th colspan="2">All 10</th><th class="num">$5.00</th><th class="num">$212.60</th></tr>
+</table>
+
+<h2 id="chatgpt">ChatGPT subscription vs API</h2>
+<div class="card">
+<p><strong>Short answer: mostly no.</strong> A ChatGPT subscription and the OpenAI API are billed separately, and the subscription does not include API usage. For 7 of the 10 projects, the core of the idea needs the API.</p>
+<p><strong>What you can test free in the ChatGPT app.</strong> The launch post (8 July 2026) says GPT-Live runs ChatGPT voice mode. So you can test how the voice behaves in conversation, with your subscription and no API cost:</p>
+<table>
+<tr><th>Project</th><th>What you can test in ChatGPT voice</th><th>What you cannot test</th></tr>
+<tr><td>#7 Listener journal</td><td>Ask it to only say "mm-hm" and let you talk. Hear whether it stays quiet.</td><td>Filing the notes into MMS</td></tr>
+<tr><td>#9 Interpreter</td><td>Ask it to interpret between two people. Hear the lag and the quality.</td><td>Comparison with the $0.034/min translation model</td></tr>
+<tr><td>#8 Red team</td><td>Ask it to grill you on a plan by voice.</td><td>Phone line, keypad scoring, web-search delegation</td></tr>
+<tr><td>#1 Rehearsal</td><td>Practice a hard conversation.</td><td>Forking and rewinding, stereo recordings</td></tr>
+<tr><td>#3 Drama</td><td>One character in one of the ChatGPT voices.</td><td>Custom voices, a cast with several voices, control from your server</td></tr>
+</table>
+<p><strong>What needs the API:</strong></p>
+<ul>
+<li>sending work to your own backend (#4, #5, #6);</li>
+<li>Decisions questions (#2);</li>
+<li>fork, recordings, server control (sideband), custom voices, the phone line (SIP);</li>
+<li>#10, because the speed test must connect from your own code to measure anything.</li>
+</ul>
+<p><strong>Codex:</strong> Codex runs on your ChatGPT subscription, so it can write the code for these projects. When that code opens a GPT-Live session, the session bills to an API account.</p>
+<p><strong>Playground:</strong> lesson 1 says the Playground "needs no API key". I did not confirm whether Playground sessions are free or billed to your API account. Check the usage page after one short session.</p>
+<p><strong>Recommended order:</strong></p>
+<ol>
+<li>Use ChatGPT voice to test the feel of #7, #9 and #8 at no extra cost. This tells you if the voice is good enough before you pay.</li>
+<li>Put $10 of credit on an API account.</li>
+<li>Run the probes. All 10 probes together cost about $5.00. The #10 speed test costs about $10.00.</li>
+</ol>
+<p class="note">Do not script or automate the ChatGPT app to stand in for the API. That is outside the subscription terms. It also gives you no recordings, no delegation and no timing data.</p>
+</div>
+
+<h2 id="rec">Recommendation</h2>
+<div class="card">
+<p><strong>Start with #10, then #1.</strong> #10 costs about $10 and uses OpenAI's own evaluation harness. It gives the latency numbers that the docs do not publish, and every other project needs those numbers to pick settings. #1 is the most original use of the API: no other voice product I found lets you rewind a spoken conversation and try again from a chosen point.</p>
+<p><strong>Then #4</strong>, if you want the project closest to your daily work: a voice in front of the Claude Code agents you already direct. A real case exists: the course names Cognition, which added voice to Devin, its coding agent.</p>
+<p>Prompt for #10, ready to paste:</p>
+<pre>Build a duplex evaluation lab for gpt-live-1.1. Start from
+openai-cookbook/examples/audio/duplex_voice_agent_evaluation. Do not write a new harness.
+1. Record 20 test turns as WAV files: short questions, long questions, interruptions,
+   a cough, background talk.
+2. Play each turn into a session over WebSocket. Use store: true.
+3. Download the stereo WAV for each session. Measure from the audio itself: response
+   latency, interruption rate, silence during delegation, speaking duration.
+4. Vary one setting at a time: WebRTC vs WebSocket, standby wake vs always on,
+   delegation on vs off, short vs long instructions, backchannel policy.
+5. Report p50, p95 and p99 for each setting in one HTML table.
+6. Rerun 5 turns on a second day. Report the difference.
+Stop at $10 of Live minutes. Log the cost from session.closed usage.seconds.</pre>
+<dl>
+<dt>Probe</dt><dd>10 turns, 1 setting, about 10 minutes: $0.50.</dd>
+<dt>Judge</dt><dd>Timestamps measured from the WAV audio and the event log. The model does not grade itself.</dd>
+<dt>Missing</dt><dd>An OpenAI API key with GPT-Live access, and your org's concurrency limit. I did not check either, because nothing was to run.</dd>
+</dl>
+</div>
+
+<h2 id="flows">How each project works, end to end</h2>
+<p class="muted">One diagram per project. Colors: <span style="color:#fb923c">orange = people</span>, <span style="color:#cbd5e1">grey = your devices and servers</span>, <span style="color:#2dd4bf">teal = OpenAI</span>, <span style="color:#a78bfa">purple = files and data</span>, <span style="color:#f472b6">pink = other companies</span>. A dashed line is optional or happens later. Each diagram builds on the basic flow in the first section: browser → your server (key) → OpenAI, then audio goes direct.</p>
+
+<div class="card"><h3>#1 Save points for conversations</h3><div class="dg" id="d1"></div>
+<ol><li>You talk with a GPT-Live session in the browser. Your server starts it with <code>store: true</code>, so OpenAI keeps a recording for 30 days.</li>
+<li>After the session ends, your server asks OpenAI to <strong>fork</strong> it. The fork is a new session that already knows the conversation so far. You talk again and try a different line.</li>
+<li>Your server downloads each session's stereo WAV: your voice on the left, the model's on the right. A script measures each branch.</li></ol>
+<p><strong>Needs:</strong> <code>store: true</code>, no Zero Data Retention, a small analysis script (Python or Node).</p></div>
+
+<div class="card"><h3>#2 A face that reacts while you talk</h3><div class="dg" id="d2"></div>
+<ol><li>You talk. Audio goes directly to GPT-Live.</li>
+<li>The session uses the <strong>Decisions</strong> backend: it asks fixed questions about your words while they arrive ("confused?" 0–1, "mood?" a choice, "excited?" 0–2).</li>
+<li>Your server receives the answers on the sideband and tells the page to move the face.</li></ol>
+<p><strong>Needs:</strong> Decisions set up as in lesson 6, an animated page (CSS or canvas). Decisions price: not found. How the answers reach your app exactly: check lesson 6 before you build.</p></div>
+
+<div class="card"><h3>#3 Radio drama with a custom voice cast</h3><div class="dg" id="d3"></div>
+<ol><li>Each character is a separate GPT-Live session with its own custom voice, because a session cannot change its voice.</li>
+<li>Your orchestrator server attaches to each session through the sideband. It reads the story bible and gives each character only what that character knows (<code>session.thinking.append</code>).</li>
+<li>The browser plays all characters and sends the listener's voice to the character who is in the scene. The others wait in standby at $0.02/min.</li></ol>
+<p><strong>Needs:</strong> custom voices (prompt-to-voice), a concurrency limit of at least 3–4 sessions, WebRTC (standby works only on WebRTC).</p></div>
+
+<div class="card"><h3>#4 Voice cockpit for Claude Code</h3><div class="dg" id="d4"></div>
+<ol><li>You speak a request. GPT-Live understands it and makes a tool call.</li>
+<li>In <strong>client delegation</strong> mode, the tool call goes to your server, not to OpenAI. Your server runs <code>claude -p "…"</code> on your repo.</li>
+<li>When the job changes state, your server sends <code>session.commentary.append</code>, and GPT-Live says it aloud. "Stop" makes your server kill the job and confirm.</li></ol>
+<p><strong>Needs:</strong> Claude Code installed and logged in (Claude plan), a headset. The server can stay on <code>localhost</code>.</p></div>
+
+<div class="card"><h3>#5 Briefing radio for your today folders</h3><div class="dg" id="d5"></div>
+<ol><li>You listen on your phone while you walk. GPT-Live reads the show.</li>
+<li>When you ask "What was that number?", GPT-Live makes a tool call. Your server opens the file in <code>transcripts/</code> and sends the exact quote back as commentary.</li>
+<li>At the end, your server writes your spoken answer into <code>sources.txt</code>.</li></ol>
+<p><strong>Needs:</strong> HTTPS for the phone page (a tunnel or a hosted server), earbuds, access to your <code>today_*</code> folders from the server.</p></div>
+
+<div class="card"><h3>#6 Audio detective game with a rules engine</h3><div class="dg" id="d6"></div>
+<ol><li>You question a suspect. GPT-Live plays the suspect's voice.</li>
+<li>For every fact, GPT-Live makes a tool call to the game engine on your server. The engine reads the truth file and sends back only what that suspect knows (<code>session.thinking.append</code>).</li>
+<li>When you accuse someone, the engine (not the model) decides win or lose.</li></ol>
+<p><strong>Needs:</strong> a small Python or Node game engine with two tools: <code>ask_suspect</code> and <code>accuse</code>. No Decisions backend.</p></div>
+
+<div class="card"><h3>#7 The listener</h3><div class="dg" id="d7"></div>
+<ol><li>You talk while you walk. GPT-Live is set to backchannel "Very frequent", so it mostly says "mm-hm".</li>
+<li>Transcripts arrive during the session (<code>session.input_transcript.delta</code>). Your server saves them.</li>
+<li>After the walk, your server asks Claude Code to split the transcript into one-fact files in MMS.</li></ol>
+<p><strong>Needs:</strong> HTTPS for the phone page, earbuds, Claude Code, write access to <code>~/mms</code>.</p></div>
+
+<div class="card"><h3>#8 Phone-in red team</h3><div class="dg" id="d8"></div>
+<ol><li>You dial a number from your own mobile. The number belongs to a provider (Twilio, Telnyx or Bandwidth).</li>
+<li>The provider sends the call over a SIP trunk to OpenAI's SIP address for your project.</li>
+<li>OpenAI sends a <code>live.transport.incoming</code> webhook to your server. Your server answers with <code>POST …/accept</code> and the session settings.</li>
+<li>Now you talk with GPT-Live over the phone. It can run web searches through the Responses backend.</li>
+<li>Your server attaches through the sideband and records your keypad presses (1 = I can answer, 2 = I cannot) as a score sheet.</li></ol>
+<p><strong>Needs:</strong> see "Phone numbers" above: a provider number, a public HTTPS webhook, the project ID, SIP support turned on. Test it in the browser first.</p></div>
+
+<div class="card"><h3>#9 Interpreter for a family call</h3><div class="dg" id="d9"></div>
+<ol><li>Two people sit at one laptop or phone with the speaker on. The browser sends both voices to one GPT-Live session.</li>
+<li>The interpreter prompt says: translate each speaker into the other language. Full duplex lets it start before a sentence ends.</li>
+<li>For people in two places, you need a room layer that mixes both callers into one session (LiveKit or Daily/Pipecat, both listed as partners). I did not check how.</li></ol>
+<p><strong>Needs:</strong> one device with a good microphone and speaker. No headset here, so echo can be a problem. Test in a quiet room.</p></div>
+
+<div class="card"><h3>#10 Duplex evaluation lab</h3><div class="dg" id="d10"></div>
+<ol><li>You record 20 test WAV files once: questions, interruptions, a cough, background talk.</li>
+<li>The OpenAI cookbook harness plays them into GPT-Live over WebSocket. No person is in the loop during the run.</li>
+<li>Each session is stored. The harness saves the event log and the stereo WAV. A script turns the timestamps into p50 / p95 / p99.</li></ol>
+<p><strong>Needs:</strong> the <code>openai-cookbook</code> repo (<code>examples/audio/duplex_voice_agent_evaluation</code>), Python, <code>store: true</code>.</p></div>
+
+<h2 id="projects">The 10 projects</h2>
+<p class="muted">Each project shows: the idea, the GPT-Live features it uses, an outside check (a judge that is not the model), a probe, and the cost.</p>
+
+<div class="card">
+<span class="tag">fork</span><span class="tag">stereo WAV</span><span class="tag">rehearsal</span>
+<h3>1. Save points for conversations</h3>
+<p>You rehearse a hard talk: a salary negotiation, a talk with a landlord, a pitch. Every session is stored. When it goes wrong at minute 4, you fork the session from there and try a different line. The forks make a tree of attempts. You compare the branches side by side, with the audio and the transcript.</p>
+<p><strong>Why it is new:</strong> a spoken conversation is normally gone once it is said. Forking turns it into something you can rewind, as a chess player replays a game from a bad move.</p>
+<p><strong>Features:</strong> <code>store: true</code>, the fork endpoint, the stereo WAV download, transcript timestamps.</p>
+<dl>
+<dt>Judge</dt><dd>A script measures each branch from the WAV: your talk-time share, how often you were cut off, the longest silence. A score from a second model is optional and weaker.</dd>
+<dt>Probe</dt><dd>One 5-min session + one 3-min fork = 8 min = $0.40.</dd>
+<dt>Month</dt><dd>4 rehearsals × (10-min base + 5 forks × 6 min) = 160 min × $0.05 = <strong>$8.00</strong>. Whether a fork bills the history again: not found.</dd>
+</dl>
+</div>
+
+<div class="card">
+<span class="tag">Decisions</span><span class="tag">visual</span>
+<h3>2. A face that reacts while you talk</h3>
+<p>Lesson 6 uses a Decisions trigger on the live transcript to change an avatar's expression. Take that further: an animated character on screen whose face, posture and light change while you are still speaking, not after. Decisions questions run on your words as they arrive: "Is the speaker confused?" (probability), "What is the mood?" (choice), "How excited?" (score 0–2). Each answer moves an animation value in the browser.</p>
+<p><strong>Range:</strong> this joins a puppeteer's craft (small reactions sell a character) with a live data pipe. GPT-Live has no video input, so the face reacts to words and timing, not to your face.</p>
+<dl>
+<dt>Judge</dt><dd>Log each Decisions answer with its timestamp. Measure the delay from the word to the face change. Hand-label 30 moments and count agreement.</dd>
+<dt>Probe</dt><dd>One question ("is the speaker happy?") that drives one color. 10 min = $0.50.</dd>
+<dt>Month</dt><dd>600 min of use × $0.05 = <strong>$30.00</strong>, plus Decisions backend cost (price not found).</dd>
+</dl>
+</div>
+
+<div class="card">
+<span class="tag">prompt-to-voice</span><span class="tag">sideband</span><span class="tag">fiction</span>
+<h3>3. Radio drama with a custom voice cast</h3>
+<p>Design an original cast with prompt-to-voice: "a tired night-shift radio host, low and slow." Creating a voice costs $0, and you can make up to 100. A voice change needs a new session, so each character is its own session. An orchestrator on your server uses the sideband to decide who speaks. The listener joins as a character, and the plot branches.</p>
+<p><strong>Depth:</strong> a playwright keeps a story bible. The orchestrator holds the plot state (who knows what) in a JSON file. Each character gets only its own facts, through <code>session.thinking.append</code>.</p>
+<dl>
+<dt>Judge</dt><dd>A script checks each line in the output transcripts against the facts that character is allowed to know. It counts the leaks.</dd>
+<dt>Probe</dt><dd>2 characters, 6 min, one active and one in standby: 6 × $0.05 + 6 × $0.02 = $0.42. Round up to $0.60 for setup.</dd>
+<dt>Month</dt><dd>4 episodes × 20 min, 1 active + 3 standby: 20 × $0.05 + 60 × $0.02 = $2.20 per episode → <strong>$8.80</strong>. If all 4 stay active: $4.00 per episode.</dd>
+<dt>Rule</dt><dd>Voices must be adult, original, and must not imitate a named person, public figure or fictional character. Tell listeners the speech is AI-generated.</dd>
+</dl>
+</div>
+
+<div class="card">
+<span class="tag">client delegation</span><span class="tag">agents</span>
+<h3>4. Voice cockpit for Claude Code</h3>
+<p>GPT-Live is the ear and mouth. Claude Code is the client backend. You say: "Run the tests in the effect-ui repo. Tell me only if one fails." The voice routes the job and keeps talking with you. When the job changes state, the backend sends a <code>session.commentary.append</code> and the voice says it. Say "stop" and the backend cancels the job. The docs warn: "Queuing text does not itself cancel work already running", so the backend must confirm each cancel.</p>
+<dl>
+<dt>Judge</dt><dd>A turn log: your words, the command sent, the backend exit code, the latency, the cost. Task success = the exit code and the change on disk.</dd>
+<dt>Probe</dt><dd>Start from the OpenAI Live Console sample app (<code>github.com/openai/openai-live-console</code>) with one tool that runs <code>claude -p "list files"</code>. 15 min = $0.75.</dd>
+<dt>Month</dt><dd>60 min active per work day × 22 days = 1,320 min → <strong>$66.00</strong>. Leaving it in standby 7 h a day would add 9,240 min × $0.02 = $184.80. Close it when idle.</dd>
+</dl>
+</div>
+
+<div class="card">
+<span class="tag">commentary</span><span class="tag">today folders</span>
+<h3>5. Briefing radio for your today folders</h3>
+<p>Your <code>daily-source-intake</code> skill writes long summaries into <code>today_*/summaries/</code>. A session reads them to you as a radio show while you walk. You cut in: "What was that number?" The client backend opens the file in <code>transcripts/</code> and sends the exact quote back as commentary. At the end the voice asks, "What will you do with this?" Your answer goes into <code>sources.txt</code> as a <code>note:</code> line.</p>
+<dl>
+<dt>Judge</dt><dd>Each quoted claim must match a line in the transcript file (a string search). Count misses per show.</dd>
+<dt>Probe</dt><dd>1 summary, 10 min = $0.50.</dd>
+<dt>Month</dt><dd>20 min/day × 30 = 600 min → <strong>$30.00</strong>. Reading local files costs $0.</dd>
+</dl>
+</div>
+
+<div class="card">
+<span class="tag">game</span><span class="tag">client delegation</span>
+<h3>6. Audio detective game with a rules engine</h3>
+<p>An original mystery you play with your eyes closed. You question the suspects by voice. A plain Python engine on your server holds the truth: who did it, the timeline, the clues. The voice performs the suspects but asks the engine for every fact, so it cannot invent a clue. When you accuse someone, GPT-Live makes an <code>accuse</code> tool call to the engine, and the engine decides win or lose. (An earlier version used a Decisions question here. The delegation mode is fixed per session, and I did not confirm that Decisions and client delegation work in the same session, so the engine handles it.)</p>
+<p><strong>Depth:</strong> game designers keep the rules apart from the presentation. The engine is the rules. The voice is the presentation.</p>
+<dl>
+<dt>Judge</dt><dd>Engine assertions: every fact the voice says must exist in the engine state for that suspect. The engine, not the model, decides win or lose.</dd>
+<dt>Probe</dt><dd>1 suspect, 5 min = $0.25.</dd>
+<dt>Month</dt><dd>10 playthroughs × 30 min = 300 min → <strong>$15.00</strong>.</dd>
+</dl>
+</div>
+
+<div class="card">
+<span class="tag">backchannel</span><span class="tag">MMS</span>
+<h3>7. The listener: a journal that mostly says "mm-hm"</h3>
+<p>Most voice apps talk too much. This one is set to backchannel policy "Very frequent" and told to speak a full sentence only when you stop for a long time. It is a listener, as a good interviewer is: it keeps you talking. After the walk, a backend splits the transcript into one-fact memory files in MMS at <code>~/mms</code>, with links between them.</p>
+<p><strong>Altitude:</strong> the notes exist so that a future session finds them. The real test is search a week later.</p>
+<dl>
+<dt>Judge</dt><dd>Two numbers: the model's share of talk time (target under 10%, measured from the WAV), and how many of 5 questions asked a week later are answered from MMS search.</dd>
+<dt>Probe</dt><dd>One 10-min walk, filed into a scratch folder, not MMS. $0.50.</dd>
+<dt>Month</dt><dd>20 min/day × 30 = 600 min → <strong>$30.00</strong>.</dd>
+</dl>
+</div>
+
+<div class="card">
+<span class="tag">SIP</span><span class="tag">DTMF</span><span class="tag">red team</span>
+<h3>8. Phone-in red team with keypad scoring</h3>
+<p>Call a number from anywhere. The voice runs your <code>grilling</code> and <code>steelman-redteam</code> methods aloud. It does what a short seller does: it asks for the one number your plan depends on, then asks what happens if that number is half. After each objection you press 1 ("I can answer") or 2 ("I cannot"). The keypad tones (DTMF) make a score sheet with no model in the loop. Responses delegation runs a web search when you cite a fact.</p>
+<dl>
+<dt>Judge</dt><dd>The keypad score sheet, and whether you later changed the plan (a git diff or a document edit).</dd>
+<dt>Probe</dt><dd>One 10-min test in the browser first, with no phone line. $0.50.</dd>
+<dt>Month</dt><dd>8 calls × 20 min = 160 min → <strong>$8.00</strong>, plus about 10 web searches per call ($0.80), plus phone minutes from the SIP provider (price not fetched). A call can last up to 2 hours.</dd>
+</dl>
+</div>
+
+<div class="card">
+<span class="tag">translation</span><span class="tag">accents</span>
+<h3>9. Interpreter for a family call</h3>
+<p>Two people with no shared language talk through one session. The launch post says GPT-Live can "perform live translation", and the prompting guide has an interpreter pattern. Full duplex lets the interpreter start before a sentence ends, as a human simultaneous interpreter does. Supported languages in the voice table: English, Portuguese (Brazil), Spanish (Argentina, Mexico), German, French, Hindi, Japanese, Korean.</p>
+<p><strong>Compare first:</strong> OpenAI also sells <code>gpt-realtime-translate</code> at $0.034/min. GPT-Live costs $0.05/min, 1.47 times more, but it can also answer questions, explain a word, and slow down when asked. Run both on the same recorded call and compare.</p>
+<dl>
+<dt>Judge</dt><dd>A bilingual person rates 20 sentences. Also measure the lag from the end of a source sentence to the end of the translation, from the WAV.</dd>
+<dt>Probe</dt><dd>One 10-min test call = $0.50.</dd>
+<dt>Month</dt><dd>4 calls × 30 min = 120 min → <strong>$6.00</strong>. The same minutes on <code>gpt-realtime-translate</code>: $4.08.</dd>
+<dt>Caveat</dt><dd>The launch post names "non-native accent or fluency gaps for some languages".</dd>
+</dl>
+</div>
+
+<div class="card">
+<span class="tag">evaluation</span><span class="tag">new knowledge</span>
+<h3>10. Duplex evaluation lab</h3>
+<p>The docs publish no latency figure. They tell you to measure "the first useful spoken answer" yourself. Lesson 8 gives the metrics and a harness. Use them on purpose-made test audio, and get a table of p50/p95/p99 for each setting. The prompt is in the Recommendation section above.</p>
+<p><strong>Depth:</strong> a performance engineer reports a distribution, not one number, and reruns it on another day to check that it repeats.</p>
+<dl>
+<dt>Judge</dt><dd>Timestamps from the stereo WAV and the event log, on your own machine.</dd>
+<dt>Probe</dt><dd>10 turns, 1 setting = $0.50.</dd>
+<dt>Cost</dt><dd>200 test turns × about 1 min = 200 min → <strong>$10.00, one time</strong>.</dd>
+</dl>
+</div>
+
+<h2 id="rules">Rules that apply to every project</h2>
+<div class="card">
+<ul>
+<li>Custom voices: adult voices only. Do not imitate a named person, a public figure or a fictional character. Tell listeners the speech is AI-generated. Voices "aren't guaranteed to be unique."</li>
+<li>Generated audio carries a SynthID watermark (added 31 July 2026). Do not remove it.</li>
+<li>Phone calls: you are responsible for consent, "do-not-call, time-of-day, and opt-out requirements", and disclosures.</li>
+<li>Some moderation events end the session. Others only cut the current speech.</li>
+<li>You cannot change the model, the voice or the delegation mode during a session. Each change needs a new session.</li>
+<li>Stored sessions and recording-based voices do not work under Zero Data Retention.</li>
+</ul>
+</div>
+
+<h2 id="gaps">Gaps and assumptions</h2>
+<div class="card">
+<ul>
+<li><strong>Not found in the docs:</strong> latency figures, maximum session length (only SIP: 2 hours), the price of the Decisions backend, whether a fork bills the history again, benchmark numbers (the launch post says only "substantially outperforms").</li>
+<li><strong>Not fetched:</strong> SIP provider minute prices, the Live Console repository, the evaluation cookbook code, the WebRTC and WebSocket sub-guides.</li>
+<li><strong>Video playlist:</strong> I listed it (8 videos, 107–289 s each). Its titles match the 8 course lessons, and the course pages carry the lesson content, so I did not download captions.</li>
+<li><strong>Partly summarized:</strong> lesson 4 (Customizing) and the tails of some guides came through as model-made summaries, not exact text.</li>
+<li><strong>Not checked:</strong> your OpenAI API key, GPT-Live access, concurrency limits. Nothing was to run.</li>
+<li><strong>Usage per month</strong> is my estimate. Real cost = your real minutes × $0.05 active, × $0.02 standby.</li>
+</ul>
+</div>
+
+</main>
+<script>
+// ponytail: tiny grid-layout SVG renderer, one data block per diagram; no library needed
+const C={h:['#fb923c','#3b2412'],d:['#cbd5e1','#273449'],o:['#2dd4bf','#0f2e2c'],f:['#a78bfa','#231d3a'],x:['#f472b6','#3a1a2c']};
+function draw(id,title,nodes,edges){
+  const cw=190,rh=96,bw=136,bh=58,P={};
+  nodes.forEach(([k,t,c,r,kind])=>P[k]={x:18+c*cw+bw/2,y:14+r*rh+bh/2,t,kind});
+  const H=(Math.max(...nodes.map(n=>n[3]))+1)*rh+8;
+  const m='ah'+id;
+  let s=`<svg viewBox="0 0 960 ${H}" role="img" aria-label="${title}" style="width:100%;height:auto;display:block;margin:6px 0 10px">
+  <defs><marker id="${m}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#94a3b8"/></marker></defs>`;
+  const clip=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,t=Math.min(dx?(bw/2+4)/Math.abs(dx):9,dy?(bh/2+4)/Math.abs(dy):9);return[a.x+dx*t,a.y+dy*t]};
+  edges.forEach(([a,b,lab,o=''])=>{const A=P[a],B=P[b],[x1,y1]=clip(A,B),[x2,y2]=clip(B,A);
+    s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#94a3b8" stroke-width="1.5" ${o.includes('d')?'stroke-dasharray="5 4"':''} marker-end="url(#${m})" ${o.includes('2')?`marker-start="url(#${m})"`:''}/>`;
+    if(lab)s+=`<text x="${(x1+x2)/2}" y="${(y1+y2)/2-5}" text-anchor="middle" font-size="11.5" fill="#e2e8f0" stroke="#1e293b" stroke-width="4" paint-order="stroke">${lab}</text>`;});
+  for(const k in P){const n=P[k],[fg,bg]=C[n.kind],L=n.t.split('|');
+    s+=`<rect x="${n.x-bw/2}" y="${n.y-bh/2}" width="${bw}" height="${bh}" rx="8" fill="${bg}" stroke="${fg}"/>`;
+    L.forEach((l,i)=>s+=`<text x="${n.x}" y="${n.y+(i-(L.length-1)/2)*15+4}" text-anchor="middle" font-size="${i?10.5:12}" font-weight="${i?400:600}" fill="${i?'#cbd5e1':fg}">${l}</text>`);}
+  document.getElementById(id).innerHTML=s+'</svg>';
+}
+draw('d0','Basic flow',[['u','You|mic + speaker',0,1,'h'],['b','Browser page|WebRTC',1,1,'d'],['s','Your server|holds OPENAI_API_KEY',2,0,'d'],['o','OpenAI GPT-Live|gpt-live-1.1',3,1,'o']],
+ [['u','b','voice','2'],['b','s','1 offer · 3 answer','2'],['s','o','2 create session (key)'],['b','o','4 audio + events, direct','2']]);
+draw('d1','Fork rehearsal',[['u','You|rehearse a talk',0,0,'h'],['b','Browser page',1,0,'d'],['o','GPT-Live session|store: true',2,0,'o'],['k','Forked session|from minute 4',3,0,'o'],['s','Your server|key, fork, download',1,1,'d'],['w','Stereo WAV|L = you · R = model',2,2,'f'],['a','Analysis script|talk share, cut-offs',3,2,'d'],['r','Branch report',4,2,'f']],
+ [['u','b','voice','2'],['b','o','audio','2'],['s','o','create'],['o','k','fork','d'],['s','w','GET …/content'],['w','a'],['a','r']]);
+draw('d2','Reacting face',[['u','You|talk',0,0,'h'],['b','Browser page|animated face',1,0,'d'],['o','GPT-Live session',2,0,'o'],['q','Decisions backend|confused? mood? excited?',3,0,'o'],['s','Your server|sideband',2,1,'d']],
+ [['u','b','voice','2'],['b','o','audio','2'],['o','q','live transcript'],['q','s','answers'],['s','b','move the face']]);
+draw('d3','Radio drama',[['u','Listener|plays a character',0,1,'h'],['b','Browser page|mixes the voices',1,1,'d'],['a','Session A|voice: host',2,0,'o'],['c','Session B|voice: detective',2,1,'o'],['e','Session C|standby',2,2,'o'],['s','Orchestrator|your server, sideband',3,1,'d'],['j','Story bible|JSON: who knows what',4,1,'f']],
+ [['u','b','voice','2'],['b','a','audio','2'],['b','c','audio','2'],['b','e','','2d'],['s','a','thinking.append'],['s','c',''],['s','e','','d'],['j','s','facts']]);
+draw('d4','Voice cockpit',[['u','You|"run the tests"',0,0,'h'],['b','Browser page|headset',1,0,'d'],['o','GPT-Live session|client delegation',2,0,'o'],['s','Your server|sideband',2,1,'d'],['c','Claude Code|claude -p "…"',3,1,'d'],['r','Your repo|tests, files',4,1,'f']],
+ [['u','b','voice','2'],['b','o','audio','2'],['o','s','tool call ↓ · commentary ↑','2'],['s','c','run'],['c','r','','2']]);
+draw('d5','Briefing radio',[['u','You|walking, earbuds',0,0,'h'],['b','Phone browser|HTTPS',1,0,'d'],['o','GPT-Live session|reads the show',2,0,'o'],['s','Your server|client delegation',2,1,'d'],['f','today_*/|summaries, transcripts',3,1,'f'],['t','sources.txt|note: line',3,2,'f']],
+ [['u','b','voice','2'],['b','o','audio','2'],['o','s','question ↓ · exact quote ↑','2'],['s','f','read'],['s','t','write your answer']]);
+draw('d6','Detective game',[['u','Player|eyes closed',0,0,'h'],['b','Browser page',1,0,'d'],['o','GPT-Live session|plays the suspects',2,0,'o'],['s','Game engine|your server',2,1,'d'],['f','Truth file|culprit, timeline, clues',3,1,'f']],
+ [['u','b','voice','2'],['b','o','audio','2'],['o','s','ask ↓ · facts ↑','2'],['s','f','read'],['s','b','win / lose']]);
+draw('d7','Listener',[['u','You|walking',0,0,'h'],['b','Phone browser|HTTPS, earbuds',1,0,'d'],['o','GPT-Live session|mm-hm: Very frequent',2,0,'o'],['t','Transcript|saved by your server',2,1,'f'],['s','Your server|after the walk',3,1,'d'],['c','Claude Code|split into facts',4,1,'d'],['m','MMS|one fact per file',4,2,'f']],
+ [['u','b','voice','2'],['b','o','audio','2'],['o','t','transcript deltas'],['t','s'],['s','c'],['c','m','write']]);
+draw('d8','Phone red team',[['u','You|your own mobile',0,0,'h'],['n','Provider number|Twilio / Telnyx',1,0,'x'],['p','OpenAI SIP|sip.api.openai.com',2,0,'o'],['o','GPT-Live session',3,0,'o'],['w','Responses backend|web search',4,0,'o'],['s','Your server|public HTTPS webhook',2,1,'d'],['k','Score sheet|keys 1 / 2',1,1,'f']],
+ [['u','n','dial','2'],['n','p','SIP, TLS','2'],['p','o','','2'],['o','w','search'],['p','s','webhook'],['s','o','accept'],['s','k','keys']]);
+draw('d9','Interpreter',[['a','Person A|speaks Japanese',0,0,'h'],['c','Person B|speaks English',0,2,'h'],['b','One laptop or phone|speaker on',1,1,'d'],['o','GPT-Live session|interpreter prompt',2,1,'o'],['r','Remote? room layer|LiveKit / Daily',1,2,'x']],
+ [['a','b','voice','2'],['c','b','voice','2'],['b','o','audio','2'],['c','r','remote','2d']]);
+draw('d10','Evaluation lab',[['u','You|record test WAVs once',0,0,'h'],['f','20 test WAV files',1,0,'f'],['h','Cookbook harness|duplex evaluation',2,0,'d'],['o','GPT-Live session|store: true',3,0,'o'],['l','Event log|+ stereo WAV',3,1,'f'],['m','Metrics script|p50 / p95 / p99',2,1,'d'],['t','HTML table',1,1,'f']],
+ [['u','f'],['f','h','play'],['h','o','WS','2'],['o','l','save'],['l','m'],['m','t']]);
+</script>
+</body>
+</html>

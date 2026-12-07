@@ -1,0 +1,14 @@
+{
+  "run": "2026-12-06T22-47-03-770Z-p01-test/base",
+  "session_id": "live_u7_EsFIWp3oNMIiha8izDyxJlpoiaMiztg8",
+  "model": "gpt-live-1.1",
+  "transport": "websocket",
+  "billed_seconds": 51,
+  "extra_usd": 0,
+  "close_reason": "close_requested",
+  "recording": "recording.wav (4915244 bytes)",
+  "transcript": "USER: Hi Dana. I got your letter. Twenty-one hundred is a big jump for me Well, the heating broke twice this winter || MODEL: Hey. I hear you. Costs are up, so that's why the increase. Mm-hmm. I understand that was frustrating, and we did get it repaired. The rent change reflects higher overall expenses, not just that.",
+  "notes": "p01 test base: complaint about heating",
+  "cost_usd": 0.0425,
+  "rate": "$0.05/min active, billed per second"
+}

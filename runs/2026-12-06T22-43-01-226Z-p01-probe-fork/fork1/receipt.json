@@ -1,0 +1,14 @@
+{
+  "run": "2026-12-06T22-43-01-226Z-p01-probe-fork/fork1",
+  "session_id": "live_u7_EsFFTp3oN7GlOqOTOI4aGLxD2W2Z4qk3",
+  "model": "gpt-live-1.1",
+  "transport": "websocket",
+  "billed_seconds": 25,
+  "extra_usd": 0,
+  "close_reason": "close_requested",
+  "recording": "recording.wav (2419244 bytes)",
+  "transcript": "USER: Sorry, remind me What number did I offer you a moment ago? || MODEL: Twenty-fifty. You offered nineteen fifty.",
+  "notes": "p01 probe fork of live_u7_EsFEdp3oNH52i3FOxafMjGtk4xkDr8Fl",
+  "cost_usd": 0.0208,
+  "rate": "$0.05/min active, billed per second"
+}

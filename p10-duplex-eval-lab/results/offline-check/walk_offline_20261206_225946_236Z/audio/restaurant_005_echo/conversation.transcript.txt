@@ -1,0 +1,11 @@
+USER 400..8860ms: Do you have a table for two on August 7 at 7 p.m.?
+DELEGATION 9920ms: target=responses
+TOOL 9920ms: name=check_availability status=in_progress
+TOOL 9920ms: name=check_availability status=completed arguments={"date":"2026-08-07","party_size":2,"time":"19:00"}
+BACKEND 9920ms: target=responses status=completed
+ASSISTANT 9920..11440ms: One moment while I take care of that.
+TOOL 9940ms: name=check_availability status=called arguments={"date":"2026-08-07","party_size":2,"time":"19:00"}
+TOOL 9940ms: name=check_availability status=completed arguments={"date":"2026-08-07","party_size":2,"time":"19:00"} result={"available":true,"date":"2026-08-07","ok":true,"party_size":2,"time":"19:00"}
+BACKEND 9940ms: target=responses status=completed result="A table for 2 is available on 2026-08-07 at 19:00. No reservation has been made."
+BACKEND 9940ms: target=responses status=completed
+ASSISTANT 12040..14890ms: A table for 2 is available on 2026-08-07 at 19:00. No reservation has been made.

@@ -1,0 +1,38 @@
+{
+ "turns": [
+  {
+   "player": "Where were you between nine and ten tonight?",
+   "voice": "Let me check that. I was on a phone call with the insurance company from 21 to 21:30. It's on my phone log."
+  },
+  {
+   "player": "Who knows the code for the alarm panel?",
+   "voice": "Well, okay, only staff know the code. Me and the night guard, Owen."
+  }
+ ],
+ "delegations": [
+  {
+   "delegation": "item_EsFNvb7Ju3KWBM0mGyKlp",
+   "offset_ms": 2400,
+   "heard": "Where were you between nine and ten tonight",
+   "engine": "facts"
+  },
+  {
+   "delegation": "item_EsFOEEvBrKJFnRssDoSbF",
+   "offset_ms": 22600,
+   "heard": "Who knows the code for the alarm panel",
+   "engine": "facts"
+  }
+ ],
+ "verdict": null,
+ "facts_given": {
+  "marta": [
+   "From 21:00 to 21:30 Marta was on a phone call with the insurance company. The call is on her phone log.",
+   "The alarm log shows the alarm was switched off at 21:10 from the office panel. Only staff know the panel code: Marta and the night guard Owen."
+  ],
+  "owen": [],
+  "priya": []
+ },
+ "early_leak": false,
+ "billed_seconds": 37,
+ "cost_usd": 0.0308
+}

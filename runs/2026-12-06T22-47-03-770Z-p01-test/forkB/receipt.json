@@ -1,0 +1,14 @@
+{
+  "run": "2026-12-06T22-47-03-770Z-p01-test/forkB",
+  "session_id": "live_u7_EsFKJp3oMeFwmQ7WzuXjBewmvDA5jf0b",
+  "model": "gpt-live-1.1",
+  "transport": "websocket",
+  "billed_seconds": 49,
+  "extra_usd": 0,
+  "close_reason": "close_requested",
+  "recording": "recording.wav (4761644 bytes)",
+  "transcript": "USER: Before we talk about money, can you fix the heating this month? Then I accept the new rent And what was the problem I mentioned a moment ago || MODEL: Yes. I can Let me think about that for a sec. You mentioned the heating breaking twice this winter.",
+  "notes": "p01 test fork B: ask for repairs first",
+  "cost_usd": 0.0408,
+  "rate": "$0.05/min active, billed per second"
+}
